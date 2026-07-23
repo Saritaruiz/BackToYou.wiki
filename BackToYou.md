@@ -1,4 +1,6 @@
-# Welcome to the BackToYou wiki!
+# Project BackToYou wiki!
+
+## Members: Sara Ruiz, Isabel Acevedo Acosta
 
 ## University Lost and Found System
 
@@ -13,3 +15,8 @@
 
 ## Project Overview
 The project proposes a centralized platform where members of the university community can publish lost or found items, upload images, provide relevant information, search existing reports, and mark items as recovered.
+
+# Functional Requirements
+## Autentication and User Managment
+
+# No Functional Requitements
