@@ -1,9 +1,14 @@
-# Requirements Specification — BackToYou
+# Deliverable 1 — BackToYou
 
-**Project:** BackToYou — University Lost and Found System  
-**Team:** Isabel Acevedo Acosta, Sara Ruiz  
-**Course:** Proyecto Integrador 1  
-**Version:** 1
+## Project Definition and Software Requirements Specification
+
+| Project Information | Details |
+|---------------------|---------|
+| **Project** | BackToYou — University Lost and Found Web Application |
+| **Team Members** | Isabel Acevedo Acosta and Sara Ruiz |
+| **Course** | Proyecto Integrador 1 |
+| **Institution** | Universidad EAFIT |
+| **Version** | 1 |
 
 ---
 
@@ -11,107 +16,157 @@
 
 ## 1.1 Product Perspective
 
-BackToYou is a standalone web platform; it is not a component of a larger pre-existing system. It replaces informal, scattered channels (social media posts, messaging groups) currently used within the university to report and search for lost and found items, centralizing that information in a single web-based service.
+BackToYou is a standalone web application designed for the EAFIT university community. It is not a component of a larger pre-existing system.
+
+The application addresses the current use of informal and scattered communication channels, such as social media posts and messaging groups, for reporting and searching for lost and found items. BackToYou centralizes this information in a single web application.
+
+Members of the EAFIT community who have an institutional email address ending in `@eafit.edu.co` may register as regular users. Administrators have additional permissions for moderating reports and managing the application.
 
 ![Product Perspective Diagram](https://github.com/user-attachments/assets/27a364e6-56c9-4aa3-bdc7-cfb7d751be32)
 
----
+### System Interfaces
 
-## Constraints
+BackToYou operates as an independent web application and does not form part of another university information system.
 
 ### User Interfaces
 
-- Web browser only, accessed by students, staff, and administrators through desktop or mobile browsers.
+The application is accessed through a web browser on desktop computers, tablets, and mobile devices.
+
+The interface provides separate functions according to the authenticated user's role:
+
+- Regular users can create, search, view, edit, and manage their own lost and found reports.
+- Administrators can access moderation and management functions.
 
 ### Hardware Interfaces
 
-- Client device must support a modern web browser and, for report creation, a camera or local image gallery to attach photos.
+Users require a device with:
+
+- A modern web browser.
+- Internet access.
+- A camera or local image gallery when they want to attach a photograph to a report.
+
+The quality of uploaded photographs depends on the user's device.
 
 ### Software Interfaces
 
-- Relational database engine for persistent storage.
-- SMTP service for email notifications.
-- Institutional email domain for user identification.
+BackToYou interacts with:
+
+- A relational database for persistent storage.
+- An email service for notifications.
+- The EAFIT institutional email domain for account validation.
 
 ### Communication Interfaces
 
-- All client-server communication occurs over HTTPS.
-- Outbound notification messages are sent via SMTP.
+- Client-server communication occurs through HTTPS.
+- Email notifications are sent through an email service.
 
-### Memory Constraints
+### Memory and Storage Constraints
 
-- Image uploads are limited to a defined maximum file size and format (e.g., JPEG/PNG) to control storage usage.
+Uploaded images must comply with the file formats and maximum file size defined by the application to control storage usage.
 
 ### Operational Constraints
 
-- The system must remain available during the university's academic terms.
-- Scheduled maintenance windows are acceptable outside business hours.
+- The application is intended to operate during EAFIT's academic terms.
+- Scheduled maintenance may be performed outside the university's regular operating hours.
+- Only users with an email address ending in `@eafit.edu.co` may register.
 
 ### Site Adaptation Requirements
 
-- Visual identity, terminology, and category lists must reflect the specific university's branding and organizational structure (EAFIT).
+The application must use terminology, item categories, and visual elements appropriate for the EAFIT university community.
+
+---
 
 ## 1.2 Product Functions
 
-BackToYou allows registered users to:
+BackToYou allows registered regular users to:
 
-- Register and authenticate within the platform.
-- Create lost or found item reports with description, category, date, location, and photo.
-- Browse and search published reports.
-- Contact the person who created a report.
-- Track the status of a report (active or recovered) and view report history.
-- Allow administrators to moderate reports, manage categories, and manage user roles.
+- Register using an institutional email address ending in `@eafit.edu.co`.
+- Log in to and log out of the web application.
+- Create reports for lost items.
+- Create reports for found items.
+- Upload an image related to a report.
+- Browse active lost and found reports.
+- Search reports by keyword, category, or location.
+- View the complete details of a report.
+- Contact the creator of a report.
+- Edit or delete their own reports.
+- Mark their reports as recovered.
+- View the history of reports they have created.
+- Receive confirmation and email notifications related to report activity.
+
+BackToYou allows administrators to:
+
+- Access the administration panel.
+- Review and moderate submitted reports.
+- Approve, reject, or remove reports.
+- Manage item categories.
+- Manage registered user accounts.
+- Manage administrator privileges when authorized.
 
 ---
 
 ## 1.3 User Characteristics
 
+BackToYou defines two technical user roles: **Regular User** and **Administrator**.
+
 | User Type | Characteristics |
 |-----------|-----------------|
-| University students | Regular web/mobile app users; basic-to-intermediate technical proficiency; expect a simple, fast, mobile-friendly interface. |
-| Professors and university staff | Intermediate technical proficiency; use the platform occasionally, primarily to report or search items. |
-| Security personnel | Basic-to-intermediate technical proficiency; require a straightforward interface for logging found items. |
-| Administrative staff (lost & found management) | Intermediate-to-advanced proficiency with web administration panels; responsible for moderation and oversight. |
+| **Regular User** | A member of the EAFIT community with an institutional email address ending in `@eafit.edu.co`. This group may include students, professors, employees, and security personnel. Users are expected to have basic-to-intermediate experience using web applications on desktop or mobile devices. They use the application to report, search for, and recover lost items. |
+| **Administrator** | An authorized member of the EAFIT community responsible for report moderation, category management, user management, and application oversight. Administrators are expected to have intermediate experience using web administration interfaces. |
 
-No user group requires specialized accessibility accommodations beyond standard web accessibility practices, unless specified otherwise by the institution.
+The application should follow standard web accessibility practices. No additional specialized accessibility requirements have been identified for the current scope of the project.
+
+---
 
 ## 1.4 Limitations
 
 ### Regulatory Policies
 
-- Personal contact information collected from users must be handled according to Colombian data protection regulation (Ley 1581 de 2012 - Habeas Data).
+Personal information collected by the application must be handled according to applicable Colombian personal data protection regulations.
+
+### Institutional Access
+
+Only members of the EAFIT community with an institutional email address ending in `@eafit.edu.co` may create an account.
 
 ### Hardware Limitations
 
-- Image capture quality depends on the user's own device; the system does not control camera hardware.
+- The application does not control the quality of the camera or image files provided by users.
+- Users must have access to a device with an internet connection and a supported web browser.
 
 ### Interfaces with Other Applications
 
-- Depends on an external SMTP service for notification delivery and on the institutional email domain for account validation.
+- Email notification delivery depends on an external email service.
+- Account registration depends on validation of the EAFIT institutional email domain.
 
 ### Parallel Operation
 
-- Not applicable; the system does not need to run in parallel with a legacy system.
+The application does not need to operate in parallel with a previous lost and found system.
 
 ### Audit Functions
 
-- Report history and administrator moderation actions must be traceable.
+The application must retain traceable information about:
+
+- Report status changes.
+- Report moderation actions.
+- The administrator responsible for each moderation action.
 
 ### Control Functions
 
-- Administrators can approve, reject, or remove reports that violate platform guidelines.
+Administrators may approve, reject, or remove reports that do not comply with the application's content rules.
 
 ### Quality Requirements
 
-- The system must remain reliable and available during peak academic hours (class change times, exam periods).
+The application must remain functional during regular academic activity and periods of increased university use.
 
 ### Application Criticality
 
-- Non-critical support service; downtime does not endanger life or safety, but does affect the university community's ability to recover belongings.
+BackToYou is a non-critical support application. Service interruptions do not create a risk to human life or safety, but they may temporarily affect the university community's ability to report or recover lost items.
 
 ### Security Considerations
 
-- User authentication and contact information must be protected against unauthorized access.
+- Authentication credentials must be protected against unauthorized access.
+- Personal contact information must not be publicly exposed.
+- Functions restricted to administrators must not be accessible to regular users.
 
 # 2. Specific Requirements
 
