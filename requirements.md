@@ -3,7 +3,7 @@
 The following table presents the prioritization of the project requirements using the **MoSCoW** method, their assigned sprint, and whether they are included in the first **20 prioritized requirements**.
 
 | ID | Requirement | MoSCoW Priority | Sprint | Top 20 |
-|:--:|-------------|:---------------:|:------:|:------:|
+|----|-------------|-----------------|---------|--------|
 | 2 | User Registration | Must | Sprint 1 | Yes |
 | 3 | User Login | Must | Sprint 1 | Yes |
 | 4 | Create Lost Item Report | Must | Sprint 1 | Yes |
@@ -36,15 +36,19 @@ The following table presents the prioritization of the project requirements usin
 
 ## MoSCoW Priority Levels
 
-- **Must:** Critical requirements that are essential for the system to function.
-- **Should:** Important requirements that provide significant value but can be postponed if necessary.
-- **Could:** Desirable features that improve the user experience but are not essential.
-- **Won't (for now):** Requirements intentionally deferred to future iterations.
+| Priority | Description |
+|----------|-------------|
+| **Must** | Critical requirements that are essential for the system to function. |
+| **Should** | Important requirements that provide significant value but can be postponed if necessary. |
+| **Could** | Desirable features that improve the user experience but are not essential. |
+| **Won't (for now)** | Requirements intentionally deferred to future iterations. |
 
 ## Sprint Planning
 
 ### Sprint 1
+
 Core system functionality:
+
 - User registration and login
 - Lost and found report creation
 - Image upload
@@ -53,7 +57,9 @@ Core system functionality:
 - Administrator authentication and report moderation
 
 ### Sprint 2
+
 Report management and usability improvements:
+
 - Edit and delete reports
 - Mark items as recovered
 - Category management
@@ -63,12 +69,16 @@ Report management and usability improvements:
 - Responsive interface
 
 ### Sprint 3
+
 Role management:
+
 - Student role management
 - Administrator role management
 
 ### Future Sprints (3–4)
+
 Deferred features and non-functional requirements:
+
 - Dashboard statistics
 - AI-assisted object description
 - Description method selection
