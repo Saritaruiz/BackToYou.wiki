@@ -1137,10 +1137,36 @@ Accepted platforms:
 
 # 4. Project Management
 
-## GitHub Project
+## 4.1 GitHub Project
 
-Create the project repository in GitHub and record the Sprint 1 requirements.
+The BackToYou project tasks and requirements are managed through GitHub Projects.
 
+The following Must requirements were assigned to Sprint 1:
+
+- FR01 — User Registration
+- FR02 — User Login
+- FR03 — Create Lost Item Report
+- FR04 — Create Found Item Report
+- FR05 — Upload Item Image
+- FR06 — Browse Reports
+- FR07 — Search Items
+- FR08 — Contact Reporter
+- FR09 — Access Administration Panel
+- FR10 — Moderate Reports
+
+**GitHub Project link:** To be added
+
+## 4.2 Weekly Meetings
+
+Weekly meeting records will be added after confirming the required format with the course instructor.
+
+## 4.3 Sprint Retrospective
+
+The Sprint 1 retrospective will be documented after completing the sprint and confirming the required format with the course instructor.
+
+## 4.4 Class Activities
+
+Class activities related to the project will be documented in this section as they are assigned.
 ---
 
 ## Weekly Meetings
