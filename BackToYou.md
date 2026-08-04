@@ -10,7 +10,8 @@
 
 ## Product Vision Board
 
-<img width="1920" height="1080" alt="BackToYou" src="https://github.com/user-attachments/assets/82baf2a7-b506-4dde-8268-25edab37e7ce" />
+
+<img width="1920" height="1080" alt="BackToYou (1)" src="https://github.com/user-attachments/assets/cfa4f45d-d8fa-4af8-8efc-38e0c1dc6e3d" />
 
 
 ## Project Overview
