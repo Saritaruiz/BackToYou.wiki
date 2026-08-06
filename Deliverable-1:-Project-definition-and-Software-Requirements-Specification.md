@@ -92,7 +92,7 @@ BackToYou allows registered regular users to:
 - Edit or delete their own reports.
 - Mark their reports as recovered.
 - View the history of reports they have created.
-- Receive confirmation and email notifications related to report activity.
+- Receive confirmation and email notifications related to report activity. 
 
 BackToYou allows administrators to:
 
@@ -1111,29 +1111,7 @@ Logical database requirements define the information that BackToYou must store, 
 
 --
 
-# 3. Video
-
-Add the link to the project video.
-
-Accepted platforms:
-
-- YouTube
-- Vimeo
-
-## Requirements
-
-- All team members must appear in the video.
-- Duration: **5–7 minutes**
-
-## Video Content
-
-- Project or team name
-- Problem / Opportunity / Need
-- Team members
-- Proposed solution (Value Proposition)
-- Top 10 prioritized functional requirements
-
----
+# 3. Video: https://youtube.com/shorts/5a6KuVR2oSk?si=5mBWBiR6h1VZ00LX 
 
 # 4. Project Management
 
