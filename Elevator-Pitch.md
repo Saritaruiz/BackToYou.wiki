@@ -4,12 +4,12 @@
 
 We are **Sara Ruiz and Isabel Acevedo**, and we present **BackToYou**, a web application for the EAFIT community that centralizes the reporting, searching, and recovery of lost and found items.
 
-Today, students, professors, and staff do not have a single, organized, and secure place to publish items, check updated reports, and contact the person who found or lost something.
+Today, students, professors, and staff rely on scattered and informal channels, making reports difficult to find, verify, and keep updated.
 
-BackToYou will allow users to create reports with images, dates, locations, and categories; search for items; contact the report creator; and manage statuses such as **Pending Review, Active, Recovered,** and **Rejected**.
+BackToYou provides a single, organized, and secure space where users create reports with images, dates, locations, and categories, search for relevant items, contact report creators, and track each report through statuses such as **Pending Review, Active, Recovered,** and **Rejected**.
 
-Our key value is combining institutional access with prior moderation to provide more reliable information while protecting users’ personal data.
+Our key value is combining institutional access with prior moderation, making the information more reliable while protecting users’ personal data.
 
-So far, we have completed the **Product Vision Board**, the **MoSCoW requirements prioritization**, the **system requirements specification**, and the **initial backlog**.
+We currently have the Product Vision Board, the MoSCoW prioritization, the requirements specification, and the initial backlog.
 
-Our next step is to validate the project scope and begin **Sprint 1** by developing the first version in Django.
+BackToYou responds to a real need within the university: helping lost items find their way back to their owners through a trusted and centralized solution.
