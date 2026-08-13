@@ -1154,6 +1154,8 @@ Each team member should answer:
 1. What did you do last week?
 2. What are you going to do this week?
 3. Are there any obstacles?
+<img width="1600" height="915" alt="image" src="https://github.com/user-attachments/assets/11a9935f-5a29-466f-9c4f-0ed66770bbac" />
+<img width="1600" height="902" alt="image" src="https://github.com/user-attachments/assets/5efef713-e0c3-4bbf-8ed8-b1b6d5b2314c" />
 
 ---
 
