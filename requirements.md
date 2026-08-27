@@ -1,41 +1,39 @@
 # Product Backlog Prioritization (MoSCoW)
-
 The following table presents the prioritization of the project requirements using the **MoSCoW** method, their assigned sprint, and whether they are included in the first **20 prioritized requirements**.
 
 | ID | Requirement | MoSCoW Priority | Sprint | Top 20 |
 |----|-------------|-----------------|---------|--------|
-| 2 | User Registration | Must | Sprint 1 | Yes |
-| 3 | User Login | Must | Sprint 1 | Yes |
-| 4 | Create Lost Item Report | Must | Sprint 1 | Yes |
-| 5 | Create Found Item Report | Must | Sprint 1 | Yes |
-| 6 | Upload Item Image | Must | Sprint 1 | Yes |
-| 7 | Browse Reports | Must | Sprint 1 | Yes |
-| 8 | Search Items | Must | Sprint 1 | Yes |
-| 9 | Contact Reporter | Must | Sprint 1 | Yes |
-| 13 | Administrator Login | Must | Sprint 1 | Yes |
-| 14 | Moderate Reports | Must | Sprint 1 | Yes |
-| 10 | Edit Report | Should | Sprint 2 | Yes |
-| 11 | Delete Report | Should | Sprint 2 | Yes |
-| 12 | Mark Item as Recovered | Should | Sprint 2 | Yes |
-| 15 | Manage Categories | Should | Sprint 2 | Yes |
-| 16 | Email Notifications | Should | Sprint 2 | Yes |
-| 17 | Report History | Should | Sprint 2 | Yes |
-| 19 | Report Confirmation | Should | Sprint 2 | Yes |
-| 20 | Responsive Interface | Should | Sprint 2 | Yes |
-| 21 | Student Role Management | Could | Sprint 3 | Yes |
-| 22 | Administrator Role Management | Could | Sprint 3 | Yes |
-| 18 | Dashboard Statistics | Won't (for now) | Sprint 3–4 | No |
-| 23 | AI-Based Object Description | Won't (for now) | Sprint 3–4 | No |
-| 24 | Description Method Selection | Won't (for now) | Sprint 3–4 | No |
-| 25 | Recent Reports Feed | Won't (for now) | Sprint 3–4 | No |
-| 26 | Lost Item Statistics Dashboard | Won't (for now) | Sprint 3–4 | No |
-| 27 | Report Review Notification | Won't (for now) | Sprint 3–4 | No |
-| 28 | RNF Institutional Visual Design | Won't (for now) | Sprint 4 | No |
-| 29 | RNF Application Performance | Won't (for now) | Sprint 4 | No |
-| 30 | RNF Consistent User Experience | Won't (for now) | Sprint 4 | No |
+| RF01 | User Registration | Must | Sprint 1 | Yes |
+| RF02 | User Login | Must | Sprint 1 | Yes |
+| RF03 | Create Lost Item Report | Must | Sprint 1 | Yes |
+| RF04 | Create Found Item Report | Must | Sprint 1 | Yes |
+| RF05 | Upload Item Image | Must | Sprint 1 | Yes |
+| RF06 | Browse Reports | Must | Sprint 1 | Yes |
+| RF07 | Search Items | Must | Sprint 1 | Yes |
+| RF08 | Contact Reporter | Must | Sprint 1 | Yes |
+| RF09 | Access Administration Panel | Must | Sprint 1 | Yes |
+| RF10 | Moderate Report | Must | Sprint 1 | Yes |
+| RF11 | Edit Report | Should | Sprint 2 | Yes |
+| RF12 | Delete Report | Should | Sprint 2 | Yes |
+| RF13 | Mark Item as Recovered | Should | Sprint 2 | Yes |
+| RF14 | Manage Categories | Should | Sprint 2 | Yes |
+| RF15 | Email Notifications | Should | Sprint 2 | Yes |
+| RF16 | Report History | Should | Sprint 2 | Yes |
+| RF17 | Report Submission Confirmation | Should | Sprint 2 | Yes |
+| RF18 | View Report Details | Should | Sprint 2 | Yes |
+| RF19 | Manage User Accounts | Could | Sprint 3 | Yes |
+| RF20 | Manage Administrator Accounts | Could | Sprint 3 | Yes |
+| RF21 | Administrator Role Management | Won't (for now) | Sprint 3–4 | No |
+| RF22 | AI-Based Object Description | Won't (for now) | Sprint 3–4 | No |
+| RF23 | Description Method Selection | Won't (for now) | Sprint 3–4 | No |
+| RF24 | Recent Reports Feed | Won't (for now) | Sprint 3–4 | No |
+| RF25 | Lost Item Statistics Dashboard | Won't (for now) | Sprint 3–4 | No |
+| RF26 | Report Review Notification | Won't (for now) | Sprint 3–4 | No |
+| RNF27 | Institutional Visual Design | Won't (for now) | Sprint 4 | No |
+| RNF28 | Application Performance | Won't (for now) | Sprint 4 | No |
+| RNF29 | Consistent User Experience | Won't (for now) | Sprint 4 | No |
 
 ## MoSCoW Priority Levels
-
 | Priority | Description |
 |----------|-------------|
 | **Must** | Critical requirements that are essential for the system to function. |
@@ -46,40 +44,32 @@ The following table presents the prioritization of the project requirements usin
 ## Sprint Planning
 
 ### Sprint 1
-
 Core system functionality:
-
 - User registration and login
 - Lost and found report creation
 - Image upload
 - Browse and search reports
 - Contact reporter
-- Administrator authentication and report moderation
+- Administrator panel access and report moderation
 
 ### Sprint 2
-
 Report management and usability improvements:
-
 - Edit and delete reports
 - Mark items as recovered
 - Category management
 - Email notifications
 - Report history
-- Report confirmation
-- Responsive interface
+- Report submission confirmation
+- View report details
 
 ### Sprint 3
-
-Role management:
-
-- Student role management
-- Administrator role management
+Account management:
+- Manage user accounts
+- Manage administrator accounts
 
 ### Future Sprints (3–4)
-
 Deferred features and non-functional requirements:
-
-- Dashboard statistics
+- Administrator role management
 - AI-assisted object description
 - Description method selection
 - Recent reports feed
