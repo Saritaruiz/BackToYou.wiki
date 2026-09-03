@@ -1,0 +1,223 @@
+# 1. Architecture & Data
+
+## 1.1. Deployment Diagram
+
+The deployment diagram illustrates the integration between the system's software components, hardware infrastructure, and networks.
+<img width="1190" height="767" alt="image" src="https://github.com/user-attachments/assets/d3aad7b3-dd0a-4f04-86f9-ee601f63a932" />
+
+---
+
+## 1.2. Component Diagram
+
+The component diagram presents the main software modules of the system and their dependencies and integration relationships.
+<img width="1346" height="808" alt="image" src="https://github.com/user-attachments/assets/89f27071-89f0-4f90-b8be-832a32f20222" />
+
+---
+
+## 1.3. Data Model
+
+The relational database model represents the main entities, attributes, relationships, and constraints required by the system.
+```mermaid
+erDiagram
+    USER ||--o{ ITEM_REPORT : "creates"
+    USER ||--o{ ITEM_REPORT : "moderates"
+    USER ||--o{ CONTACT_MESSAGE : "sends"
+    CATEGORY ||--o{ ITEM_REPORT : "classifies"
+    ITEM_REPORT ||--o{ CONTACT_MESSAGE : "receives"
+
+    USER {
+        bigint id PK
+        varchar(150) username UK "institutional email"
+        varchar(254) email
+        varchar(150) first_name "full name"
+        varchar(128) password "hashed"
+        varchar(20) role "REGULAR_USER | ADMINISTRATOR"
+        boolean is_active
+        datetime date_joined
+    }
+
+    CATEGORY {
+        bigint id PK
+        varchar(100) name UK
+    }
+
+    ITEM_REPORT {
+        bigint id PK
+        varchar(150) title
+        text description
+        varchar(10) report_type "LOST | FOUND"
+        varchar(20) status "PENDING_REVIEW | ACTIVE | RECOVERED | REJECTED"
+        date event_date
+        varchar(200) location
+        varchar(100) image "nullable"
+        bigint category_id FK "PROTECT"
+        bigint creator_id FK "CASCADE"
+        bigint moderated_by_id FK "nullable, SET_NULL"
+        datetime moderated_at "nullable"
+        datetime recovered_at "nullable"
+        datetime created_at
+        datetime updated_at
+    }
+
+    CONTACT_MESSAGE {
+        bigint id PK
+        bigint report_id FK "CASCADE"
+        bigint sender_id FK "CASCADE"
+        text message
+        datetime created_at
+    }
+```
+---
+
+# 2. Mockups
+
+This section presents the mockups for the solution, reflecting the requirements addressed during Sprint 2.
+
+The mockups define the main content groups, information structure, and basic user-interface interactions.
+
+## 2.1. Edit Report
+
+<img width="1917" height="980" alt="image" src="https://github.com/user-attachments/assets/e1a2ce87-9e46-45d4-b5de-dead8f1e1776" />
+
+**Purpose:**  
+Allow the report's creator to correct or update the item's information after publishing it, without altering its current moderation status.
+
+**Main elements:**
+- Navigation bar (persistent across all authenticated screens)
+- Page title indicating the report type being edited ("Edit Lost Item Report")
+- Status notice confirming the report will keep its current status after saving
+- Pre-filled form fields: title, description, category, event date, location, and image
+- Primary action button ("Save Changes")
+- Secondary link back to the report list
+
+**User interaction:**
+The user modifies one or more fields and submits the form. If the data is valid, the system saves the changes and redirects to the report's detail (when Active) or to the report list (for any other status), always preserving the original status. If the data is invalid, the form is redisplayed with the entered values intact and inline error messages next to the affected fields.
+
+# 2.2. Delete Report
+
+<img width="1917" height="966" alt="image" src="https://github.com/user-attachments/assets/c7a86775-a301-4085-ae3b-2be5e19d7963" />
+
+**Purpose:**  
+Ask the report's creator for explicit confirmation before permanently deleting a report, since the action is irreversible and also removes any contact messages associated with it.
+
+**Main elements:**
+- Navigation bar (persistent across all authenticated screens)
+- Page title naming the specific report to be deleted ("Delete "Bufanda gris"?")
+- Warning text explaining the consequences of the action (irreversible, removes contact messages)
+- Summary metadata of the report: type, status, and date
+- Destructive primary action button ("Delete permanently")
+- Secondary text link to cancel and return to the report list
+
+**User interaction:**
+The user reviews the report summary and either confirms by clicking "Delete permanently" — which submits a POST request that removes the report and its associated messages, then redirects to the report list — or cancels by clicking "Cancel," which returns to the list without any change. Opening this page never deletes the report by itself; only the confirmed submission does.
+
+---
+2.3. Mark as Recovered
+
+## 2.3. Mark as Recovered
+
+<img width="1917" height="967" alt="image" src="https://github.com/user-attachments/assets/7c024848-7233-4e9b-b012-a1e36b7a1ff1" />
+
+**Purpose:**  
+Let the report's creator declare that the item was recovered, ending its public visibility and closing the search or return process.
+
+**Main elements:**
+- Navigation bar (persistent across all authenticated screens)
+- Page title naming the specific report ("Mark "Bufanda gris" as recovered?")
+- Explanatory text describing the consequences: the report leaves the public list, other users can no longer contact the creator about it, and it remains in the report history
+- Summary metadata of the report: type, location, and current status
+- Primary confirmation button ("Mark as recovered")
+- Secondary text link to cancel and return to the report's detail page
+
+**User interaction:**
+The user reviews the report summary and either confirms by clicking "Mark as recovered" — which submits a POST request that changes the report's status to Recovered and redirects to the report list — or cancels by clicking "Cancel," which returns to the report detail with the status unchanged. This action is only reachable from an Active report; opening the page never changes the status by itself.
+
+---
+## 2.4. My Reports
+
+<img width="1917" height="967" alt="image" src="https://github.com/user-attachments/assets/15fc0719-827d-4dfb-b53a-1e27fb9a2e23" />
+
+**Purpose:**  
+Give the user a single place to review every report they have created, regardless of its status, and reach the actions available for each one.
+
+**Main elements:**
+- Navigation bar (persistent across all authenticated screens)
+- Page heading ("My Reports") with a short description
+- A card grid, one card per report, each showing: item image, status pill (Pending Review, Active, Recovered, or Rejected), title, type, category, location, date, and a short description
+- Per-card action buttons, shown conditionally based on the report's status: "View Details," "Edit," "Mark as Recovered," and "Delete"
+- An empty state, shown only when the user has not created any reports yet, with two shortcuts to report a lost or a found item
+
+**User interaction:**
+The user scans their reports by status at a glance and selects an action button on any card to view its full detail, edit it, mark it as recovered, or delete it. Which actions appear depends on the report's current status — for example, "Mark as Recovered" only appears on an Active report, and "Edit" is hidden on a Rejected one. No action is taken by simply viewing this page.
+
+---
+
+2.5. Report Detail
+
+## 2.5. Report Detail
+
+<img width="1917" height="876" alt="image" src="https://github.com/user-attachments/assets/c14a20ac-53cc-426d-abaf-6465fd7f8588" />
+
+**Purpose:**  
+Show the complete information of a single report and surface exactly the actions that the current visitor is allowed to take on it — whether they are its creator or another user.
+
+**Main elements:**
+- Navigation bar (persistent across all authenticated screens)
+- Item image, status pill, and title
+- Metadata grid: type, category, location, date, and status
+- Full item description
+- "Messages about this report" section, visible only to the report's creator when the report has received at least one contact message, showing each sender's email and the message text
+- A row of contextual action buttons: "Edit Report," "Mark as Recovered," "Delete Report," "Contact Reporter"
+- A "back" link that adapts to the viewer: "Back to my reports" for the creator, "Back to reports" for anyone else
+
+**User interaction:**
+The set of visible actions is computed per visitor: the creator sees Edit, Mark as Recovered (only if Active), and Delete, plus any received contact messages; any other authenticated user sees "Contact Reporter" instead, to start a conversation with the creator. Selecting an action navigates to its corresponding screen (edit form, delete confirmation, recovery confirmation, or the contact form). Viewing this page never modifies the report.
+
+---
+
+2.6. Manage Categories
+Como esta pantalla tiene dos vistas (lista + formulario), incluyo ambas dentro de la misma sección, tal como acordamos:
+
+
+## 2.6. Manage Categories
+
+<img width="1915" height="1010" alt="image" src="https://github.com/user-attachments/assets/474dad94-a010-4499-93d7-31e8f769eee0" />
+<img width="1917" height="881" alt="image" src="https://github.com/user-attachments/assets/cfab1ff5-b5ea-4ee3-adbc-c5b23fc4e704" />
+
+**Purpose:**  
+Allow an administrator to maintain the catalogue of item categories that regular users select from when creating a report, keeping classification consistent across the platform.
+
+**Main elements:**
+- Navigation bar (persistent across all authenticated screens)
+- "Administrator" role pill and page heading ("Categories")
+- "New Category" primary button and a link back to the administration panel
+- A table listing every existing category by name, with "Edit" and "Delete" actions per row
+- An empty state, shown only when no categories exist yet, prompting the administrator to create one
+- The category form (create/edit), reached from "New Category" or "Edit": a single name field, a submit button, and a link back to the list
+
+**User interaction:**
+The administrator reviews the category table and can create a new category, edit an existing one's name, or delete one. Deleting a category that is still referenced by at least one report is blocked: the system shows an error message instead of removing it, so no report is ever left unclassified. This section is only reachable by users with the Administrator role; a regular user attempting to access it is denied.
+
+---
+
+# 3. Repository
+
+The project repository contains the source code, documentation, dependencies, and development history of the project.
+
+## 3.1. Repository
+
+**GitHub Repository:** [Repository URL]
+
+The repository includes commits from all team members. Each commit uses a descriptive message that identifies the work performed.
+
+## 3.2. Project Structure
+
+```text
+project/
+├── src/
+├── tests/
+├── docs/
+├── images/
+├── requirements.txt
+├── README.md
+└── ...
