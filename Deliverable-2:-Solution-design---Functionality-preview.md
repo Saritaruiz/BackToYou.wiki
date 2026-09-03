@@ -3,14 +3,17 @@
 ## 1.1. Deployment Diagram
 
 The deployment diagram illustrates the integration between the system's software components, hardware infrastructure, and networks.
-<img width="1190" height="767" alt="image" src="https://github.com/user-attachments/assets/d3aad7b3-dd0a-4f04-86f9-ee601f63a932" />
+https://app.diagrams.net/
+<img width="1190" height="802" alt="Deployment Diagram BTY" src="https://github.com/user-attachments/assets/1fe1be0f-783b-4e9b-90cb-bd65b26c9cf9" />
+
 
 ---
 
 ## 1.2. Component Diagram
 
 The component diagram presents the main software modules of the system and their dependencies and integration relationships.
-<img width="1346" height="808" alt="image" src="https://github.com/user-attachments/assets/89f27071-89f0-4f90-b8be-832a32f20222" />
+https://www.plantuml.com/plantuml/uml/
+<img width="917" height="1063" alt="Component Diagram BTY" src="https://github.com/user-attachments/assets/af95b634-252d-4bd5-b8ea-7c3f7f38e7ad" />
 
 ---
 
