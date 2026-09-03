@@ -279,4 +279,85 @@ BackToYou/
 # 4. video
 URL: 
 
-# 5. Project managemen
+# 5. Project management
+## Weekly Meetings:
+<img width="738" height="1600" alt="Weekly meetings BTY" src="https://github.com/user-attachments/assets/59584642-818e-4227-81c6-c1e967a0cbee" />
+
+## Weekly Meeting — Isabel Acevedo Acosta
+
+### What did you do last week?
+
+Last week, I completed my Sprint 2 requirements: RF14 Manage Categories, RF15 Email Notifications, and RF17 Report Submission Confirmation.
+
+I also reviewed and tested the requirements implemented by Sara: RF11 Edit Report, RF12 Delete Report, RF13 Mark Item as Recovered, RF16 Report History, and RF18 View Report Details.
+
+Besides that, I worked on the deployment diagram and the component diagram for the project documentation, and I reviewed that the new Sprint 2 functionality did not break the requirements from Sprint 1.
+
+### What are you going to do this week?
+
+This week, I am going to finish the documentation for Deliverable 2, especially the architecture diagrams and the GitHub Wiki.
+
+I also want to do a final review of the complete application with Sara, verify that the requirements from both Sprint 1 and Sprint 2 are working correctly, and make sure the repository and documentation are ready for delivery.
+
+### Are there any obstacles in the way?
+
+At the moment, there are no major blockers.
+
+The main challenge is keeping the documentation and diagrams consistent with the actual implementation, especially because the project has grown a lot between Sprint 1 and Sprint 2.
+
+Another challenge is making sure the work developed by both team members integrates correctly and that changes in one requirement do not affect previous functionality.
+
+
+## Weekly Meeting — Sara Ruiz
+
+### What did you do last week?
+
+Last week, Sara completed her Sprint 2 requirements: RF11 Edit Report, RF12 Delete Report, RF13 Mark Item as Recovered, RF16 Report History, and RF18 View Report Details.
+
+She implemented the functionality that allows users to manage their own reports after creation, including editing them, deleting them, marking active items as recovered, viewing their report history, and accessing report details depending on the report status and ownership.
+
+She also added tests for these requirements and verified that they integrated correctly with the functionality already implemented in Sprint 1.
+
+### What are you going to do this week?
+
+This week, Sara is going to help with the final review of the application and the Sprint 2 delivery.
+
+She will also help verify that the implemented requirements work correctly together and review the documentation and repository before submission.
+
+### Are there any obstacles in the way?
+
+At the moment, there are no major blockers.
+
+The main challenge is making sure all the Sprint 2 functionality works correctly together and that the final documentation accurately represents what was actually implemented.
+
+
+## Sprint Retrospective
+
+### What should we continue to do?
+
+We should continue dividing the requirements clearly between the two team members. In Sprint 2, this worked well because Sara focused on RF11, RF12, RF13, RF16, and RF18, while Isabel worked on RF14, RF15, and RF17.
+
+This helped us work in parallel without duplicating tasks.
+
+We should also continue testing each requirement individually after implementing it and then testing the complete application to make sure new changes do not break functionality from previous sprints.
+
+Another practice we should continue is using GitHub and commits to keep track of the changes made during development.
+
+### What should we start doing?
+
+We should start updating the documentation at the same time that we implement each requirement instead of leaving most of the documentation for the end of the sprint.
+
+We should also start reviewing the architecture diagrams earlier, because the application structure changes as new requirements are added.
+
+Another improvement would be to keep configuration files such as `requirements.txt` updated from the beginning, so that cloning and running the project is easier for both team members.
+
+We should also start doing short integration reviews during the sprint, especially after both team members finish a group of requirements, instead of waiting until the end to test everything together.
+
+### What should we stop doing?
+
+We should stop leaving documentation, diagrams, and repository organization until the final part of the sprint, because it creates additional work close to the delivery date.
+
+We should also avoid making changes without first checking how they affect functionality developed by the other team member or requirements from previous sprints.
+
+Another thing we should avoid is relying too much on local project configurations without documenting them, because this can create problems when another team member clones and runs the repository.
+
