@@ -205,19 +205,73 @@ The administrator reviews the category table and can create a new category, edit
 The project repository contains the source code, documentation, dependencies, and development history of the project.
 
 ## 3.1. Repository
+https://github.com/Saritaruiz/BackToYou.git
 
-**GitHub Repository:** [Repository URL]
-
-The repository includes commits from all team members. Each commit uses a descriptive message that identifies the work performed.
+## 3.2. Project Structure
 
 ## 3.2. Project Structure
 
 ```text
-project/
-├── src/
-├── tests/
-├── docs/
-├── images/
+BackToYou/
+├── accounts/                     # User registration, login, roles (RF01, RF02, RF09)
+│   ├── migrations/
+│   ├── templates/accounts/
+│   │   ├── administration.html
+│   │   ├── login.html
+│   │   └── register.html
+│   ├── admin.py
+│   ├── decorators.py             # administrator_required
+│   ├── forms.py
+│   ├── models.py                 # User (extends AbstractUser)
+│   ├── tests.py
+│   ├── urls.py
+│   └── views.py
+│
+├── reports/                      # Core domain: item reports (RF03–RF18)
+│   ├── management/commands/
+│   │   └── seed_demo.py          # Populates categories, users and sample reports
+│   ├── migrations/
+│   ├── templates/reports/        # One template per screen
+│   ├── tests/                    # One test module per requirement
+│   │   ├── test_sprint1.py
+│   │   ├── test_rf11_edit_report.py
+│   │   ├── test_rf12_delete_report.py
+│   │   ├── test_rf13_mark_recovered.py
+│   │   ├── test_rf14_manage_categories.py
+│   │   ├── test_rf15_email_notifications.py
+│   │   ├── test_rf16_report_history.py
+│   │   ├── test_rf17_submission_confirmation.py
+│   │   └── test_rf18_view_report_details.py
+│   ├── views/                    # Split by responsibility, not one monolithic file
+│   │   ├── public.py             # Browse, search, detail, contact (RF06–RF08, RF18)
+│   │   ├── create.py             # Create Lost/Found (RF03–RF05, RF17)
+│   │   ├── owner.py              # Edit, delete, recover, history (RF11–RF13, RF16)
+│   │   ├── moderation.py         # Approve/reject (RF10)
+│   │   └── categories.py         # Manage categories (RF14)
+│   ├── admin.py
+│   ├── cleanup.py                # Deletes orphaned images on edit/delete
+│   ├── decorators.py             # report_owner_required
+│   ├── email_notifications.py    # RF15
+│   ├── forms.py
+│   ├── models.py                 # Category, ItemReport, ContactMessage
+│   └── urls.py
+│
+├── backtoyou/                    # Project configuration
+│   ├── settings.py
+│   ├── test_settings.py          # Fast password hasher for the test suite
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+│
+├── templates/                    # Shared, project-wide templates
+│   ├── base.html
+│   ├── home.html
+│   ├── 403.html
+│   └── 404.html
+│
+├── static/css/
+│   └── styles.css                # Single stylesheet, institutional color palette
+│
+├── manage.py
 ├── requirements.txt
-├── README.md
-└── ...
+└── README.md
