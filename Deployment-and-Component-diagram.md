@@ -1,9 +1,9 @@
 # Deployment Diagram
-<mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/></root></mxGraphModel>
+<img width="1190" height="767" alt="BackToYou Deployment Diagram" src="https://github.com/user-attachments/assets/1ca31086-958e-4767-aa9e-ab173155a0ad" />
 
 
 # Component diagram
-
+<img width="1346" height="808" alt="BackToYou Component Diagram" src="https://github.com/user-attachments/assets/5a2a0988-c922-44f7-b202-a0bc3b3250f1" />
 
 
 # Class Activity
