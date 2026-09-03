@@ -1,9 +1,9 @@
 # Deployment Diagram
-<img width="1190" height="767" alt="BackToYou Deployment Diagram" src="https://github.com/user-attachments/assets/1ca31086-958e-4767-aa9e-ab173155a0ad" />
+<img width="1190" height="802" alt="Deployment Diagram BTY" src="https://github.com/user-attachments/assets/87c2a168-7d4d-4822-9137-924706780fe0" />
 
 
 # Component diagram
-<img width="1346" height="808" alt="BackToYou Component Diagram" src="https://github.com/user-attachments/assets/5a2a0988-c922-44f7-b202-a0bc3b3250f1" />
+<img width="917" height="1063" alt="Component Diagram BTY" src="https://github.com/user-attachments/assets/11033c97-b8b7-4607-8fac-da40e5bedbb6" />
 
 
 # Class Activity
