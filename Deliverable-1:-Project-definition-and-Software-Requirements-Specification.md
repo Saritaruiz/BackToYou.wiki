@@ -1070,15 +1070,259 @@ Each functional requirement includes:
 
 The following requirements remain in the GitHub Backlog for future sprints but are **not** included in the 20 prioritized requirements for this delivery.
 
-| ID | Title | Priority |
-|----|-------|----------|
-| FR21 | Dashboard Statistics | Won't (for now) |
-| FR22 | AI-Based Object Description | Won't (for now) |
-| FR23 | Description Method Selection | Won't (for now) |
-| FR24 | Recent Reports Feed | Won't (for now) |
-| FR25 | Lost Item Statistics Dashboard | Won't (for now) |
-| FR26 | Report Review Notification | Won't (for now) |
+---
 
+## FR21 — Dashboard Statistics
+
+**Description:** As an Administrator, I want to view a summary of key report and user figures on the administration overview, so that I can quickly understand the current state of BackToYou and identify pending work.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Won't (for now) |
+| **Sprint** | Backlog |
+| **Responsible** | To be assigned |
+
+### Preconditions
+
+- The user is authenticated as an Administrator.
+- The Administrator has access to the administration section.
+
+### Main Flow
+
+1. The Administrator opens the administration overview.
+2. The system calculates the number of reports in each status: Pending Review, Active, Recovered, and Rejected.
+3. The system calculates the number of Lost and Found reports.
+4. The system calculates the number of registered Regular User accounts.
+5. The system displays each figure as a summary indicator.
+6. The Administrator selects an indicator.
+7. The system displays the list of records that correspond to the selected indicator.
+
+### Acceptance Criteria
+
+- Given existing reports in different statuses, when the Administrator opens the administration overview, then the system displays the correct number of reports for each status.
+- Given a report whose status changes, when the Administrator reloads the overview, then the figures reflect the updated status.
+- Given no reports in a specific status, when the overview is displayed, then the system shows zero for that indicator.
+- Given the Pending Review indicator, when the Administrator selects it, then the system displays the list of reports pending review.
+- Given a Regular User, when the user attempts to access the administration overview, then the system denies access.
+
+### Postconditions
+
+- The Administrator can view up-to-date summary figures.
+- No report or account information is modified by viewing the statistics.
+
+---
+
+## FR22 — AI-Based Object Description
+
+**Description:** As a user, I want the system to suggest a description of my item based on its uploaded image, so that I can create a complete and accurate report with less effort.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Won't (for now) |
+| **Sprint** | Backlog |
+| **Responsible** | To be assigned |
+
+### Preconditions
+
+- The user is authenticated.
+- The user is creating or editing a Lost or Found report.
+- The user has selected the AI-assisted description method (FR23).
+- The user has uploaded a valid image of the item.
+
+### Main Flow
+
+1. The user uploads an image of the item.
+2. The user requests an AI-generated description.
+3. The system sends the image to the AI description service.
+4. The system receives a suggested title, description, and category.
+5. The system fills the corresponding report fields with the suggestions.
+6. The system indicates that the fields were generated automatically.
+7. The user reviews, edits, or discards the suggestions.
+8. The user submits the report.
+
+### Acceptance Criteria
+
+- Given a valid item image, when the user requests an AI-generated description, then the system fills the title, description, and category fields with suggested values.
+- Given AI-generated suggestions, when they are displayed, then the user can edit or discard every suggested field before submitting.
+- Given AI-generated suggestions, when the user has not submitted the form, then the system does not create the report automatically.
+- Given a suggested category that does not exist in the system, when the suggestions are applied, then the category field is left for the user to select.
+- Given that the AI service is unavailable or returns an error, when the user requests a description, then the system displays an informative message and allows the user to complete the fields manually.
+- Given an image that does not clearly show an item, when the AI service cannot produce a description, then the system informs the user and keeps the form editable.
+
+### Postconditions
+
+- The report form contains AI-suggested information reviewed by the user.
+- The report is created only after the user confirms and submits it.
+- The report follows the standard moderation workflow (Pending Review).
+
+---
+
+## FR23 — Description Method Selection
+
+**Description:** As a user, I want to choose whether to describe my item manually or with AI assistance, so that I can create my report in the way that is most convenient for me.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Won't (for now) |
+| **Sprint** | Backlog |
+| **Responsible** | To be assigned |
+
+### Preconditions
+
+- The user is authenticated.
+- The user has started creating a Lost or Found report.
+
+### Main Flow
+
+1. The user opens the report creation form.
+2. The system displays the available description methods: Manual and AI-assisted.
+3. The user selects a description method.
+4. If the user selects Manual, the system displays the standard empty report fields.
+5. If the user selects AI-assisted, the system requests an item image and starts the flow described in FR22.
+6. The user can change the selected method before submitting the report.
+7. The user completes and submits the report.
+
+### Acceptance Criteria
+
+- Given the report creation form, when it is opened, then the system displays the Manual and AI-assisted options.
+- Given that the user selects Manual, when the form is displayed, then the user can complete all fields without using AI.
+- Given that the user selects AI-assisted, when the form is displayed, then the system requests an item image before generating suggestions.
+- Given that the AI-assisted method is unavailable, when the form is opened, then the system disables that option and allows the user to continue with the Manual method.
+- Given that the user switches from AI-assisted to Manual, when the change is made, then the information already entered in the form is kept.
+
+### Postconditions
+
+- The report is created with the description method selected by the user.
+- The user can always complete a report manually.
+
+---
+
+## FR24 — Recent Reports Feed
+
+**Description:** As a user, I want to see the most recently published reports on the home page, so that I can quickly identify items that may be relevant to me.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Won't (for now) |
+| **Sprint** | Backlog |
+| **Responsible** | To be assigned |
+
+### Preconditions
+
+- The user is on the BackToYou home page.
+- At least one report has been approved by an Administrator.
+
+### Main Flow
+
+1. The user opens the home page.
+2. The system retrieves the most recent Active reports.
+3. The system orders the reports from newest to oldest.
+4. The system displays a limited number of reports in the feed.
+5. For each report, the system displays the title, report type, category, location, date, and image.
+6. The user selects a report from the feed.
+7. The system displays the report details (FR18).
+
+### Acceptance Criteria
+
+- Given several Active reports, when the home page is opened, then the system displays them ordered from newest to oldest.
+- Given reports in Pending Review, Rejected, or Recovered status, when the feed is displayed, then those reports are not included.
+- Given more Active reports than the feed limit, when the feed is displayed, then only the most recent reports up to the limit are shown, with an option to view all reports.
+- Given no Active reports, when the home page is opened, then the system displays an informative message instead of the feed.
+- Given a report in the feed, when the user selects it, then the system opens its report details.
+- Given a report without an available image, when it is displayed in the feed, then the system shows a placeholder and the remaining information.
+
+### Postconditions
+
+- The user can view and access the most recent Active reports.
+- No report information is modified by viewing the feed.
+
+---
+
+## FR25 — Lost Item Statistics Dashboard
+
+**Description:** As an Administrator, I want to analyze lost and found item statistics by category, location, and period, so that I can identify recurring patterns and support decisions to reduce item loss on campus.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Won't (for now) |
+| **Sprint** | Backlog |
+| **Responsible** | To be assigned |
+
+### Preconditions
+
+- The user is authenticated as an Administrator.
+- The Administrator has access to the administration section.
+- Reports exist in the system.
+
+### Main Flow
+
+1. The Administrator opens the statistics dashboard.
+2. The system displays the number of Lost and Found reports for the default period.
+3. The system displays the distribution of reports by category.
+4. The system displays the locations with the highest number of reports.
+5. The system displays the recovery rate (Recovered reports compared with approved reports).
+6. The system displays the evolution of reports over time.
+7. The Administrator filters the statistics by date range, report type, or category.
+8. The system updates all indicators and charts according to the selected filters.
+
+### Acceptance Criteria
+
+- Given existing reports, when the Administrator opens the dashboard, then the system displays statistics by category, location, and period.
+- Given a selected date range, when the filter is applied, then all indicators and charts include only the reports within that range.
+- Given a selected category or report type, when the filter is applied, then the statistics are updated accordingly.
+- Given approved and recovered reports, when the recovery rate is displayed, then it is calculated from the reports included in the current filters.
+- Given filters that match no reports, when they are applied, then the system displays an informative message instead of empty charts.
+- Given Rejected reports, when statistics are calculated, then they are excluded from the recovery rate.
+- Given a Regular User, when the user attempts to access the statistics dashboard, then the system denies access.
+
+### Postconditions
+
+- The Administrator can view statistics based on the selected filters.
+- No report information is modified by viewing the statistics.
+
+---
+
+## FR26 — Report Review Notification
+
+**Description:** As a user, I want to be notified when an Administrator approves or rejects my report, so that I know whether my report is public or needs to be corrected.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Won't (for now) |
+| **Sprint** | Backlog |
+| **Responsible** | To be assigned |
+
+### Preconditions
+
+- The user has created a report.
+- The report is in Pending Review status.
+- An Administrator has reviewed the report.
+
+### Main Flow
+
+1. The Administrator approves or rejects the report.
+2. The system updates the report status to Active or Rejected.
+3. The system generates a notification for the report creator.
+4. The notification includes the report title, the review result, and the review date.
+5. If the report was rejected, the notification includes the reason provided by the Administrator.
+6. The system sends the notification by email to the creator's institutional address.
+7. The system displays the notification in the creator's My Reports section.
+8. The user opens the notification and accesses the report details.
+
+### Acceptance Criteria
+
+- Given a report in Pending Review, when an Administrator approves it, then the creator receives a notification indicating that the report is now public.
+- Given a report in Pending Review, when an Administrator rejects it, then the creator receives a notification that includes the rejection reason.
+- Given a sent notification, when the user opens it, then the system displays the related report details.
+- Given that the email cannot be delivered, when the review is completed, then the review result is still saved and the notification remains visible in My Reports.
+- Given a notification about a report, when another user attempts to view it, then the system denies access.
+- Given a report that was already reviewed, when no status change occurs, then the system does not send a duplicate notification.
+
+### Postconditions
+
+- The report creator is informed of the review result.
+- The report status reflects the Administrator's decision.
+- The notification is associated with the corresponding report.
 ---
 
 ## 2.2 Usability Requirements
