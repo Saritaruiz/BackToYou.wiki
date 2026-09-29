@@ -23,12 +23,12 @@ The following table presents the prioritization of the project requirements usin
 | RF18 | View Report Details | Should | Sprint 2 | Yes |
 | RF19 | Manage User Accounts | Could | Sprint 3 | Yes |
 | RF20 | Manage Administrator Accounts | Could | Sprint 3 | Yes |
-| RF21 | Administrator Role Management | Won't (for now) | Sprint 3–4 | No |
-| RF22 | AI-Based Object Description | Won't (for now) | Sprint 3–4 | No |
-| RF23 | Description Method Selection | Won't (for now) | Sprint 3–4 | No |
-| RF24 | Recent Reports Feed | Won't (for now) | Sprint 3–4 | No |
-| RF25 | Lost Item Statistics Dashboard | Won't (for now) | Sprint 3–4 | No |
-| RF26 | Report Review Notification | Won't (for now) | Sprint 3–4 | No |
+| RF21 | Administrator Role Management | Could | Sprint 3 | No |
+| RF22 | AI-Based Object Description | Could | Sprint 3 | No |
+| RF23 | Description Method Selection | Could | Sprint 3 | No |
+| RF24 | Recent Reports Feed | Could | Sprint 3 | No |
+| RF25 | Lost Item Statistics Dashboard | Could | Sprint 3 | No |
+| RF26 | Report Review Notification | Won't (for now) | Sprint 4 | No |
 | RNF27 | Institutional Visual Design | Won't (for now) | Sprint 4 | No |
 | RNF28 | Application Performance | Won't (for now) | Sprint 4 | No |
 | RNF29 | Consistent User Experience | Won't (for now) | Sprint 4 | No |
@@ -63,17 +63,17 @@ Report management and usability improvements:
 - View report details
 
 ### Sprint 3
-Account management:
+Account management and additional features:
 - Manage user accounts
 - Manage administrator accounts
-
-### Future Sprints (3–4)
-Deferred features and non-functional requirements:
 - Administrator role management
 - AI-assisted object description
 - Description method selection
 - Recent reports feed
 - Lost item statistics dashboard
+
+### Sprint 4
+Deferred features and non-functional requirements:
 - Report review notifications
 - Institutional visual design
 - Application performance
