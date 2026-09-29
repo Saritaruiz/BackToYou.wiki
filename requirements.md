@@ -29,9 +29,13 @@ The following table presents the prioritization of the project requirements usin
 | RF24 | Recent Reports Feed | Could | Sprint 3 | No |
 | RF25 | Lost Item Statistics Dashboard | Could | Sprint 3 | No |
 | RF26 | Report Review Notification | Won't (for now) | Sprint 4 | No |
-| RNF27 | Institutional Visual Design | Won't (for now) | Sprint 4 | No |
-| RNF28 | Application Performance | Won't (for now) | Sprint 4 | No |
-| RNF29 | Consistent User Experience | Won't (for now) | Sprint 4 | No |
+| RNF27 | Layout and Page Centering | Must | Sprint 3 | No |
+| RNF28 | Brand Color Palette | Must | Sprint 3 | No |
+| RNF29 | Typography | Should | Sprint 4 | No |
+| RNF30 | Brand Logo | Should | Sprint 4 | No |
+| RNF31 | Consistent User Experience | Should | Sprint 4 | No |
+| RNF32 | UI Components and Interaction States | Should | Sprint 4 | No |
+| RNF33 | Application Performance | Could | Sprint 4 | No |
 
 ## MoSCoW Priority Levels
 | Priority | Description |
@@ -63,7 +67,7 @@ Report management and usability improvements:
 - View report details
 
 ### Sprint 3
-Account management and additional features:
+Account management, additional features, and brand foundations:
 - Manage user accounts
 - Manage administrator accounts
 - Administrator role management
@@ -71,10 +75,14 @@ Account management and additional features:
 - Description method selection
 - Recent reports feed
 - Lost item statistics dashboard
+- Layout and page centering
+- Brand color palette
 
 ### Sprint 4
-Deferred features and non-functional requirements:
+Deferred features, brand identity, and non-functional requirements:
 - Report review notifications
-- Institutional visual design
-- Application performance
+- Typography
+- Brand logo
 - Consistent user experience
+- UI components and interaction states
+- Application performance
