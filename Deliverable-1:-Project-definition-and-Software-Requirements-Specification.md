@@ -1323,6 +1323,323 @@ The following requirements remain in the GitHub Backlog for future sprints but a
 - The report creator is informed of the review result.
 - The report status reflects the Administrator's decision.
 - The notification is associated with the corresponding report.
+
+---
+
+## NFR27 — Layout and Page Centering
+
+**Description:** As a user, I want every page of BackToYou to be centered and consistently organized on any screen size, so that the application looks orderly and is comfortable to use on a computer or a phone.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Must |
+| **Sprint** | Sprint 3 |
+| **Responsible** | To be assigned |
+
+### Preconditions
+
+- All pages extend the shared base template.
+- The brand manual defines the layout grid and breakpoints.
+
+### Main Flow
+
+1. The system places the content of every page inside a centered main container with a maximum width of 1120 px.
+2. The system applies consistent side margins: 32 px on desktop and 16 px on mobile.
+3. The system aligns the header, the main content, and the footer to the same container edges.
+4. The system organizes the home page in this order: header, hero, recent reports, and footer.
+5. The system displays report cards in a grid of 4 columns on desktop, 2 columns on tablet, and 1 column on mobile.
+6. The system applies a consistent spacing scale (multiples of 4 px) between elements and sections.
+
+### Acceptance Criteria
+
+- Given a screen wider than 1120 px, when any page is displayed, then its content is horizontally centered with equal empty space on both sides.
+- Given any page, when it is displayed, then the header, content, and footer start and end at the same horizontal edges.
+- Given a screen width of 360 px, when any page is displayed, then there is no horizontal scrolling and all content remains visible.
+- Given the report list, when it is displayed on desktop, tablet, or mobile, then the cards use 4, 2, or 1 columns respectively.
+- Given cards in the same row, when they are displayed, then they share the same height, padding, and alignment.
+- Given forms and detail pages, when they are displayed, then they are centered and do not exceed a readable width.
+
+### Postconditions
+
+- All pages share the same centered container, margins, and grid.
+- The application is usable on computers, tablets, and phones.
+
+---
+
+## NFR28 — Brand Color Palette
+
+**Description:** As a user, I want BackToYou to use a consistent and calm color palette, so that the application feels trustworthy, easy to read, and recognizable as a single product.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Must |
+| **Sprint** | Sprint 3 |
+| **Responsible** | To be assigned |
+
+### Preconditions
+
+- The brand manual defines the approved palette: **Salvia** (base) and **Ciruela** (accent).
+- The application uses shared style variables (design tokens) instead of hard-coded colors.
+
+### Main Flow
+
+1. The development team defines the palette as design tokens in the global stylesheet.
+2. The system applies the **Salvia** base tones to text, backgrounds, surfaces, borders, and primary actions.
+3. The system applies the **Ciruela** accent tones only to the approved accent elements.
+4. The system applies the defined color and shape combination to each report status.
+5. The team verifies the contrast of every text and background combination.
+
+**Base palette — Salvia**
+
+| Token | Hex | Use |
+|-------|-----|-----|
+| Salvia 900 | `#1C2621` | Main text and headings |
+| Salvia 800 | `#2B3B33` | Primary buttons, header, *Lost* status |
+| Salvia 700 | `#3F564A` | Icons and strong secondary elements |
+| Salvia 500 | `#647C6E` | Secondary text, metadata, *Pending* status text |
+| Salvia 300 | `#A3B5A9` | Strong borders, chart bars, dashed outlines |
+| Salvia 200 | `#CDD9D0` | Borders, dividers, *Recovered* status background |
+| Salvia 100 | `#E6EDE8` | Secondary sections and surfaces |
+| Salvia 50 | `#F5F8F5` | Page background |
+
+**Accent palette — Ciruela**
+
+| Token | Hex | Use |
+|-------|-----|-----|
+| Ciruela light | `#EDE7EE` | Secondary button background, soft highlights |
+| Ciruela soft | `#D8CEDA` | *Found* status background |
+| Ciruela medium | `#B2A3B6` | Accent on dark backgrounds |
+| Ciruela strong | `#56425C` | Logo, highlighted phrase, links, highlighted chart value, *Found* status text |
+
+### Acceptance Criteria
+
+- Given any page of the application, when it is displayed, then all colors correspond to the approved Salvia and Ciruela tokens.
+- Given the Ciruela accent, when it is used, then it appears only in the logo, the highlighted phrase of the hero, the *Found* status, the highlighted chart value, and links.
+- Given a report status, when it is displayed, then it follows the defined combination: *Lost* (solid Salvia 800 with Salvia 50 text), *Found* (Ciruela soft with Ciruela strong text), *Recovered* (Salvia 200 with Salvia 800 text), and *Pending Review* (dashed Salvia 300 border with Salvia 500 text).
+- Given any text over a background, when its contrast is measured, then it meets WCAG AA (at least 4.5:1 for normal text and 3:1 for large text).
+- Given a report status, when it is displayed, then it can be identified by its label and shape, not only by its color.
+- Given a new component, when it is styled, then it uses the palette tokens and not new hexadecimal values.
+
+### Postconditions
+
+- The application uses a single, documented color palette.
+- The palette is defined in one place and can be updated globally.
+
+---
+
+## NFR29 — Typography
+
+**Description:** As a user, I want the text of BackToYou to follow a clear typographic hierarchy, so that I can quickly identify titles, content, and secondary information.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Should |
+| **Sprint** | Sprint 3 |
+| **Responsible** | To be assigned |
+
+### Preconditions
+
+- The brand manual defines the approved typefaces.
+- The typefaces are available through Google Fonts under a free license.
+
+### Main Flow
+
+1. The development team loads the approved typefaces in the base template.
+2. The system applies **DM Serif Display** to the main headings and the wordmark.
+3. The system applies **DM Sans** to body text, navigation, forms, buttons, and data.
+4. The system applies the defined type scale to each text level.
+5. The system defines fallback fonts in case the typefaces cannot be loaded.
+
+| Level | Typeface | Size (desktop / mobile) | Weight |
+|-------|----------|-------------------------|--------|
+| Hero heading | DM Serif Display | 64 px / 36 px | Regular |
+| Page title (H1) | DM Serif Display | 40 px / 30 px | Regular |
+| Section title (H2) | DM Serif Display | 28 px / 22 px | Regular |
+| Card title (H3) | DM Sans | 16 px | Bold |
+| Body text | DM Sans | 16 px | Regular |
+| Secondary text and metadata | DM Sans | 13 px | Regular |
+| Labels, navigation, and status badges | DM Sans (uppercase, letter-spaced) | 11–12 px | Medium / Bold |
+
+### Acceptance Criteria
+
+- Given any page, when it is displayed, then headings use DM Serif Display and the remaining text uses DM Sans.
+- Given the type scale, when text is rendered, then each level uses its defined size and weight.
+- Given a mobile screen, when a page is displayed, then headings use the mobile sizes and no text overflows its container.
+- Given that the typefaces cannot be loaded, when a page is displayed, then the system uses the defined fallback fonts and remains readable.
+- Given body text, when it is displayed, then lines do not exceed approximately 75 characters in width.
+- Given a text hierarchy, when elements are distinguished, then the difference is made by size, weight, or spacing and not only by color.
+
+### Postconditions
+
+- All pages share the same typefaces and type scale.
+
+---
+
+## NFR30 — Brand Logo
+
+**Description:** As a user, I want BackToYou to have a recognizable logo, so that I can identify the application in the interface and in the browser tab.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Should |
+| **Sprint** | Sprint 3 |
+| **Responsible** | To be assigned |
+
+### Preconditions
+
+- The team has selected the final logo from the proposed concepts.
+- The logo follows the approved palette (NFR28) and typography (NFR29).
+
+### Main Flow
+
+1. The team selects the final **BTY** monogram and the **BackToYou** wordmark.
+2. The team exports the logo in SVG format in its versions: monogram, horizontal lockup (monogram + wordmark), light background, and dark background.
+3. The system displays the horizontal lockup in the header of every page.
+4. The system uses the monogram as the browser favicon.
+5. The logo links to the home page.
+6. The brand manual documents the logo versions, clear space, minimum sizes, and incorrect uses.
+
+### Acceptance Criteria
+
+- Given any page, when it is displayed, then the header shows the BackToYou logo and selecting it opens the home page.
+- Given the browser tab, when the application is open, then the BTY monogram is displayed as the favicon.
+- Given the favicon at 16 px and 32 px, when it is displayed, then the monogram remains recognizable.
+- Given a light or dark background, when the logo is displayed, then the corresponding version is used and remains legible.
+- Given the logo, when it is displayed, then it uses only colors from the approved palette.
+- Given the logo, when it is rendered, then it is not distorted, rotated, or recolored outside the approved versions.
+- Given the logo image, when a screen reader reads it, then it provides the alternative text "BackToYou".
+
+### Postconditions
+
+- The application displays a single official logo.
+- The logo files and usage rules are available in the brand manual.
+
+---
+
+## NFR31 — Consistent User Experience
+
+**Description:** As a user, I want every section of BackToYou to work in the same way, so that I can learn the application once and use any part of it without confusion.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Should |
+| **Sprint** | Sprint 3 |
+| **Responsible** | To be assigned |
+
+### Preconditions
+
+- All pages extend the shared base template.
+- The layout (NFR27), palette (NFR28), and typography (NFR29) are defined.
+
+### Main Flow
+
+1. The system displays the same navigation bar on every page, with the current section highlighted.
+2. The system uses the same terms for the same concepts throughout the application: *Lost*, *Found*, *Pending Review*, *Active*, *Recovered*, and *Rejected*.
+3. The system displays all interface text in the same language.
+4. After every action (create, edit, delete, approve, reject, contact), the system displays a success or error message in the same position and format.
+5. Before every destructive or irreversible action, the system requests confirmation using the same confirmation pattern.
+6. When a list has no results, the system displays an empty state that explains the situation and suggests the next action.
+7. When a page is not found or access is denied, the system displays a friendly error page with a way back to the application.
+
+### Acceptance Criteria
+
+- Given any page, when it is displayed, then the navigation bar shows the same options for the same user role and highlights the current section.
+- Given a report status, when it is displayed on any page, then it uses the same name and the same visual label.
+- Given any page, when it is displayed, then all interface text is written in the same language.
+- Given a completed action, when the page is updated, then a message confirms the result in the same position used by the rest of the application.
+- Given a destructive action such as deleting a report or deactivating an account, when the user selects it, then the system asks for confirmation before executing it.
+- Given a list without results, when it is displayed, then the system shows an empty state with guidance instead of a blank area.
+- Given a page that does not exist or is not authorized, when the user opens it, then the system displays a friendly error page with a link to the home page.
+- Given any form, when it is displayed, then labels, required fields, error messages, and buttons follow the same structure and placement.
+
+### Postconditions
+
+- Users can predict how each section works based on the rest of the application.
+- Terminology, feedback, and navigation are consistent across all pages.
+
+---
+
+## NFR32 — UI Components and Interaction States
+
+**Description:** As a user, I want buttons, cards, forms, and status labels to look and behave the same across the application, so that I can recognize them and understand how to interact with them.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Should |
+| **Sprint** | Sprint 3 |
+| **Responsible** | To be assigned |
+
+### Preconditions
+
+- The layout (NFR27), palette (NFR28), and typography (NFR29) are defined.
+- The base template and global stylesheet are shared by all pages.
+
+### Main Flow
+
+1. The development team defines reusable styles for buttons, links, cards, form fields, status badges, navigation, and messages.
+2. The system displays the **primary button** in solid Salvia 800 with light text for the main action of each page.
+3. The system displays the **secondary button** in Ciruela light with Ciruela strong text.
+4. The system displays **text links** in Ciruela strong.
+5. The system displays **cards** on a light surface with a thin Salvia 200 border and rounded corners.
+6. The system applies subtle hover, focus, and disabled states to every interactive element.
+7. The system displays success and error messages with the palette tones and a clear text explanation.
+
+### Acceptance Criteria
+
+- Given any page, when it has a main action, then that action uses the primary button style.
+- Given buttons of the same type, when they are displayed on different pages, then they share the same color, size, corner radius, and typography.
+- Given an interactive element, when the user hovers over it, then it shows a subtle tonal change.
+- Given an interactive element, when it receives keyboard focus, then it shows a visible focus indicator.
+- Given a disabled button, when it is displayed, then it looks inactive and cannot be activated.
+- Given a form field with an error, when the form is validated, then the field is highlighted and an explanatory message appears next to it.
+- Given a user who prefers reduced motion, when animations would run, then they are disabled or minimized.
+
+### Postconditions
+
+- Components look and behave consistently throughout the application.
+- New pages can be built reusing the defined components.
+
+---
+
+## NFR33 — Application Performance
+
+**Description:** As a user, I want BackToYou to load pages and respond to my actions quickly, so that I can report and find items without long waits.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Could |
+| **Sprint** | Sprint 4 |
+| **Responsible** | To be assigned |
+
+### Preconditions
+
+- The application is running with realistic data (at least 200 reports with images).
+- The user has a standard internet connection.
+
+### Main Flow
+
+1. The user opens a page of the application.
+2. The system retrieves only the data required for that page, avoiding repeated database queries per report.
+3. The system displays report lists in pages of a limited number of reports.
+4. The system stores uploaded images in a reduced size suitable for the web and displays smaller versions in lists.
+5. The system serves static files (styles, fonts, and icons) so that the browser can cache them.
+6. When an operation may take longer (such as the AI description in FR22), the system displays a loading indicator and applies a maximum waiting time.
+
+### Acceptance Criteria
+
+- Given the home page and the report list, when they are opened with 200 or more reports, then they are fully displayed in less than 2 seconds.
+- Given the report list, when it contains more reports than the page limit, then the system displays them in pages with navigation between pages.
+- Given a report list, when it is loaded, then the number of database queries does not grow with the number of reports displayed.
+- Given an uploaded image larger than the defined dimensions, when the report is saved, then the system stores a reduced version without visible loss of quality.
+- Given a form submission, when it is completed, then the system responds in less than 2 seconds, excluding external services.
+- Given an operation that depends on an external service, when it exceeds its maximum waiting time, then the system stops waiting and displays an informative message.
+- Given a user who visits several pages, when static files have already been loaded, then the browser reuses them instead of downloading them again.
+
+### Postconditions
+
+- Users can navigate and complete actions without noticeable delays.
+- The application keeps its response times as the number of reports grows.
+
 ---
 
 ## 2.2 Usability Requirements
