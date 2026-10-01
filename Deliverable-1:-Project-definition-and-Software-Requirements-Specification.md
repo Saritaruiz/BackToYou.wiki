@@ -181,6 +181,20 @@ Each requirement is identified with a unique code:
 The requirements describe what the web application must provide without defining a particular implementation technology.
 
 ---
+# 2. Specific Requirements
+
+The specific requirements define the functions, quality characteristics, and data constraints that BackToYou must satisfy.
+
+Each requirement is identified with a unique code:
+
+- **FR:** Functional Requirement
+- **NFR:** Non-Functional Requirement (design, usability, and performance)
+- **UR:** Usability Requirement
+- **DR:** Logical Database Requirement
+
+The requirements describe what the web application must provide without defining a particular implementation technology.
+
+---
 
 ## 2.1 Functional Requirements
 
@@ -199,28 +213,40 @@ The functional requirements were prioritized using the **MoSCoW method**.
 
 ### Prioritized Functional Requirements
 
-| ID | Functional Requirement | Priority | Sprint |
-|----|------------------------|----------|--------|
-| FR01 | User Registration | Must | Sprint 1 |
-| FR02 | User Login | Must | Sprint 1 |
-| FR03 | Create Lost Item Report | Must | Sprint 1 |
-| FR04 | Create Found Item Report | Must | Sprint 1 |
-| FR05 | Upload Item Image | Must | Sprint 1 |
-| FR06 | Browse Reports | Must | Sprint 1 |
-| FR07 | Search Items | Must | Sprint 1 |
-| FR08 | Contact Reporter | Must | Sprint 1 |
-| FR09 | Access Administration Panel | Must | Sprint 1 |
-| FR10 | Moderate Reports | Must | Sprint 1 |
-| FR11 | Edit Report | Should | Sprint 2 |
-| FR12 | Delete Report | Should | Sprint 2 |
-| FR13 | Mark Item as Recovered | Should | Sprint 2 |
-| FR14 | Manage Categories | Should | Sprint 2 |
-| FR15 | Email Notifications | Should | Sprint 2 |
-| FR16 | Report History | Should | Sprint 2 |
-| FR17 | Report Submission Confirmation | Should | Sprint 2 |
-| FR18 | View Report Details | Should | Sprint 2 |
-| FR19 | Manage User Accounts | Could | Sprint 3 |
-| FR20 | Manage Administrator Accounts | Could | Sprint 3 |
+The first 20 requirements (FR01–FR20) are the prioritized scope of the project. FR21–FR25 were added to the backlog and delivered in Sprint 3. FR26 remains planned for a future sprint.
+
+| ID | Functional Requirement | Priority | Sprint | Status | Responsible |
+|----|------------------------|----------|--------|--------|-------------|
+| FR01 | User Registration | Must | Sprint 1 | Done | Isabel Acevedo Acosta |
+| FR02 | User Login | Must | Sprint 1 | Done | Isabel Acevedo Acosta |
+| FR03 | Create Lost Item Report | Must | Sprint 1 | Done | Isabel Acevedo Acosta |
+| FR04 | Create Found Item Report | Must | Sprint 1 | Done | Isabel Acevedo Acosta |
+| FR05 | Upload Item Image | Must | Sprint 1 | Done | Isabel Acevedo Acosta |
+| FR06 | Browse Reports | Must | Sprint 1 | Done | Isabel Acevedo Acosta |
+| FR07 | Search Items | Must | Sprint 1 | Done | Isabel Acevedo Acosta |
+| FR08 | Contact Reporter | Must | Sprint 1 | Done | Isabel Acevedo Acosta |
+| FR09 | Access Administration Panel | Must | Sprint 1 | Done | Isabel Acevedo Acosta |
+| FR10 | Moderate Reports | Must | Sprint 1 | Done | Isabel Acevedo Acosta |
+| FR11 | Edit Report | Should | Sprint 2 | Done | Sara Ruiz |
+| FR12 | Delete Report | Should | Sprint 2 | Done | Sara Ruiz |
+| FR13 | Mark Item as Recovered | Should | Sprint 2 | Done | Sara Ruiz |
+| FR14 | Manage Categories | Should | Sprint 2 | Done | Isabel Acevedo Acosta |
+| FR15 | Email Notifications | Should | Sprint 2 | Done | Isabel Acevedo Acosta |
+| FR16 | Report History | Should | Sprint 2 | Done | Sara Ruiz |
+| FR17 | Report Submission Confirmation | Should | Sprint 2 | Done | Isabel Acevedo Acosta |
+| FR18 | View Report Details | Should | Sprint 2 | Done | Sara Ruiz |
+| FR19 | Manage User Accounts | Could | Sprint 3 | Done | Sara Ruiz |
+| FR20 | Manage Administrator Accounts | Could | Sprint 3 | Done | Sara Ruiz |
+| FR21 | Edit and Remove Pending Reports | Could | Sprint 3 | Done | Sara Ruiz |
+| FR22 | AI-Based Object Description | Could | Sprint 3 | Done | Sara Ruiz |
+| FR23 | Description Method Selection | Could | Sprint 3 | Done | Isabel Acevedo Acosta |
+| FR24 | Recent Reports Feed | Could | Sprint 3 | Done | Isabel Acevedo Acosta |
+| FR25 | Lost Item Statistics Dashboard | Could | Sprint 3 | Done | Isabel Acevedo Acosta |
+| FR26 | In-App Report Review Notification | Won't for now | Sprint 4 | Pending | To be assigned |
+
+> **Note on FR21:** FR21 was originally listed as *Dashboard Statistics*. During Sprint 3 it was redefined as the administrator's ability to edit and remove reports while they are pending review, which is what the application implements. The statistics view is covered by FR25.
+>
+> **Note on FR26:** email notifications for approved and rejected reports were delivered in Sprint 2 as part of FR15. FR26 now covers only what is still pending: an in-app notification and a rejection reason written by the administrator.
 
 ### Sprint Distribution
 
@@ -248,10 +274,26 @@ The functional requirements were prioritized using the **MoSCoW method**.
 - FR17 — Report Submission Confirmation
 - FR18 — View Report Details
 
-#### Sprint 3 — Account Administration
+#### Sprint 3 — Administration, AI Assistance, and Brand Foundations
 
 - FR19 — Manage User Accounts
 - FR20 — Manage Administrator Accounts
+- FR21 — Edit and Remove Pending Reports
+- FR22 — AI-Based Object Description
+- FR23 — Description Method Selection
+- FR24 — Recent Reports Feed
+- FR25 — Lost Item Statistics Dashboard
+- NFR27 — Layout and Page Centering
+- NFR28 — Brand Color Palette
+
+#### Sprint 4 — Planned
+
+- FR26 — In-App Report Review Notification
+- NFR29 — Typography
+- NFR30 — Brand Logo
+- NFR31 — Consistent User Experience
+- NFR32 — UI Components and Interaction States
+- NFR33 — Application Performance
 
 ---
 
@@ -262,12 +304,15 @@ Each functional requirement includes:
 - Description
 - Priority
 - Assigned sprint
+- Status
 - Responsible team member
 - Preconditions
 - Main flow
 - Acceptance criteria
 - Postconditions
+
 ---
+
 ## FR01 — User Registration
 
 **Description:** As a member of the EAFIT community, I want to register using my institutional email address, so that I can access the functions available to regular users.
@@ -276,46 +321,56 @@ Each functional requirement includes:
 |-----------|-------|
 | **Priority** | Must |
 | **Sprint** | Sprint 1 |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Isabel Acevedo Acosta |
 
 ### Preconditions
 
 - The user has an institutional email address ending in `@eafit.edu.co`.
 - The institutional email address is not associated with an existing account.
+- The user is not logged in.
 
 ### Main Flow
 
 1. The user opens the registration form.
-2. The user enters their full name, institutional email address, and password.
+2. The user enters their full name, institutional email address, password, and password confirmation.
 3. The user submits the registration form.
 4. The system validates that the required fields have been completed.
-5. The system validates that the email address ends in `@eafit.edu.co`.
-6. The system verifies that the email address is not already registered.
-7. The system creates the account with the Regular User role.
-8. The system displays a registration confirmation message.
+5. The system converts the email address to lowercase and removes surrounding spaces.
+6. The system validates that the email address ends in `@eafit.edu.co`.
+7. The system verifies that the email address is not already registered, without distinguishing uppercase and lowercase letters.
+8. The system validates that the password meets the security rules and that both passwords match.
+9. The system creates the account with the Regular User role, using the institutional email address as the username.
+10. The system displays a registration confirmation message and redirects the user to the login page.
 
 ### Acceptance Criteria
 
 - Given an unregistered email address ending in `@eafit.edu.co`, when the user submits all required information, then the system creates a Regular User account.
 - Given an email address that does not end in `@eafit.edu.co`, when the user submits the registration form, then the system rejects the registration and displays an institutional email validation message.
-- Given an email address that is already registered, when the user submits the registration form, then the system does not create a duplicate account and displays an error message.
+- Given an email address that is already registered, including the same address written with different uppercase or lowercase letters, when the user submits the registration form, then the system does not create a duplicate account and displays an error message.
+- Given a password with fewer than 8 characters, a very common password, a password made only of numbers, or a password too similar to the user's name or email, when the user submits the form, then the system rejects the registration and explains the rule that was not met.
+- Given two passwords that do not match, when the user submits the form, then the system rejects the registration and displays a validation message.
 - Given one or more empty required fields, when the user submits the registration form, then the system prevents registration and identifies the incomplete fields.
+- Given an authenticated user, when the user opens the registration page, then the system redirects them to the home page.
 
 ### Postconditions
 
-- A new Regular User account is stored in the system.
+- A new Regular User account is stored in the system, with its institutional email address in lowercase.
+- The database does not allow two accounts with the same email address, even if other creation methods are used.
 - The registered user can use their credentials to log in.
 
 ---
+
 ## FR02 — User Login
 
-**Description:** As a registered user, I want to log in using my credentials, so that I can access the functions associated with my role.
+**Description:** As a registered user, I want to log in and log out using my credentials, so that I can access the functions associated with my role.
 
 | Attribute | Value |
 |-----------|-------|
 | **Priority** | Must |
 | **Sprint** | Sprint 1 |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Isabel Acevedo Acosta |
 
 ### Preconditions
 
@@ -324,21 +379,27 @@ Each functional requirement includes:
 
 ### Main Flow
 
-1. The user opens the login form.
+1. The user opens the login form, or is redirected to it after trying to open a page that requires an account.
 2. The user enters their institutional email address and password.
 3. The user submits the login form.
-4. The system validates the submitted credentials.
+4. The system validates the submitted credentials, without distinguishing uppercase and lowercase letters in the email address.
 5. The system identifies the role associated with the account.
 6. The system starts an authenticated session.
-7. The system grants access to the functions associated with the user's role.
+7. The system redirects the user to the page they originally requested, or to the home page.
+8. The system grants access to the functions associated with the user's role.
+9. When the user selects Logout, the system ends the session and returns to the home page.
 
 ### Acceptance Criteria
 
 - Given valid credentials for an active Regular User account, when the user submits the login form, then the system starts a Regular User session.
 - Given valid credentials for an active Administrator account, when the user submits the login form, then the system starts an Administrator session.
+- Given an email address written with different uppercase or lowercase letters, when the user submits valid credentials, then the system recognizes the account and starts the session.
 - Given an incorrect email address or password, when the user submits the login form, then the system denies access and displays an authentication error message.
-- Given an inactive account, when the user submits valid credentials, then the system denies access and displays an account status message.
+- Given an inactive account, when the user submits valid credentials, then the system denies access and displays the same authentication error message, without revealing whether the account exists.
 - Given one or more empty required fields, when the user submits the login form, then the system prevents the login attempt and identifies the incomplete fields.
+- Given a user who tried to open a page that requires an account, when they log in successfully, then the system returns them to that page.
+- Given an authenticated user, when the user opens the login page, then the system redirects them to the home page.
+- Given an authenticated user, when the user selects Logout, then the system ends the session and returns to the home page.
 
 ### Postconditions
 
@@ -346,6 +407,7 @@ Each functional requirement includes:
 - The user can access only the functions authorized for their assigned role.
 
 ---
+
 ## FR03 — Create Lost Item Report
 
 **Description:** As a Regular User, I want to create a lost item report, so that other members of the EAFIT community can help me locate the item.
@@ -354,7 +416,8 @@ Each functional requirement includes:
 |-----------|-------|
 | **Priority** | Must |
 | **Sprint** | Sprint 1 |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Isabel Acevedo Acosta |
 
 ### Preconditions
 
@@ -366,31 +429,36 @@ Each functional requirement includes:
 
 1. The user selects the option to create a lost item report.
 2. The system displays the lost item report form.
-3. The user enters the report title.
-4. The user enters the item description.
+3. The user selects how to describe the item: manually or with AI assistance (FR23).
+4. The user enters the report title and the item description, or reviews the suggestion generated by AI (FR22).
 5. The user selects an item category.
 6. The user enters the date when the item was lost.
 7. The user enters the location where the item was lost.
-8. The user submits the report.
-9. The system validates the required information.
-10. The system creates the report as a Lost Item report.
-11. The system assigns the initial status defined for a newly submitted report.
+8. Optionally, the user attaches an image of the item (FR05).
+9. The user submits the report.
+10. The system validates the required information.
+11. The system creates the report as a Lost Item report with Pending Review status.
+12. The system displays a submission confirmation (FR17).
 
 ### Acceptance Criteria
 
 - Given an authenticated user who completes all required fields, when the report is submitted, then the system creates a Lost Item report.
 - Given a successfully created report, when the system stores it, then the report is associated with the authenticated user who created it.
-- Given a successfully created report, when the system stores it, then its type is recorded as Lost.
+- Given a successfully created report, when the system stores it, then its type is recorded as Lost and its status as Pending Review.
+- Given a report submitted without an image, when all required fields are complete, then the system creates the report, because the image is optional.
 - Given one or more missing required fields, when the user submits the form, then the system prevents report creation and identifies the incomplete fields.
-- Given an invalid report date, when the user submits the form, then the system rejects the value and displays a validation message.
+- Given a date with an invalid format, when the user submits the form, then the system rejects the value and displays a validation message.
+- Given a user who is not logged in, when they open the report form, then the system redirects them to the login page and returns them to the form after logging in.
 
 ### Postconditions
 
-- A new Lost Item report exists in the system.
-- The report is associated with its creator.
-- The report contains its title, description, category, date, location, type, and current status.
+- A new Lost Item report exists in the system with Pending Review status.
+- The report is associated with its creator and appears in their report history (FR16).
+- The report contains its title, description, category, date, location, type, status, and optional image.
+- The report is not publicly visible until an Administrator approves it (FR10).
 
 ---
+
 ## FR04 — Create Found Item Report
 
 **Description:** As a Regular User, I want to create a found item report, so that the owner can identify and recover the item.
@@ -399,7 +467,8 @@ Each functional requirement includes:
 |-----------|-------|
 | **Priority** | Must |
 | **Sprint** | Sprint 1 |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Isabel Acevedo Acosta |
 
 ### Preconditions
 
@@ -411,31 +480,36 @@ Each functional requirement includes:
 
 1. The user selects the option to create a found item report.
 2. The system displays the found item report form.
-3. The user enters the report title.
-4. The user enters the item description.
+3. The user selects how to describe the item: manually or with AI assistance (FR23).
+4. The user enters the report title and the item description, or reviews the suggestion generated by AI (FR22).
 5. The user selects an item category.
 6. The user enters the date when the item was found.
 7. The user enters the location where the item was found.
-8. The user submits the report.
-9. The system validates the required information.
-10. The system creates the report as a Found Item report.
-11. The system assigns the initial status defined for a newly submitted report.
+8. Optionally, the user attaches an image of the item (FR05).
+9. The user submits the report.
+10. The system validates the required information.
+11. The system creates the report as a Found Item report with Pending Review status.
+12. The system displays a submission confirmation (FR17).
 
 ### Acceptance Criteria
 
 - Given an authenticated user who completes all required fields, when the report is submitted, then the system creates a Found Item report.
 - Given a successfully created report, when the system stores it, then the report is associated with the authenticated user who created it.
-- Given a successfully created report, when the system stores it, then its type is recorded as Found.
+- Given a successfully created report, when the system stores it, then its type is recorded as Found and its status as Pending Review.
+- Given a report submitted without an image, when all required fields are complete, then the system creates the report, because the image is optional.
 - Given one or more missing required fields, when the user submits the form, then the system prevents report creation and identifies the incomplete fields.
-- Given an invalid report date, when the user submits the form, then the system rejects the value and displays a validation message.
+- Given a date with an invalid format, when the user submits the form, then the system rejects the value and displays a validation message.
+- Given a user who is not logged in, when they open the report form, then the system redirects them to the login page and returns them to the form after logging in.
 
 ### Postconditions
 
-- A new Found Item report exists in the system.
-- The report is associated with its creator.
-- The report contains its title, description, category, date, location, type, and current status.
+- A new Found Item report exists in the system with Pending Review status.
+- The report is associated with its creator and appears in their report history (FR16).
+- The report contains its title, description, category, date, location, type, status, and optional image.
+- The report is not publicly visible until an Administrator approves it (FR10).
 
 ---
+
 ## FR05 — Upload Item Image
 
 **Description:** As a user creating or editing a report, I want to attach an image of the item, so that other users can identify it visually.
@@ -444,7 +518,8 @@ Each functional requirement includes:
 |-----------|-------|
 | **Priority** | Must |
 | **Sprint** | Sprint 1 |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Isabel Acevedo Acosta |
 
 ### Preconditions
 
@@ -456,91 +531,101 @@ Each functional requirement includes:
 
 1. The user selects the option to attach an image.
 2. The user selects an image from their device.
-3. The system validates the image format.
-4. The system validates the image file size.
-5. The system associates the valid image with the report.
-6. The system displays the selected image as part of the report form.
+3. The system validates that the file is a real image in JPG, JPEG, or PNG format.
+4. The system validates that the file is not larger than 5 MB.
+5. The system associates the valid image with the report when the form is saved.
+6. When the user edits the report, the system allows them to replace or remove the image.
 
 ### Acceptance Criteria
 
-- Given an image with a supported format and an allowed file size, when the user uploads it, then the system associates the image with the report.
-- Given an unsupported file format, when the user attempts to upload it, then the system rejects the file and displays a format validation message.
-- Given an image that exceeds the maximum allowed file size, when the user attempts to upload it, then the system rejects the file and displays a size validation message.
+- Given a JPG, JPEG, or PNG image of 5 MB or less, when the user uploads it, then the system associates the image with the report.
+- Given a file in another format, or a file that is not a real image, when the user attempts to upload it, then the system rejects the file and displays a format validation message.
+- Given an image larger than 5 MB, when the user attempts to upload it, then the system rejects the file and displays a size validation message.
 - Given a valid attached image, when the report is saved, then the image remains associated with that report.
+- Given a report without an image, when the form is submitted, then the system saves the report, because the image is optional.
+- Given an existing report, when its creator edits it, then they can replace the image with a new one or remove it.
 - Given an image upload failure, when the system cannot associate the image with the report, then the system informs the user and does not display the upload as successful.
 
 ### Postconditions
 
 - A valid uploaded image is associated with the corresponding report.
-- The image can be displayed when users view the report.
+- The image can be displayed when users view the report and can be used by the AI description (FR22).
 
 ---
 
 ## FR06 — Browse Reports
 
-**Description:** As a Regular User, I want to browse approved lost and found reports, so that I can identify items that may be relevant to me.
+**Description:** As a member of the EAFIT community, I want to browse approved lost and found reports, so that I can identify items that may be relevant to me.
 
 | Attribute | Value |
 |-----------|-------|
 | **Priority** | Must |
 | **Sprint** | Sprint 1 |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Isabel Acevedo Acosta |
 
 ### Preconditions
 
-- The user is authenticated.
-- At least one report with Active status exists in the system.
+- The reports section is available. An account is not required to browse.
 
 ### Main Flow
 
 1. The user opens the reports section.
 2. The system retrieves reports with Active status.
-3. The system displays summary information for each report.
-4. The user browses the available reports.
+3. The system orders the reports from newest to oldest.
+4. The system displays summary information for each report: image, status, title, type, category, location, and date.
+5. The user browses the available reports and can open any of them (FR18).
 
 ### Acceptance Criteria
 
-- Given that Active reports exist, when the user opens the reports section, then the system displays the available Active reports.
-- Given a report with Pending Review status, when the user opens the reports section, then the report is not displayed.
-- Given a report with Rejected status, when the user opens the reports section, then the report is not displayed.
+- Given that Active reports exist, when the user opens the reports section, then the system displays the available Active reports, from newest to oldest.
+- Given a visitor who is not logged in, when they open the reports section, then the system displays the Active reports.
+- Given a report with Pending Review, Rejected, or Recovered status, when the user opens the reports section, then the report is not displayed.
 - Given that no Active reports exist, when the user opens the reports section, then the system displays an informative empty state.
 
 ### Postconditions
 
 - The user can view the list of publicly available reports.
 
+---
+
 ## FR07 — Search Items
 
-**Description:** As a Regular User, I want to search approved reports using relevant criteria, so that I can find lost or found items more efficiently.
+**Description:** As a member of the EAFIT community, I want to search approved reports using relevant criteria, so that I can find lost or found items more efficiently.
 
 | Attribute | Value |
 |-----------|-------|
 | **Priority** | Must |
 | **Sprint** | Sprint 1 |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Isabel Acevedo Acosta |
 
 ### Preconditions
 
-- The user is authenticated.
-- The reports section is available.
+- The reports section is available. An account is not required to search.
 
 ### Main Flow
 
-1. The user enters a keyword, category, or location.
+1. The user enters a keyword and, optionally, selects a category and a report type (Lost or Found).
 2. The user submits the search criteria.
 3. The system searches among reports with Active status.
-4. The system displays the matching reports.
+4. The system looks for the keyword in the title, description, location, category, and report type, without distinguishing uppercase and lowercase letters.
+5. The system displays the matching reports and keeps the selected filters visible.
+6. The user can clear the filters to see all Active reports again.
 
 ### Acceptance Criteria
 
-- Given search criteria that match one or more Active reports, when the user performs the search, then the system displays the matching reports.
+- Given a keyword that appears in the title, description, location, category, or type of one or more Active reports, when the user performs the search, then the system displays the matching reports.
+- Given a selected category or report type, when the user performs the search, then the system displays only the Active reports that match those filters.
 - Given search criteria that do not match any Active report, when the user performs the search, then the system displays an informative no-results message.
-- Given a report with Pending Review or Rejected status, when the user performs a search, then the report is excluded from the results.
+- Given a report with Pending Review, Rejected, or Recovered status, when the user performs a search, then the report is excluded from the results.
 - Given empty search criteria, when the user performs the search, then the system displays the complete list of Active reports.
+- Given applied filters, when the user selects Clear Filters, then the system displays the complete list of Active reports.
 
 ### Postconditions
 
 - The user can view the reports that match the submitted criteria.
+
 ---
 
 ## FR08 — Contact Reporter
@@ -551,7 +636,8 @@ Each functional requirement includes:
 |-----------|-------|
 | **Priority** | Must |
 | **Sprint** | Sprint 1 |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Isabel Acevedo Acosta |
 
 ### Preconditions
 
@@ -563,22 +649,26 @@ Each functional requirement includes:
 
 1. The user opens an Active report.
 2. The user selects the Contact Reporter option.
-3. The system opens the internal contact function associated with the report.
+3. The system opens the internal contact form associated with the report.
 4. The user writes and submits a message.
-5. The system sends the message to the report creator.
+5. The system stores the message and associates it with the report.
+6. The system sends an email notification to the report creator (FR15).
+7. The system returns the user to the report and confirms that the message was sent.
 
 ### Acceptance Criteria
 
 - Given an Active report created by another user, when the user selects Contact Reporter, then the system allows the user to send a message to the report creator.
 - Given a report with Pending Review, Rejected, or Recovered status, when the user attempts to contact the report creator, then the system prevents the action.
-- Given that the message is submitted successfully, when the system processes it, then the message is associated with the corresponding report.
-- Given that the user is the report creator, when the user views the report, then the Contact Reporter option is not displayed.
-- Given an empty message, when the user attempts to submit it, then the system prevents submission and displays a validation message.
+- Given that the message is submitted successfully, when the system processes it, then the message is associated with the corresponding report and the creator receives an email notification.
+- Given that the user is the report creator, when the user views the report, then the Contact Reporter option is not displayed, and opening the contact address directly is denied.
+- Given an empty message or a message with only spaces, when the user attempts to submit it, then the system prevents submission and displays a validation message.
+- Given a visitor who is not logged in, when they select Contact Reporter, then the system asks them to log in first.
 
 ### Postconditions
 
 - A message associated with the report exists between the contacting user and the report creator.
-- Personal contact information is not publicly exposed.
+- Personal contact information, such as the creator's email address, is not publicly exposed.
+
 ---
 
 ## FR09 — Access Administration Panel
@@ -589,7 +679,8 @@ Each functional requirement includes:
 |-----------|-------|
 | **Priority** | Must |
 | **Sprint** | Sprint 1 |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Isabel Acevedo Acosta |
 
 ### Preconditions
 
@@ -600,20 +691,23 @@ Each functional requirement includes:
 ### Main Flow
 
 1. The Administrator logs in to the application.
-2. The Administrator selects the administration panel.
-3. The system verifies the user's role.
-4. The system grants access to the administration functions.
+2. The Administrator selects the administration panel from the Administration menu.
+3. The system verifies the user's role and account status.
+4. The system displays the administration sections: report moderation, lost item statistics, categories, administrator accounts, and user accounts.
 
 ### Acceptance Criteria
 
 - Given an authenticated user with the Administrator role, when the user opens the administration panel, then the system grants access.
-- Given an authenticated Regular User, when the user attempts to access the administration panel, then the system denies access.
+- Given an authenticated Regular User, when the user attempts to access the administration panel, then the system denies access, returns the user to the previous page, and displays a message saying they do not have permission.
+- Given a visitor who is not logged in, when they attempt to open the administration panel, then the system redirects them to the login page.
 - Given an inactive Administrator account, when the user attempts to access the administration panel, then the system denies access.
 - Given successful access, when the panel loads, then the moderation and management options available to the Administrator are displayed.
+- Given a Regular User, when the navigation menu is displayed, then the Administration option is not shown.
 
 ### Postconditions
 
 - The Administrator can access the authorized administration functions.
+
 ---
 
 ## FR10 — Moderate Reports
@@ -624,7 +718,8 @@ Each functional requirement includes:
 |-----------|-------|
 | **Priority** | Must |
 | **Sprint** | Sprint 1 |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Isabel Acevedo Acosta |
 
 ### Preconditions
 
@@ -634,27 +729,32 @@ Each functional requirement includes:
 ### Main Flow
 
 1. The Administrator opens the moderation section.
-2. The system displays reports with Pending Review status.
+2. The system displays reports with Pending Review status, from newest to oldest.
 3. The Administrator selects a report.
 4. The system displays the report information and attached image.
-5. The Administrator reviews the report.
+5. The Administrator reviews the report and, if needed, edits or removes it (FR21).
 6. The Administrator approves or rejects the report.
 7. The system updates the report status.
-8. The system records the moderation action.
+8. The system records the responsible Administrator and the moderation time.
+9. The system sends an email notification to the report creator (FR15).
 
 ### Acceptance Criteria
 
 - Given a report with Pending Review status, when the Administrator approves it, then the system changes its status to Active.
 - Given a report with Pending Review status, when the Administrator rejects it, then the system changes its status to Rejected.
-- Given an approved report, when a Regular User browses reports, then the report is publicly visible.
-- Given a rejected report, when a Regular User browses or searches reports, then the report is not publicly visible.
+- Given an approved report, when users browse reports, then the report is publicly visible.
+- Given a rejected report, when users browse or search reports, then the report is not publicly visible.
 - Given a moderation action, when the system updates the report, then the system records the responsible Administrator and the action timestamp.
+- Given a report that is no longer pending, when an Administrator attempts to approve or reject it again, then the system prevents the action.
 - Given a user without the Administrator role, when the user attempts to moderate a report, then the system denies the action.
+- Given that no reports are pending, when the Administrator opens the moderation section, then the system displays an informative empty state.
 
 ### Postconditions
 
 - The report status is updated to Active or Rejected.
 - The moderation action is traceable.
+- The report creator is notified of the result by email.
+
 ---
 
 ## FR11 — Edit Report
@@ -665,25 +765,26 @@ Each functional requirement includes:
 |-----------|-------|
 | **Priority** | Should |
 | **Sprint** | Sprint 2 |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Sara Ruiz |
 
 ### Preconditions
 
 - The user is authenticated.
 - The user is the creator of the report.
-- The report exists in the system.
-- The report has not been deleted.
+- The report exists in the system and does not have Rejected status.
 
 ### Main Flow
 
 1. The user opens one of their reports.
-2. The user selects the Edit option.
+2. The user selects the Edit Report option.
 3. The system displays the current report information.
-4. The user modifies one or more editable fields.
+4. The user modifies the title, description, category, date, location, or image.
 5. The user submits the changes.
 6. The system validates the updated information.
 7. The system saves the changes.
 8. The system preserves the report's current status.
+9. The system returns the user to the report if it is Active, or to the reports list otherwise, and confirms the update.
 
 ### Acceptance Criteria
 
@@ -693,13 +794,14 @@ Each functional requirement includes:
 - Given an Active report, when the creator edits it, then the report remains Active and does not return to Pending Review.
 - Given a Pending Review report, when the creator edits it, then the report remains Pending Review.
 - Given a Recovered report, when the creator edits its information, then the report remains Recovered.
-- Given a Rejected report, when the creator attempts to edit it, then the system shall allow the edit only if rejected reports remain editable within the project scope.
+- Given a Rejected report, when the creator attempts to edit it, then the system denies the action, and the Edit Report option is not displayed.
 
 ### Postconditions
 
 - The report contains the updated information.
 - The report remains associated with its original creator.
 - The report preserves its status unless another authorized action changes it.
+
 ---
 
 ## FR12 — Delete Report
@@ -710,7 +812,8 @@ Each functional requirement includes:
 |-----------|-------|
 | **Priority** | Should |
 | **Sprint** | Sprint 2 |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Sara Ruiz |
 
 ### Preconditions
 
@@ -721,24 +824,26 @@ Each functional requirement includes:
 ### Main Flow
 
 1. The user opens one of their reports.
-2. The user selects the Delete option.
-3. The system displays a deletion confirmation message.
+2. The user selects the Delete Report option.
+3. The system displays a confirmation page with the report information and explains that the action cannot be undone.
 4. The user confirms the deletion.
-5. The system removes the report from the user's available reports.
-6. The system prevents the deleted report from appearing in public report lists and search results.
+5. The system permanently deletes the report and the messages other users sent about it.
+6. The system confirms the deletion and returns the user to the reports list.
 
 ### Acceptance Criteria
 
-- Given that the authenticated user is the report creator, when the user confirms the deletion, then the report is no longer available in the application.
+- Given that the authenticated user is the report creator, when the user confirms the deletion, then the report is permanently deleted from the application.
 - Given that the authenticated user is not the report creator, when the user attempts to delete the report, then the system denies the action.
-- Given that the user cancels the confirmation, when the deletion dialog closes, then the report remains unchanged.
+- Given that the user cancels the confirmation, when they return to the report, then the report remains unchanged.
 - Given a deleted report, when a user browses or searches reports, then the report is not displayed.
-- Given a deleted report, when its creator opens their report history, then the system handles the report according to the defined data-retention policy.
+- Given a deleted report, when its creator opens their report history, then the report no longer appears.
+- Given a deleted report, when someone opens its previous address, then the system displays a message saying the page is not available.
 
 ### Postconditions
 
-- The report is no longer publicly available.
-- The report cannot be edited or contacted through normal user functions.
+- The report and its contact messages no longer exist in the application.
+- The report cannot be viewed, edited, or contacted.
+
 ---
 
 ## FR13 — Mark Item as Recovered
@@ -749,7 +854,8 @@ Each functional requirement includes:
 |-----------|-------|
 | **Priority** | Should |
 | **Sprint** | Sprint 2 |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Sara Ruiz |
 
 ### Preconditions
 
@@ -761,23 +867,25 @@ Each functional requirement includes:
 
 1. The user opens their Active report.
 2. The user selects Mark as Recovered.
-3. The system displays a confirmation message.
+3. The system displays a confirmation page that explains the consequences.
 4. The user confirms the action.
-5. The system changes the report status from Active to Recovered.
-6. The system updates the report in public views.
+5. The system changes the report status from Active to Recovered and records the recovery date.
+6. The system removes the report from the public list and search results.
 
 ### Acceptance Criteria
 
-- Given an Active report owned by the authenticated user, when the user confirms the action, then the system changes the status to Recovered.
+- Given an Active report owned by the authenticated user, when the user confirms the action, then the system changes the status to Recovered and records the recovery date.
 - Given a report that is not owned by the authenticated user, when the user attempts to mark it as recovered, then the system denies the action.
-- Given a report with Pending Review or Rejected status, when the user attempts to mark it as recovered, then the system prevents the action.
-- Given a Recovered report, when users browse or search reports, then the system clearly identifies the report as Recovered or excludes it according to the defined browsing rules.
-- Given that the user cancels the confirmation, when the dialog closes, then the report remains Active.
+- Given a report with Pending Review, Rejected, or Recovered status, when the user attempts to mark it as recovered, then the system prevents the action.
+- Given a Recovered report, when users browse or search reports, then the report is not displayed.
+- Given a Recovered report, when its creator opens their report history, then the report is still displayed with Recovered status.
+- Given that the user cancels the confirmation, when they return to the report, then the report remains Active.
 
 ### Postconditions
 
-- The report status is Recovered.
+- The report status is Recovered and its recovery date is stored.
 - The report can no longer be contacted through the Contact Reporter function.
+
 ---
 
 ## FR14 — Manage Categories
@@ -788,7 +896,8 @@ Each functional requirement includes:
 |-----------|-------|
 | **Priority** | Should |
 | **Sprint** | Sprint 2 |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Isabel Acevedo Acosta |
 
 ### Preconditions
 
@@ -800,24 +909,27 @@ Each functional requirement includes:
 
 1. The Administrator opens the category management section.
 2. The system displays the current categories.
-3. The Administrator selects the option to create, edit, or remove a category.
-4. The Administrator enters or modifies the category information.
+3. The Administrator selects the option to create, edit, or delete a category.
+4. The Administrator enters or modifies the category name.
 5. The system validates the information.
-6. The system saves the change.
+6. The system saves the change and displays a confirmation message.
 7. The system updates the category list available in report forms.
 
 ### Acceptance Criteria
 
 - Given a valid category name that does not already exist, when the Administrator creates it, then the category becomes available for report classification.
 - Given an existing category, when the Administrator edits its name with valid information, then the system updates the category.
-- Given a duplicate category name, when the Administrator attempts to create or rename a category, then the system rejects the action and displays a validation message.
-- Given a category associated with existing reports, when the Administrator attempts to remove it, then the system shall apply the category deletion rule defined for the project.
+- Given a category name that already exists, including the same name with different uppercase or lowercase letters, when the Administrator attempts to create or rename a category, then the system rejects the action and displays a validation message.
+- Given an empty category name or a name with only spaces, when the Administrator submits the form, then the system rejects it and displays a validation message.
+- Given a category used by one or more reports, when the Administrator attempts to delete it, then the system prevents the deletion and explains that the category is in use.
+- Given a category that is not used by any report, when the Administrator confirms the deletion, then the system deletes it.
 - Given a Regular User, when the user attempts to access category management, then the system denies access.
 
 ### Postconditions
 
 - The category list reflects the authorized change.
 - Report creation and editing forms use the updated category list.
+- The team can load the same set of default categories in any installation with a single command.
 
 ---
 
@@ -829,7 +941,8 @@ Each functional requirement includes:
 |-----------|-------|
 | **Priority** | Should |
 | **Sprint** | Sprint 2 |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Isabel Acevedo Acosta |
 
 ### Preconditions
 
@@ -839,15 +952,15 @@ Each functional requirement includes:
 
 ### Main Flow
 
-1. A relevant event occurs in the application.
-2. The system identifies the affected user.
-3. The system prepares an email notification containing the relevant event information.
-4. The system sends the notification to the user's institutional email address.
-5. The system records the notification result.
+1. A relevant event occurs in the application: a contact message, an approval, or a rejection.
+2. The system identifies the report creator.
+3. The system prepares an email notification containing the report title and the event information.
+4. The system sends the notification to the creator's institutional email address.
+5. If the delivery fails, the system records the error.
 
 ### Acceptance Criteria
 
-- Given that another user contacts the creator of an Active report, when the message is submitted, then the system sends an email notification to the report creator.
+- Given that another user contacts the creator of an Active report, when the message is submitted, then the system sends an email notification to the report creator that includes the message.
 - Given that an Administrator approves a report, when the report status changes to Active, then the system sends an email notification to the report creator.
 - Given that an Administrator rejects a report, when the report status changes to Rejected, then the system sends an email notification to the report creator.
 - Given a failure while sending an email, when the failure occurs, then the system records the error without reversing the main application action.
@@ -856,18 +969,20 @@ Each functional requirement includes:
 ### Postconditions
 
 - The affected user receives an email notification when delivery succeeds.
-- The notification result is recorded by the system.
+- Delivery failures are recorded in the application log.
+
 ---
 
 ## FR16 — Report History
 
-**Description:** As a Regular User, I want to view the reports I have previously created, so that I can review their information and current status.
+**Description:** As a user, I want to view the reports I have previously created, so that I can review their information and current status.
 
 | Attribute | Value |
 |-----------|-------|
 | **Priority** | Should |
 | **Sprint** | Sprint 2 |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Sara Ruiz |
 
 ### Preconditions
 
@@ -878,22 +993,24 @@ Each functional requirement includes:
 
 1. The user opens the My Reports section.
 2. The system identifies the authenticated user.
-3. The system retrieves the reports created by that user.
+3. The system retrieves the reports created by that user, from newest to oldest.
 4. The system displays each report with its summary information and current status.
-5. The user selects a report to view its complete information.
+5. The system displays the actions available for each report according to its status.
+6. The user selects a report to view its complete information.
 
 ### Acceptance Criteria
 
-- Given an authenticated user who has created reports, when the user opens the My Reports section, then the system displays all reports associated with that user.
-- Given reports with different statuses, when the report history is displayed, then the system shows the current status of each report.
-- Given a user who has not created any reports, when the user opens the My Reports section, then the system displays an informative empty state.
+- Given an authenticated user who has created reports, when the user opens the My Reports section, then the system displays all reports associated with that user, from newest to oldest.
+- Given reports with Pending Review, Active, Recovered, or Rejected status, when the report history is displayed, then each report is shown with its current status.
+- Given a report in the history, when it is displayed, then only the actions allowed for its status are offered: Edit for all except Rejected, Mark as Recovered only for Active, and Delete.
+- Given a user who has not created any reports, when the user opens the My Reports section, then the system displays an informative empty state with options to report a lost or found item.
 - Given an authenticated user, when the report history is displayed, then the system does not include reports created by other users.
-- Given a report with Pending Review, Active, Recovered, or Rejected status, when its creator opens the report history, then the report is displayed with the corresponding status.
 
 ### Postconditions
 
 - The user can view the reports associated with their account.
 - No report information is modified by viewing the report history.
+
 ---
 
 ## FR17 — Report Submission Confirmation
@@ -904,7 +1021,8 @@ Each functional requirement includes:
 |-----------|-------|
 | **Priority** | Should |
 | **Sprint** | Sprint 2 |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Isabel Acevedo Acosta |
 
 ### Preconditions
 
@@ -918,13 +1036,13 @@ Each functional requirement includes:
 2. The system validates the report information.
 3. The system creates the report with Pending Review status.
 4. The system displays a submission confirmation message.
-5. The confirmation informs the user that the report is awaiting administrative review.
+5. The confirmation informs the user that the report is awaiting administrative review and will become public after approval.
 
 ### Acceptance Criteria
 
 - Given a valid lost item report, when the user submits it successfully, then the system displays a confirmation message.
 - Given a valid found item report, when the user submits it successfully, then the system displays a confirmation message.
-- Given a successfully submitted report, when the confirmation is displayed, then it indicates that the report has Pending Review status.
+- Given a successfully submitted report, when the confirmation is displayed, then it indicates that the report has Pending Review status and will become publicly visible after administrator approval.
 - Given invalid or incomplete report information, when the user attempts to submit the form, then the system does not display a success confirmation.
 - Given an error that prevents the report from being stored, when the submission fails, then the system displays an error message instead of a success confirmation.
 
@@ -943,39 +1061,39 @@ Each functional requirement includes:
 |-----------|-------|
 | **Priority** | Should |
 | **Sprint** | Sprint 2 |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Sara Ruiz |
 
 ### Preconditions
 
-- The user is authenticated.
 - The selected report exists.
-- The user is authorized to view the selected report.
+- The report is Active, or the user is its creator.
 
 ### Main Flow
 
 1. The user selects a report from a report list, search result, or report history.
 2. The system retrieves the complete information associated with the report.
-3. The system displays the report title.
-4. The system displays the item description and category.
-5. The system displays the report type, date, and location.
-6. The system displays the attached image.
-7. The system displays the current report status.
-8. The system displays the actions available to the user according to their role and relationship with the report.
+3. The system displays the report title, description, category, type, date, location, and status.
+4. The system displays the attached image, if there is one.
+5. The system displays the creator as "BackToYou community member", without their name or email.
+6. The system displays the actions available to the user according to their relationship with the report.
 
 ### Acceptance Criteria
 
-- Given an Active report selected from the public report list, when the user opens it, then the system displays its complete information.
-- Given a report selected by its creator from the My Reports section, when the creator opens it, then the system displays its complete information and current status.
+- Given an Active report, when any user opens it, including visitors who are not logged in, then the system displays its complete information.
+- Given a report selected by its creator from the My Reports section, when the creator opens it, then the system displays its complete information and current status, whatever that status is.
 - Given a report with an attached image, when the report details are displayed, then the corresponding image is shown.
-- Given a report without an available image, when the report details are displayed, then the remaining report information is still shown.
-- Given a report that does not exist or is unavailable to the user, when the user attempts to open it, then the system displays an informative message.
-- Given an Active report created by another user, when its details are displayed, then the Contact Reporter action is available.
-- Given a report owned by the authenticated user, when its details are displayed, then the actions authorized for the creator are available.
+- Given a report without an image, when the report details are displayed, then the remaining report information is still shown.
+- Given a report that does not exist, or that is not Active and belongs to another user, when someone attempts to open it, then the system returns them to the previous page with a neutral message saying the page is not available, without revealing whether the report exists.
+- Given an Active report created by another user, when an authenticated user views it, then the Contact Reporter action is available.
+- Given a report owned by the authenticated user, when its details are displayed, then the creator's actions are available: Edit Report, Mark as Recovered, and Delete Report, according to the report status.
+- Given any report, when its details are displayed, then the creator's name and email address are not shown.
 
 ### Postconditions
 
 - The user can view the complete information of the selected report.
 - No report information is modified by viewing its details.
+
 ---
 
 ## FR19 — Manage User Accounts
@@ -986,7 +1104,8 @@ Each functional requirement includes:
 |-----------|-------|
 | **Priority** | Could |
 | **Sprint** | Sprint 3 |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Sara Ruiz |
 
 ### Preconditions
 
@@ -997,239 +1116,267 @@ Each functional requirement includes:
 ### Main Flow
 
 1. The Administrator opens the user management section.
-2. The system displays the registered Regular User accounts.
-3. The Administrator searches for or selects a user account.
+2. The system displays the registered Regular User accounts, ordered by email.
+3. The Administrator searches for an account by name or email, or selects one from the list.
 4. The system displays the account information and current status.
-5. The Administrator activates or deactivates the selected account.
-6. The system requests confirmation of the account status change.
+5. The Administrator selects Activate or Deactivate.
+6. The system displays a confirmation page that explains the consequences.
 7. The Administrator confirms the action.
 8. The system updates the account status.
-9. The system records the administrative action.
+9. The system records the responsible Administrator and the time of the change.
 
 ### Acceptance Criteria
 
 - Given an active Regular User account, when the Administrator confirms its deactivation, then the system changes the account status to inactive.
 - Given an inactive Regular User account, when the Administrator confirms its activation, then the system changes the account status to active.
 - Given an inactive account, when the user attempts to log in, then the system denies access.
+- Given a user who is logged in when their account is deactivated, when they open any page, then the system closes their session immediately.
 - Given a reactivated account and valid credentials, when the user logs in, then the system grants access to the Regular User functions.
+- Given a search by name or email, when the Administrator submits it, then the system displays only the matching Regular User accounts.
+- Given an Administrator account, when the Administrator opens the user management section, then that account is not listed there; Administrator accounts are managed in FR20.
 - Given a Regular User, when the user attempts to access the user management section, then the system denies access.
 - Given an administrative account status change, when the system completes the action, then it records the responsible Administrator and timestamp.
-- Given that the Administrator cancels the confirmation, when the dialog closes, then the user account remains unchanged.
+- Given that the Administrator cancels the confirmation, when they return to the list, then the user account remains unchanged.
 
 ### Postconditions
 
 - The selected Regular User account reflects the updated status.
 - The account management action is traceable.
+- The reports of a deactivated user keep their current status.
+
 ---
 
 ## FR20 — Manage Administrator Accounts
 
-**Description:** As an authorized Administrator, I want to grant or revoke Administrator privileges, so that administrative responsibilities can be assigned securely.
+**Description:** As an Administrator, I want to create, edit, activate, and deactivate administrator accounts, and grant or revoke Administrator privileges, so that administrative responsibilities can be assigned and controlled securely.
 
 | Attribute | Value |
 |-----------|-------|
 | **Priority** | Could |
 | **Sprint** | Sprint 3 |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Sara Ruiz |
 
 ### Preconditions
 
-- The user is authenticated as an Administrator.
-- The Administrator is authorized to manage Administrator privileges.
-- The account being managed exists in the system.
+- The user is authenticated as an active Administrator.
+- The account being managed exists in the system, except when creating a new administrator.
 
 ### Main Flow
 
-1. The authorized Administrator opens the administrator management section.
-2. The system displays the accounts and their assigned roles.
-3. The Administrator selects an account.
-4. The Administrator selects the option to grant or revoke Administrator privileges.
-5. The system requests confirmation.
-6. The Administrator confirms the role change.
-7. The system validates that the action does not leave the application without an active Administrator.
-8. The system updates the selected account's role.
-9. The system records the role management action.
+1. The Administrator opens the administrator management section.
+2. The system displays all accounts with their name, email, role, and status.
+3. The Administrator selects one of these actions:
+   - **New Administrator:** enters the full name, institutional email, and password of a new account.
+   - **Edit:** changes the name or institutional email of an administrator.
+   - **Activate or Deactivate:** changes the status of an administrator account.
+   - **Grant Admin or Revoke Admin:** changes the role of an account.
+4. For status and role changes, the system displays a confirmation page.
+5. The Administrator confirms the action.
+6. The system validates that the action does not leave the application without an active Administrator.
+7. The system applies the change.
+8. The system records the responsible Administrator and the time of the change.
 
 ### Acceptance Criteria
 
-- Given an eligible Regular User account, when an authorized Administrator grants Administrator privileges, then the system assigns the Administrator role to that account.
-- Given an Administrator account, when an authorized Administrator revokes its privileges, then the system changes the account to the Regular User role.
-- Given the last active Administrator account, when an attempt is made to revoke its Administrator privileges, then the system prevents the action.
-- Given an Administrator who is not authorized to manage Administrator privileges, when the user attempts to change another account's role, then the system denies the action.
+- Given valid information, when an Administrator creates a new administrator account, then the system creates it with the Administrator role, using the institutional email as the username.
+- Given an email that does not end in `@eafit.edu.co`, or that is already used by another account, when an Administrator creates or edits an account, then the system rejects the action and displays a validation message.
+- Given an administrator account, when an Administrator edits its name or email with valid information, then the system saves the change, and the account logs in with the new email.
+- Given an eligible Regular User account, when an Administrator grants Administrator privileges, then the system assigns the Administrator role to that account.
+- Given an Administrator account, when an Administrator revokes its privileges, then the system changes the account to the Regular User role.
+- Given an active administrator account, when an Administrator confirms its deactivation, then the account can no longer log in, and any open session is closed.
+- Given an inactive administrator account, when an Administrator confirms its activation, then the account can log in again.
+- Given the last active Administrator account, when an attempt is made to revoke its privileges, deactivate it, or delete it, then the system prevents the action and explains why.
+- Given an Administrator who revokes their own privileges, when the change is saved, then the system takes them to the home page with a message, instead of showing a page they can no longer access.
+- Given an Administrator who deactivates their own account, when the change is saved, then the system logs them out and takes them to the login page.
 - Given a Regular User, when the user attempts to access the administrator management section, then the system denies access.
-- Given a successful role change, when the system completes the action, then it records the responsible Administrator and timestamp.
-- Given that the Administrator cancels the confirmation, when the dialog closes, then the selected account's role remains unchanged.
+- Given a successful role or status change, when the system completes the action, then it records the responsible Administrator and timestamp.
+- Given that the Administrator cancels the confirmation, when they return to the list, then the selected account remains unchanged.
+- Given the Django administration site, when an account role or status is changed there, then the same rules apply: the last active Administrator is protected and the change is recorded.
 
 ### Postconditions
 
-- The selected account reflects the assigned role.
+- The selected account reflects the requested change.
 - At least one active Administrator remains in the application.
-- The role management action is traceable.
-
-## Additional Requirements in the Backlog (Not Included in the Top 20 Prioritized Requirements)
-
-The following requirements remain in the GitHub Backlog for future sprints but are **not** included in the 20 prioritized requirements for this delivery.
+- The role and status management actions are traceable.
 
 ---
 
-## FR21 — Dashboard Statistics
+## Additional Requirements (FR21–FR26)
 
-**Description:** As an Administrator, I want to view a summary of key report and user figures on the administration overview, so that I can quickly understand the current state of BackToYou and identify pending work.
+FR01–FR20 are the 20 prioritized requirements of the project. The following requirements were added to the backlog afterwards: **FR21–FR25 were delivered in Sprint 3**, and **FR26 is planned for Sprint 4**.
+
+
+## FR21 — Edit and Remove Pending Reports
+
+**Description:** As an Administrator, I want to edit or remove a report while it is still pending review, so that I can correct small mistakes before publishing it or discard reports that should never become public.
 
 | Attribute | Value |
 |-----------|-------|
-| **Priority** | Won't (for now) |
-| **Sprint** | Backlog |
-| **Responsible** | To be assigned |
+| **Priority** | Could |
+| **Sprint** | Sprint 3 |
+| **Status** | Done |
+| **Responsible** | Sara Ruiz |
+
+> FR21 was originally listed as *Dashboard Statistics*. It was redefined in Sprint 3 to describe the moderation tools that the application implements. The statistics view is covered by FR25.
 
 ### Preconditions
 
-- The user is authenticated as an Administrator.
-- The Administrator has access to the administration section.
+- The user is authenticated as an active Administrator.
+- The report exists and has Pending Review status.
 
 ### Main Flow
 
-1. The Administrator opens the administration overview.
-2. The system calculates the number of reports in each status: Pending Review, Active, Recovered, and Rejected.
-3. The system calculates the number of Lost and Found reports.
-4. The system calculates the number of registered Regular User accounts.
-5. The system displays each figure as a summary indicator.
-6. The Administrator selects an indicator.
-7. The system displays the list of records that correspond to the selected indicator.
+1. The Administrator opens a pending report from the moderation section (FR10).
+2. The Administrator selects **Edit** or **Remove**.
+3. **Edit:** the system displays the report fields with their current values. The Administrator corrects the information and saves it. The system keeps the report in Pending Review and returns to the review page.
+4. **Remove:** the system displays a confirmation page that explains that the action cannot be undone. The Administrator confirms, and the system permanently deletes the report.
+5. The system displays a confirmation message.
 
 ### Acceptance Criteria
 
-- Given existing reports in different statuses, when the Administrator opens the administration overview, then the system displays the correct number of reports for each status.
-- Given a report whose status changes, when the Administrator reloads the overview, then the figures reflect the updated status.
-- Given no reports in a specific status, when the overview is displayed, then the system shows zero for that indicator.
-- Given the Pending Review indicator, when the Administrator selects it, then the system displays the list of reports pending review.
-- Given a Regular User, when the user attempts to access the administration overview, then the system denies access.
+- Given a Pending Review report, when an Administrator saves valid changes, then the system updates the report and keeps its Pending Review status.
+- Given invalid or empty required fields, when the Administrator saves the changes, then the system prevents the update and identifies the invalid fields.
+- Given a Pending Review report, when an Administrator confirms its removal, then the system permanently deletes it, and it never becomes publicly visible.
+- Given the removal confirmation page, when the Administrator opens it without confirming, then the report is not deleted.
+- Given a report that is Active, Recovered, or Rejected, when an Administrator attempts to edit or remove it through these options, then the system prevents the action.
+- Given a Regular User, when they attempt to edit or remove a pending report through these options, then the system denies access.
 
 ### Postconditions
 
-- The Administrator can view up-to-date summary figures.
-- No report or account information is modified by viewing the statistics.
+- An edited report keeps its Pending Review status until it is approved or rejected.
+- A removed report no longer exists in the application, and its creator is not notified.
 
 ---
 
 ## FR22 — AI-Based Object Description
 
-**Description:** As a user, I want the system to suggest a description of my item based on its uploaded image, so that I can create a complete and accurate report with less effort.
+**Description:** As a user creating a report, I want the system to suggest a title, description, and category based on the photo of my item, so that I can create a complete and accurate report with less effort.
 
 | Attribute | Value |
 |-----------|-------|
-| **Priority** | Won't (for now) |
-| **Sprint** | Backlog |
-| **Responsible** | To be assigned |
+| **Priority** | Could |
+| **Sprint** | Sprint 3 |
+| **Status** | Done |
+| **Responsible** | Sara Ruiz |
 
 ### Preconditions
 
 - The user is authenticated.
-- The user is creating or editing a Lost or Found report.
+- The user is creating a Lost or Found report.
 - The user has selected the AI-assisted description method (FR23).
-- The user has uploaded a valid image of the item.
+- The AI service is configured for the application.
 
 ### Main Flow
 
-1. The user uploads an image of the item.
-2. The user requests an AI-generated description.
-3. The system sends the image to the AI description service.
-4. The system receives a suggested title, description, and category.
-5. The system fills the corresponding report fields with the suggestions.
-6. The system indicates that the fields were generated automatically.
+1. The user uploads a photo of the item.
+2. The user selects **Suggest description with AI**.
+3. The system validates that the photo is a JPG, JPEG, or PNG image of 5 MB or less.
+4. The system sends the photo, the report type, and the list of existing categories to the AI description service (Hugging Face).
+5. The system receives a suggested title, description, and category.
+6. The system fills the corresponding report fields and indicates that they were generated automatically.
 7. The user reviews, edits, or discards the suggestions.
 8. The user submits the report.
 
 ### Acceptance Criteria
 
-- Given a valid item image, when the user requests an AI-generated description, then the system fills the title, description, and category fields with suggested values.
-- Given AI-generated suggestions, when they are displayed, then the user can edit or discard every suggested field before submitting.
-- Given AI-generated suggestions, when the user has not submitted the form, then the system does not create the report automatically.
+- Given a valid photo, when the user requests an AI suggestion, then the system fills the title, description, and category fields with suggested values.
+- Given AI-generated suggestions, when they are displayed, then the user can edit or replace every suggested field before submitting.
+- Given AI-generated suggestions, when the user has not submitted the form, then the system does not create the report.
 - Given a suggested category that does not exist in the system, when the suggestions are applied, then the category field is left for the user to select.
-- Given that the AI service is unavailable or returns an error, when the user requests a description, then the system displays an informative message and allows the user to complete the fields manually.
-- Given an image that does not clearly show an item, when the AI service cannot produce a description, then the system informs the user and keeps the form editable.
+- Given a photo that shows personal data, such as a name or a student ID number, when the AI describes it, then the suggestion does not copy that data.
+- Given that the AI service is unavailable, fails, or takes longer than 45 seconds, when the user requests a suggestion, then the system displays an informative message and keeps the form available to complete manually.
+- Given a photo that does not clearly show an item, when the AI cannot identify it, then the system informs the user and keeps the form editable.
+- Given a file that is not a valid image or is larger than 5 MB, when the user requests a suggestion, then the system rejects it without contacting the AI service.
+- Given that the AI service is not configured, when the form is displayed, then the AI button is disabled and the form works manually.
 
 ### Postconditions
 
 - The report form contains AI-suggested information reviewed by the user.
-- The report is created only after the user confirms and submits it.
+- The report is created only after the user submits it.
 - The report follows the standard moderation workflow (Pending Review).
+
+### Future Improvements
+
+- Offer the AI suggestion when editing an existing report, not only when creating one.
 
 ---
 
 ## FR23 — Description Method Selection
 
-**Description:** As a user, I want to choose whether to describe my item manually or with AI assistance, so that I can create my report in the way that is most convenient for me.
+**Description:** As a user creating a report, I want to choose whether to describe my item manually or with AI assistance, so that I can create my report in the way that is most convenient for me.
 
 | Attribute | Value |
 |-----------|-------|
-| **Priority** | Won't (for now) |
-| **Sprint** | Backlog |
-| **Responsible** | To be assigned |
+| **Priority** | Could |
+| **Sprint** | Sprint 3 |
+| **Status** | Done |
+| **Responsible** | Isabel Acevedo Acosta |
 
 ### Preconditions
 
 - The user is authenticated.
-- The user has started creating a Lost or Found report.
+- The user is creating a Lost or Found report.
 
 ### Main Flow
 
 1. The user opens the report creation form.
-2. The system displays the available description methods: Manual and AI-assisted.
+2. The system displays the description methods **Manual** and **AI-assisted**, with Manual selected by default.
 3. The user selects a description method.
-4. If the user selects Manual, the system displays the standard empty report fields.
-5. If the user selects AI-assisted, the system requests an item image and starts the flow described in FR22.
-6. The user can change the selected method before submitting the report.
+4. If the user selects Manual, the system displays the report fields without the AI controls.
+5. If the user selects AI-assisted, the system displays the AI controls described in FR22.
+6. The user can change the method at any time before submitting the report.
 7. The user completes and submits the report.
 
 ### Acceptance Criteria
 
-- Given the report creation form, when it is opened, then the system displays the Manual and AI-assisted options.
+- Given the report creation form for a Lost or Found item, when it is opened, then the system displays the Manual and AI-assisted options, with Manual selected.
 - Given that the user selects Manual, when the form is displayed, then the user can complete all fields without using AI.
-- Given that the user selects AI-assisted, when the form is displayed, then the system requests an item image before generating suggestions.
-- Given that the AI-assisted method is unavailable, when the form is opened, then the system disables that option and allows the user to continue with the Manual method.
-- Given that the user switches from AI-assisted to Manual, when the change is made, then the information already entered in the form is kept.
+- Given that the user selects AI-assisted, when the form is displayed, then the system shows the AI controls.
+- Given that the AI service is not available, when the user selects AI-assisted, then the AI controls are disabled with an explanation, and the user can still complete the form manually.
+- Given that the user switches between methods, when the change is made, then the information already entered in the form is kept.
+- Given a submission without a method, when the system receives it, then it treats the method as Manual.
+- Given an invalid method value, when the form is submitted, then the system rejects it.
 
 ### Postconditions
 
-- The report is created with the description method selected by the user.
+- The report is created with the information completed by the user, using the selected method.
 - The user can always complete a report manually.
 
 ---
 
 ## FR24 — Recent Reports Feed
 
-**Description:** As a user, I want to see the most recently published reports on the home page, so that I can quickly identify items that may be relevant to me.
+**Description:** As a member of the EAFIT community, I want to see the most recently published reports on the home page, so that I can quickly identify items that may be relevant to me.
 
 | Attribute | Value |
 |-----------|-------|
-| **Priority** | Won't (for now) |
-| **Sprint** | Backlog |
-| **Responsible** | To be assigned |
+| **Priority** | Could |
+| **Sprint** | Sprint 3 |
+| **Status** | Done |
+| **Responsible** | Isabel Acevedo Acosta |
 
 ### Preconditions
 
-- The user is on the BackToYou home page.
-- At least one report has been approved by an Administrator.
+- The user is on the BackToYou home page. An account is not required.
 
 ### Main Flow
 
 1. The user opens the home page.
-2. The system retrieves the most recent Active reports.
-3. The system orders the reports from newest to oldest.
-4. The system displays a limited number of reports in the feed.
-5. For each report, the system displays the title, report type, category, location, date, and image.
-6. The user selects a report from the feed.
-7. The system displays the report details (FR18).
+2. The system retrieves the Active reports.
+3. The system orders them by publication date, from newest to oldest.
+4. The system displays up to 6 reports in the **Recently Published Reports** section.
+5. For each report, the system displays the image, status, title, type, category, location, and date.
+6. The user selects a report to see its details (FR18), or selects **Browse All Reports** to open the full list (FR06).
 
 ### Acceptance Criteria
 
-- Given several Active reports, when the home page is opened, then the system displays them ordered from newest to oldest.
+- Given several Active reports, when the home page is opened, then the system displays them ordered from the most recently published.
 - Given reports in Pending Review, Rejected, or Recovered status, when the feed is displayed, then those reports are not included.
-- Given more Active reports than the feed limit, when the feed is displayed, then only the most recent reports up to the limit are shown, with an option to view all reports.
+- Given more than 6 Active reports, when the feed is displayed, then only the 6 most recent reports are shown, together with the option to browse all reports.
 - Given no Active reports, when the home page is opened, then the system displays an informative message instead of the feed.
 - Given a report in the feed, when the user selects it, then the system opens its report details.
-- Given a report without an available image, when it is displayed in the feed, then the system shows a placeholder and the remaining information.
+- Given a visitor who is not logged in, when they open the home page, then the feed is displayed.
 
 ### Postconditions
 
@@ -1240,89 +1387,92 @@ The following requirements remain in the GitHub Backlog for future sprints but a
 
 ## FR25 — Lost Item Statistics Dashboard
 
-**Description:** As an Administrator, I want to analyze lost and found item statistics by category, location, and period, so that I can identify recurring patterns and support decisions to reduce item loss on campus.
+**Description:** As an Administrator, I want to see statistics about lost item reports, so that I can understand how many items are reported, how many are recovered, and which categories are lost most often.
 
 | Attribute | Value |
 |-----------|-------|
-| **Priority** | Won't (for now) |
-| **Sprint** | Backlog |
-| **Responsible** | To be assigned |
+| **Priority** | Could |
+| **Sprint** | Sprint 3 |
+| **Status** | Done |
+| **Responsible** | Isabel Acevedo Acosta |
 
 ### Preconditions
 
-- The user is authenticated as an Administrator.
-- The Administrator has access to the administration section.
-- Reports exist in the system.
+- The user is authenticated as an active Administrator.
 
 ### Main Flow
 
-1. The Administrator opens the statistics dashboard.
-2. The system displays the number of Lost and Found reports for the default period.
-3. The system displays the distribution of reports by category.
-4. The system displays the locations with the highest number of reports.
-5. The system displays the recovery rate (Recovered reports compared with approved reports).
-6. The system displays the evolution of reports over time.
-7. The Administrator filters the statistics by date range, report type, or category.
-8. The system updates all indicators and charts according to the selected filters.
+1. The Administrator opens **Lost Item Statistics** from the administration panel.
+2. The system counts all stored Lost reports and how many are Active, Recovered, Pending Review, and Rejected.
+3. The system calculates the recovery rate: Recovered divided by Active plus Recovered.
+4. The system displays the number of Lost reports by category.
+5. The system displays the number of Lost reports submitted in each of the last 12 calendar months, marking the current month as partial.
 
 ### Acceptance Criteria
 
-- Given existing reports, when the Administrator opens the dashboard, then the system displays statistics by category, location, and period.
-- Given a selected date range, when the filter is applied, then all indicators and charts include only the reports within that range.
-- Given a selected category or report type, when the filter is applied, then the statistics are updated accordingly.
-- Given approved and recovered reports, when the recovery rate is displayed, then it is calculated from the reports included in the current filters.
-- Given filters that match no reports, when they are applied, then the system displays an informative message instead of empty charts.
-- Given Rejected reports, when statistics are calculated, then they are excluded from the recovery rate.
+- Given stored Lost reports, when the Administrator opens the dashboard, then the system displays the total and the count for each status.
+- Given Active and Recovered Lost reports, when the recovery rate is displayed, then it is calculated as Recovered ÷ (Active + Recovered); Pending Review and Rejected reports are excluded.
+- Given no Active or Recovered Lost reports, when the dashboard is displayed, then the recovery rate is shown as not available instead of a misleading value.
+- Given Lost reports in several categories, when the dashboard is displayed, then the system shows the number of reports per category, from highest to lowest.
+- Given Lost reports created in different months, when the dashboard is displayed, then the system shows the monthly totals for the last 12 months.
+- Given that no Lost reports exist, when the dashboard is displayed, then the system shows an informative message instead of empty charts.
+- Given deleted reports, when statistics are calculated, then they are not included.
 - Given a Regular User, when the user attempts to access the statistics dashboard, then the system denies access.
 
 ### Postconditions
 
-- The Administrator can view statistics based on the selected filters.
+- The Administrator can view up-to-date statistics about Lost reports.
 - No report information is modified by viewing the statistics.
+
+### Future Improvements
+
+- Statistics for Found reports.
+- Filters by date range, report type, and category.
+- The locations with the highest number of reports.
 
 ---
 
-## FR26 — Report Review Notification
+## FR26 — In-App Report Review Notification
 
-**Description:** As a user, I want to be notified when an Administrator approves or rejects my report, so that I know whether my report is public or needs to be corrected.
+**Description:** As a user, I want to see inside BackToYou when an Administrator approves or rejects my report, and why it was rejected, so that I know whether my report is public or needs to be corrected.
 
 | Attribute | Value |
 |-----------|-------|
-| **Priority** | Won't (for now) |
-| **Sprint** | Backlog |
+| **Priority** | Won't for now |
+| **Sprint** | Sprint 4 |
+| **Status** | Pending |
 | **Responsible** | To be assigned |
+
+> The email notification for approved and rejected reports was delivered in Sprint 2 as part of FR15. FR26 covers only what is still pending: the in-app notification and the rejection reason.
 
 ### Preconditions
 
 - The user has created a report.
-- The report is in Pending Review status.
-- An Administrator has reviewed the report.
+- The report has Pending Review status.
+- An Administrator reviews the report.
 
 ### Main Flow
 
-1. The Administrator approves or rejects the report.
+1. The Administrator approves or rejects the report. When rejecting it, the Administrator writes the reason.
 2. The system updates the report status to Active or Rejected.
-3. The system generates a notification for the report creator.
-4. The notification includes the report title, the review result, and the review date.
-5. If the report was rejected, the notification includes the reason provided by the Administrator.
-6. The system sends the notification by email to the creator's institutional address.
-7. The system displays the notification in the creator's My Reports section.
-8. The user opens the notification and accesses the report details.
+3. The system creates a notification for the report creator with the report title, the result, the review date, and, if rejected, the reason.
+4. The system shows the notification in the creator's My Reports section.
+5. The system includes the rejection reason in the email notification (FR15).
+6. The user opens the notification and accesses the report details.
 
 ### Acceptance Criteria
 
-- Given a report in Pending Review, when an Administrator approves it, then the creator receives a notification indicating that the report is now public.
-- Given a report in Pending Review, when an Administrator rejects it, then the creator receives a notification that includes the rejection reason.
-- Given a sent notification, when the user opens it, then the system displays the related report details.
-- Given that the email cannot be delivered, when the review is completed, then the review result is still saved and the notification remains visible in My Reports.
+- Given a Pending Review report, when an Administrator approves it, then the creator sees an in-app notification that the report is now public.
+- Given a Pending Review report, when an Administrator rejects it, then the system requires a rejection reason, and the creator sees it in the notification and in the email.
+- Given a notification, when the user opens it, then the system displays the related report details.
+- Given that the email cannot be delivered, when the review is completed, then the review result is saved and the in-app notification remains visible.
 - Given a notification about a report, when another user attempts to view it, then the system denies access.
-- Given a report that was already reviewed, when no status change occurs, then the system does not send a duplicate notification.
+- Given a report that was already reviewed, when no status change occurs, then the system does not create a duplicate notification.
 
 ### Postconditions
 
-- The report creator is informed of the review result.
-- The report status reflects the Administrator's decision.
-- The notification is associated with the corresponding report.
+- The report creator is informed of the review result inside the application.
+- A rejected report keeps the reason written by the Administrator.
 
 ---
 
@@ -1334,29 +1484,32 @@ The following requirements remain in the GitHub Backlog for future sprints but a
 |-----------|-------|
 | **Priority** | Must |
 | **Sprint** | Sprint 3 |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Sara Ruiz |
 
 ### Preconditions
 
 - All pages extend the shared base template.
-- The brand manual defines the layout grid and breakpoints.
 
 ### Main Flow
 
-1. The system places the content of every page inside a centered main container with a maximum width of 1120 px.
-2. The system applies consistent side margins: 32 px on desktop and 16 px on mobile.
-3. The system aligns the header, the main content, and the footer to the same container edges.
-4. The system organizes the home page in this order: header, hero, recent reports, and footer.
-5. The system displays report cards in a grid of 4 columns on desktop, 2 columns on tablet, and 1 column on mobile.
-6. The system applies a consistent spacing scale (multiples of 4 px) between elements and sections.
+1. The system places the header, the content, and the footer of every page inside the same centered container, with a maximum width of 1120 px.
+2. The system applies side margins of 32 px on wide screens and 16 px on screens of 600 px or less.
+3. On screens of 1080 px or less, the system replaces the horizontal menu with a **Menu** button that opens the options as a vertical list.
+4. The system displays report cards in 4 columns on wide screens, 2 columns from 1080 px, and 1 column from 599 px.
+5. The system centers forms (up to 680 px wide) and report details (up to 880 px wide).
+6. The system applies a spacing scale based on multiples of 4 px between sections.
 
 ### Acceptance Criteria
 
 - Given a screen wider than 1120 px, when any page is displayed, then its content is horizontally centered with equal empty space on both sides.
 - Given any page, when it is displayed, then the header, content, and footer start and end at the same horizontal edges.
 - Given a screen width of 360 px, when any page is displayed, then there is no horizontal scrolling and all content remains visible.
+- Given a screen of 1080 px or less, when the page is displayed, then the navigation is shown behind a Menu button.
 - Given the report list, when it is displayed on desktop, tablet, or mobile, then the cards use 4, 2, or 1 columns respectively.
-- Given cards in the same row, when they are displayed, then they share the same height, padding, and alignment.
+- Given cards in the same row, when they are displayed, then they share the same height and their action buttons are aligned at the bottom.
+- Given a data table on a small screen, when it is wider than the screen, then it scrolls inside its panel and the page does not scroll sideways.
+- Given a page with little content, when it is displayed, then the footer stays at the bottom of the screen.
 - Given forms and detail pages, when they are displayed, then they are centered and do not exceed a readable width.
 
 ### Postconditions
@@ -1374,56 +1527,58 @@ The following requirements remain in the GitHub Backlog for future sprints but a
 |-----------|-------|
 | **Priority** | Must |
 | **Sprint** | Sprint 3 |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Sara Ruiz |
 
 ### Preconditions
 
 - The brand manual defines the approved palette: **Salvia** (base) and **Ciruela** (accent).
-- The application uses shared style variables (design tokens) instead of hard-coded colors.
 
 ### Main Flow
 
-1. The development team defines the palette as design tokens in the global stylesheet.
-2. The system applies the **Salvia** base tones to text, backgrounds, surfaces, borders, and primary actions.
-3. The system applies the **Ciruela** accent tones only to the approved accent elements.
-4. The system applies the defined color and shape combination to each report status.
-5. The team verifies the contrast of every text and background combination.
+1. The development team defines the palette as color variables in the global stylesheet.
+2. The system applies the Salvia tones to text, backgrounds, surfaces, borders, and primary actions.
+3. The system applies the Ciruela tones only to the approved accent elements.
+4. The team verifies the contrast of text and background combinations.
 
 **Base palette — Salvia**
 
-| Token | Hex | Use |
-|-------|-----|-----|
+| Token | Hex | Use in the application |
+|-------|-----|------------------------|
 | Salvia 900 | `#1C2621` | Main text and headings |
-| Salvia 800 | `#2B3B33` | Primary buttons, header, *Lost* status |
-| Salvia 700 | `#3F564A` | Icons and strong secondary elements |
-| Salvia 500 | `#647C6E` | Secondary text, metadata, *Pending* status text |
-| Salvia 300 | `#A3B5A9` | Strong borders, chart bars, dashed outlines |
-| Salvia 200 | `#CDD9D0` | Borders, dividers, *Recovered* status background |
-| Salvia 100 | `#E6EDE8` | Secondary sections and surfaces |
+| Salvia 800 | `#2B3B33` | Primary buttons |
+| Salvia 700 | `#3F564A` | Icons and success messages |
+| Salvia 500 | `#647C6E` | Secondary text and metadata |
+| Salvia 300 | `#A3B5A9` | Strong borders |
+| Salvia 200 | `#CDD9D0` | Borders and dividers |
+| Salvia 100 | `#E6EDE8` | Soft buttons and secondary surfaces |
 | Salvia 50 | `#F5F8F5` | Page background |
 
 **Accent palette — Ciruela**
 
-| Token | Hex | Use |
-|-------|-----|-----|
-| Ciruela light | `#EDE7EE` | Secondary button background, soft highlights |
-| Ciruela soft | `#D8CEDA` | *Found* status background |
-| Ciruela medium | `#B2A3B6` | Accent on dark backgrounds |
-| Ciruela strong | `#56425C` | Logo, highlighted phrase, links, highlighted chart value, *Found* status text |
+| Token | Hex | Use in the application |
+|-------|-----|------------------------|
+| Ciruela 500 | `#56425C` | Logo mark, links, secondary buttons (outline), destructive actions (filled), error message text |
+| Ciruela 300 | `#B2A3B6` | Accent on dark backgrounds |
+| Ciruela 200 | `#D8CEDA` | Borders of role and status labels |
+| Ciruela 100 | `#EDE7EE` | Background of role and status labels and of error messages |
 
 ### Acceptance Criteria
 
-- Given any page of the application, when it is displayed, then all colors correspond to the approved Salvia and Ciruela tokens.
-- Given the Ciruela accent, when it is used, then it appears only in the logo, the highlighted phrase of the hero, the *Found* status, the highlighted chart value, and links.
-- Given a report status, when it is displayed, then it follows the defined combination: *Lost* (solid Salvia 800 with Salvia 50 text), *Found* (Ciruela soft with Ciruela strong text), *Recovered* (Salvia 200 with Salvia 800 text), and *Pending Review* (dashed Salvia 300 border with Salvia 500 text).
+- Given any page of the application, when it is displayed, then all colors come from the approved Salvia and Ciruela tones.
+- Given the Ciruela accent, when it is used, then it appears only in the logo mark, links, secondary and destructive buttons, role and status labels, and error messages.
+- Given a destructive action (delete, reject, remove, revoke, deactivate), when its button is displayed, then it uses filled Ciruela 500, while secondary buttons use a Ciruela outline, so the two can be told apart without using red.
 - Given any text over a background, when its contrast is measured, then it meets WCAG AA (at least 4.5:1 for normal text and 3:1 for large text).
-- Given a report status, when it is displayed, then it can be identified by its label and shape, not only by its color.
-- Given a new component, when it is styled, then it uses the palette tokens and not new hexadecimal values.
+- Given a new component, when it is styled, then it uses the palette variables and not new color values.
 
 ### Postconditions
 
 - The application uses a single, documented color palette.
 - The palette is defined in one place and can be updated globally.
+
+### Future Improvements
+
+- A distinct color and shape for each report status (Lost, Found, Recovered, Pending Review), planned in NFR32.
 
 ---
 
@@ -1434,7 +1589,8 @@ The following requirements remain in the GitHub Backlog for future sprints but a
 | Attribute | Value |
 |-----------|-------|
 | **Priority** | Should |
-| **Sprint** | Sprint 3 |
+| **Sprint** | Sprint 4 |
+| **Status** | Pending |
 | **Responsible** | To be assigned |
 
 ### Preconditions
@@ -1482,8 +1638,11 @@ The following requirements remain in the GitHub Backlog for future sprints but a
 | Attribute | Value |
 |-----------|-------|
 | **Priority** | Should |
-| **Sprint** | Sprint 3 |
+| **Sprint** | Sprint 4 |
+| **Status** | Pending |
 | **Responsible** | To be assigned |
+
+> The application currently uses a provisional monogram: the **BTY** circle in Ciruela 500.
 
 ### Preconditions
 
@@ -1523,39 +1682,47 @@ The following requirements remain in the GitHub Backlog for future sprints but a
 | Attribute | Value |
 |-----------|-------|
 | **Priority** | Should |
-| **Sprint** | Sprint 3 |
+| **Sprint** | Sprint 4 |
+| **Status** | In progress |
 | **Responsible** | To be assigned |
+
+> **Already delivered in Sprint 3:** the interface text is in English; buttons and links use the same capitalization; destructive actions ask for confirmation; lists show empty states; pages without permission or that do not exist show a notice instead of an error page.
 
 ### Preconditions
 
 - All pages extend the shared base template.
-- The layout (NFR27), palette (NFR28), and typography (NFR29) are defined.
+- The layout (NFR27) and palette (NFR28) are applied.
 
 ### Main Flow
 
-1. The system displays the same navigation bar on every page, with the current section highlighted.
+1. The system displays the same navigation bar on every page for the same user role.
 2. The system uses the same terms for the same concepts throughout the application: *Lost*, *Found*, *Pending Review*, *Active*, *Recovered*, and *Rejected*.
-3. The system displays all interface text in the same language.
+3. The system displays all interface text in English, with the same capitalization for buttons and links.
 4. After every action (create, edit, delete, approve, reject, contact), the system displays a success or error message in the same position and format.
 5. Before every destructive or irreversible action, the system requests confirmation using the same confirmation pattern.
 6. When a list has no results, the system displays an empty state that explains the situation and suggests the next action.
-7. When a page is not found or access is denied, the system displays a friendly error page with a way back to the application.
+7. When a user opens a page they are not allowed to see, or a page that does not exist, the system returns them to the previous page with a short notice.
 
 ### Acceptance Criteria
 
 - Given any page, when it is displayed, then the navigation bar shows the same options for the same user role and highlights the current section.
 - Given a report status, when it is displayed on any page, then it uses the same name and the same visual label.
-- Given any page, when it is displayed, then all interface text is written in the same language.
+- Given any page, when it is displayed, then all interface text is written in English, and buttons and links follow the same capitalization.
 - Given a completed action, when the page is updated, then a message confirms the result in the same position used by the rest of the application.
 - Given a destructive action such as deleting a report or deactivating an account, when the user selects it, then the system asks for confirmation before executing it.
 - Given a list without results, when it is displayed, then the system shows an empty state with guidance instead of a blank area.
-- Given a page that does not exist or is not authorized, when the user opens it, then the system displays a friendly error page with a link to the home page.
+- Given a page the user is not allowed to see, when they open it, then the system returns them to the previous page with the notice "You don't have permission to access that page."
+- Given a page that does not exist or is not available, when the user opens it, then the system returns them to the previous page with the neutral notice "That page is not available."
 - Given any form, when it is displayed, then labels, required fields, error messages, and buttons follow the same structure and placement.
 
 ### Postconditions
 
 - Users can predict how each section works based on the rest of the application.
 - Terminology, feedback, and navigation are consistent across all pages.
+
+### Pending for Sprint 4
+
+- Highlight the current section in the navigation bar.
 
 ---
 
@@ -1566,28 +1733,33 @@ The following requirements remain in the GitHub Backlog for future sprints but a
 | Attribute | Value |
 |-----------|-------|
 | **Priority** | Should |
-| **Sprint** | Sprint 3 |
+| **Sprint** | Sprint 4 |
+| **Status** | In progress |
 | **Responsible** | To be assigned |
+
+> **Already delivered in Sprint 3:** primary buttons in Salvia 800, secondary buttons with a Ciruela outline, destructive buttons in filled Ciruela, links in Ciruela, hover states on buttons and menu items, a visible focus indicator on form fields, and a disabled state for the AI button.
 
 ### Preconditions
 
-- The layout (NFR27), palette (NFR28), and typography (NFR29) are defined.
+- The layout (NFR27) and palette (NFR28) are applied.
 - The base template and global stylesheet are shared by all pages.
 
 ### Main Flow
 
-1. The development team defines reusable styles for buttons, links, cards, form fields, status badges, navigation, and messages.
+1. The development team defines reusable styles for buttons, links, cards, form fields, status labels, navigation, and messages.
 2. The system displays the **primary button** in solid Salvia 800 with light text for the main action of each page.
-3. The system displays the **secondary button** in Ciruela light with Ciruela strong text.
-4. The system displays **text links** in Ciruela strong.
-5. The system displays **cards** on a light surface with a thin Salvia 200 border and rounded corners.
-6. The system applies subtle hover, focus, and disabled states to every interactive element.
-7. The system displays success and error messages with the palette tones and a clear text explanation.
+3. The system displays **secondary buttons** with a Ciruela 500 outline and **destructive buttons** in filled Ciruela 500.
+4. The system displays **text links** in Ciruela 500.
+5. The system displays **cards** on a white surface with a thin Salvia 200 border and rounded corners.
+6. The system displays a distinct label for each report status: *Lost*, *Found*, *Recovered*, and *Pending Review*.
+7. The system applies subtle hover, focus, and disabled states to every interactive element.
+8. The system displays success and error messages with the palette tones and a clear text explanation.
 
 ### Acceptance Criteria
 
 - Given any page, when it has a main action, then that action uses the primary button style.
 - Given buttons of the same type, when they are displayed on different pages, then they share the same color, size, corner radius, and typography.
+- Given a report status, when its label is displayed, then each status has its own color and shape: *Lost* (solid Salvia 800), *Found* (Ciruela 200 with Ciruela 500 text), *Recovered* (Salvia 200), and *Pending Review* (dashed Salvia 300 border).
 - Given an interactive element, when the user hovers over it, then it shows a subtle tonal change.
 - Given an interactive element, when it receives keyboard focus, then it shows a visible focus indicator.
 - Given a disabled button, when it is displayed, then it looks inactive and cannot be activated.
@@ -1599,7 +1771,12 @@ The following requirements remain in the GitHub Backlog for future sprints but a
 - Components look and behave consistently throughout the application.
 - New pages can be built reusing the defined components.
 
----
+### Pending for Sprint 4
+
+- A distinct label for each report status.
+- A visible focus indicator on buttons and links, not only on form fields.
+- Respect for the reduced-motion preference.
+
 
 ## NFR33 — Application Performance
 
@@ -1609,7 +1786,10 @@ The following requirements remain in the GitHub Backlog for future sprints but a
 |-----------|-------|
 | **Priority** | Could |
 | **Sprint** | Sprint 4 |
+| **Status** | In progress |
 | **Responsible** | To be assigned |
+
+> **Already delivered in Sprint 3:** the AI description (FR22) shows a loading message and stops waiting after 45 seconds; the home page feed (FR24) and the report history (FR16) load each report's category in the same database query.
 
 ### Preconditions
 
@@ -1640,20 +1820,229 @@ The following requirements remain in the GitHub Backlog for future sprints but a
 - Users can navigate and complete actions without noticeable delays.
 - The application keeps its response times as the number of reports grows.
 
+### Pending for Sprint 4
+
+- Pagination of the report list.
+- Loading each report's category in the same query in the public report list and the moderation list.
+- Reduced image versions for lists.
+- Browser caching of static files in production.
+
+---
+
+## NFR34 — Security and Privacy
+
+**Description:** As a member of the EAFIT community, I want BackToYou to protect my account and my personal information, so that I can use the application without exposing my data.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Must |
+| **Sprint** | Sprint 3 |
+| **Status** | Done |
+| **Responsible** | Sara Ruiz |
+
+### Preconditions
+
+- The application is configured with its secret values outside the source code.
+
+### Main Flow
+
+1. The system stores passwords only as secure hashes.
+2. The system protects every form against cross-site request forgery.
+3. The system reads secret values, such as the application secret key and the AI service token, from configuration files that are excluded from the repository.
+4. The system never displays the email address or name of a report creator to other users.
+5. The system responds to unavailable reports with the same neutral message, whether they exist or not.
+6. The system instructs the AI service not to copy personal data visible in photos.
+
+### Acceptance Criteria
+
+- Given a stored account, when its data is inspected, then the password is saved only as a hash and never as plain text.
+- Given a form submitted without a valid security token, when the system receives it, then it rejects the request.
+- Given the source code repository, when it is reviewed, then it does not contain passwords, secret keys, or service tokens.
+- Given any report, when another user views it, then the creator appears only as "BackToYou community member".
+- Given a report that is pending or rejected and belongs to another user, when someone opens its address, then the system shows the same neutral message used for reports that do not exist.
+- Given an inactive account, when someone tries to log in with it, then the system shows the same message used for wrong credentials, without revealing that the account exists.
+- Given a function restricted to administrators, when a Regular User tries to use it, then the system denies access.
+
+### Postconditions
+
+- Personal information and credentials are not exposed through the application or the repository.
+
+---
+
+## NFR35 — Automated Testing
+
+**Description:** As the development team, we want every requirement to be covered by automated tests, so that new changes do not break what already works.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Should |
+| **Sprint** | Sprints 1–3 |
+| **Status** | Done |
+| **Responsible** | Sara Ruiz · Isabel Acevedo Acosta |
+
+### Preconditions
+
+- The project includes a test settings file that runs the tests with a separate temporary database.
+
+### Main Flow
+
+1. For each requirement, the team writes automated tests based on its acceptance criteria.
+2. Before uploading changes, the team runs the full test suite.
+3. Tests that use external services, such as the AI description or email, simulate those services, so they run without internet and without cost.
+
+### Acceptance Criteria
+
+- Given a delivered functional requirement, when the test suite is reviewed, then there are automated tests for its acceptance criteria.
+- Given the full test suite, when it is run, then all tests pass before changes are uploaded to the main branch.
+- Given a test that depends on an external service, when it is run, then it does not call the real service.
+- Given the test suite, when it is run, then it does not modify the team's local database.
+
+### Postconditions
+
+- The application has 323 automated tests at the end of Sprint 3.
+- Regressions are detected before they reach the main branch.
+
+---
+
+## NFR36 — Motion and Animations
+
+**Description:** As a user, I want the application to respond to my actions with soft and consistent movements, so that it feels calm, clear, and pleasant to use.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Could |
+| **Sprint** | Sprint 4 |
+| **Status** | Pending |
+| **Responsible** | To be assigned |
+
+### Preconditions
+
+- The palette (NFR28) and components (NFR32) are applied.
+- The brand manual defines the motion principles.
+
+### Main Flow
+
+1. The development team defines shared motion values: durations and easing curves.
+2. The system applies short transitions to hover, focus, and selection changes.
+3. The system animates elements that appear or open, such as the mobile menu and system messages.
+4. The system displays a loading indicator for operations that take more than a moment.
+5. The system disables animations for users who prefer reduced motion.
+
+| Use | Duration | Easing |
+|-----|----------|--------|
+| Hover and color changes | 150 ms | ease-in-out |
+| Menus, messages, and cards | 250 ms | ease-out |
+| Sections appearing on page load | 400 ms | ease-out |
+
+### Acceptance Criteria
+
+- Given a button or report card, when the user hovers over it, then it changes tone and rises slightly in no more than 250 ms.
+- Given the mobile menu, when the user opens it, then it slides down smoothly instead of appearing suddenly.
+- Given a success or error message, when it appears, then it slides in softly from the top.
+- Given an operation that takes more than one second, such as the AI description, when it is running, then the system shows an animated loading indicator.
+- Given any animation, when it runs, then it lasts no more than 500 ms and does not loop without a user action.
+- Given a user whose device has the reduced-motion preference enabled, when any animation would run, then the change happens instantly.
+
+### Postconditions
+
+- Interface movements are consistent across the application and never delay the user.
+
+---
+
+## NFR37 — Category Iconography
+
+**Description:** As a user, I want each item category to have its own icon, so that I can recognize categories quickly in filters and reports.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Could |
+| **Sprint** | Sprint 4 |
+| **Status** | Pending |
+| **Responsible** | To be assigned |
+
+> The icon set was designed during Sprint 3 for the brand manual: line icons with a 1.5 px stroke and one detail filled in Ciruela.
+
+### Preconditions
+
+- The brand manual defines the icon style and the icon for each default category.
+
+### Main Flow
+
+1. The development team adds the category icons to the application as SVG files.
+2. The system displays the category icon next to the category name in filters and report details.
+3. When a report has no photo, the system displays its category icon as a placeholder image.
+4. When a category has no specific icon, the system uses the general "Other" icon.
+
+### Acceptance Criteria
+
+- Given a default category, when it is displayed in a filter or a report, then its icon appears next to its name.
+- Given a report without a photo, when it is displayed in a list, then the card shows the category icon on a soft Salvia background instead of an empty space.
+- Given a category created by an Administrator without a specific icon, when it is displayed, then the "Other" icon is used.
+- Given any icon, when it is displayed, then it uses only colors from the approved palette.
+- Given an icon, when a screen reader reaches it, then it is ignored if it is decorative or announces the category name if it carries meaning.
+
+### Postconditions
+
+- Categories are recognizable by name and by icon throughout the application.
+
+---
+
+## NFR38 — Editorial Page Design
+
+**Description:** As a user, I want the main pages of BackToYou to follow a calm and elegant editorial style, so that the application feels like a careful service of the EAFIT community.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Could |
+| **Sprint** | Sprint 4 |
+| **Status** | Pending |
+| **Responsible** | To be assigned |
+
+> During Sprint 3 the team designed three proposals for each main view and chose the **editorial style**: a centered wordmark, navigation in uppercase between thin lines, serif headlines, and reports shown as lists with thin dividers.
+
+### Preconditions
+
+- The layout (NFR27), palette (NFR28), and typography (NFR29) are applied.
+- The team has chosen one design proposal for each main view.
+
+### Main Flow
+
+1. The development team applies the chosen editorial design to the main views: Home, Reports list, Report details, Register, Login, and Create Report.
+2. The system displays the wordmark centered in the header, with the navigation in uppercase between thin lines.
+3. The system uses serif headlines and keeps the slogan "Lost. Found. BackToYou." visible on the home page.
+4. The system displays reports as lists or cards following the chosen design for each view.
+5. The system keeps every function of each view unchanged.
+
+### Acceptance Criteria
+
+- Given each main view, when it is displayed, then it follows the editorial proposal chosen by the team.
+- Given the redesigned views, when they are used, then every function, form field, and action of the previous version is still available.
+- Given the header, when any page is displayed, then it shows the centered wordmark and the navigation between thin lines.
+- Given the home page, when it is displayed, then the slogan "Lost. Found. BackToYou." is visible.
+- Given a redesigned view, when it is displayed at 360 px, then it meets the layout rules of NFR27.
+- Given the automated tests, when they are run after the redesign, then all of them pass.
+
+### Postconditions
+
+- The main views share a single editorial visual identity.
+
 ---
 
 ## 2.2 Usability Requirements
 
 Usability requirements define measurable criteria related to the effectiveness, efficiency, accessibility, and consistency of the BackToYou user experience.
 
-| ID | Usability Requirement |
-|----|-----------------------|
-| **UR01** | A first-time user shall be able to complete the registration process in three steps or fewer and within two minutes, without external assistance. |
-| **UR02** | The system shall return search results within three seconds for at least 95% of search requests under normal operating conditions. |
-| **UR03** | A first-time user shall be able to create a lost or found item report, including an image, within five minutes and without external guidance. |
-| **UR04** | The user interface shall remain legible and fully functional on devices with screen widths between 360 pixels and 1920 pixels. |
-| **UR05** | At least 90% of users participating in a usability test shall correctly identify whether a report has Pending Review, Active, Recovered, or Rejected status without additional explanation. |
-| **UR06** | The visual identity of the application, including colors, typography, terminology, and logo usage, shall remain consistent with EAFIT's institutional branding guidelines across all application pages, as verified through a design compliance checklist. |
+| ID | Usability Requirement | Status |
+|----|-----------------------|--------|
+| **UR01** | A first-time user shall be able to complete the registration process in three steps or fewer and within two minutes, without external assistance. | Implemented · pending usability test |
+| **UR02** | The system shall return search results within three seconds for at least 95% of search requests under normal operating conditions. | Implemented · pending measurement |
+| **UR03** | A first-time user shall be able to create a lost or found item report, including an image, within five minutes and without external guidance. The optional AI description (FR22) helps reduce this time. | Implemented · pending usability test |
+| **UR04** | The user interface shall remain legible and fully functional on devices with screen widths between 360 pixels and 1920 pixels. | Met · verified at 360, 768, and 1440 px (NFR27) |
+| **UR05** | At least 90% of users participating in a usability test shall correctly identify whether a report has Pending Review, Active, Recovered, or Rejected status without additional explanation. | Partially met · statuses are labeled with text; distinct colors per status are pending (NFR32) |
+| **UR06** | The visual identity of the application, including colors, typography, terminology, and logo usage, shall remain consistent with the **BackToYou brand manual** across all application pages, as verified through a design compliance checklist. | Partially met · palette applied (NFR28); typography and logo pending (NFR29, NFR30) |
+| **UR07** | When a user opens a page they cannot access or that does not exist, the system shall return them to the previous page with a short, clear notice, instead of showing a technical error page. | Met (NFR31) |
+
+> **UR06 changed:** it previously referred to EAFIT's institutional branding guidelines. The team created its own identity for BackToYou (Salvia + Ciruela), so the reference is now the BackToYou brand manual.
 
 ---
 
@@ -1661,14 +2050,19 @@ Usability requirements define measurable criteria related to the effectiveness, 
 
 Logical database requirements define the information that BackToYou must store, the relationships between its data entities, the integrity constraints that must be enforced, and the required data-retention conditions.
 
-| ID | Logical Database Requirement |
-|----|------------------------------|
-| **DR01** | The system shall store a record for each user containing the user's full name, institutional email address, assigned role, account status, password hash, and registration date. |
-| **DR02** | The system shall store a record for each item report containing its type, title, description, category, event date, location, status, creation date, reporting user reference, and associated image references. |
-| **DR03** | The system shall store image attachment records associated with their corresponding item reports and shall allow each image to be retrieved through its report reference. |
-| **DR04** | The system shall enforce referential integrity so that every item report is associated with an existing registered user and no report can exist without a valid reporting user reference. |
-| **DR05** | The system shall retain report records for at least six months after the report status changes to Recovered to support report history and auditing. |
-| **DR06** | The system shall store a record of every report moderation action, including the action type, the affected report, the Administrator responsible for the action, and the date and time when the action occurred. |
+| ID | Logical Database Requirement | Status |
+|----|------------------------------|--------|
+| **DR01** | The system shall store a record for each user containing the user's full name, institutional email address, assigned role, account status, password hash, and registration date. The institutional email address shall be unique, regardless of uppercase or lowercase letters, and shall also be used as the username. | Met |
+| **DR02** | The system shall store a record for each item report containing its type, title, description, category, event date, location, status, creation date, last update date, reporting user reference, optional image reference, moderation data (responsible Administrator and date), and recovery date. | Met |
+| **DR03** | The system shall allow one optional image per report, stored as a file whose reference is saved in the report record, so that the image can be retrieved through its report. Only JPG, JPEG, and PNG images of up to 5 MB are accepted. | Met |
+| **DR04** | The system shall enforce referential integrity: every item report shall belong to an existing registered user and an existing category. Deleting a user deletes their reports, and a category cannot be deleted while reports use it. | Met |
+| **DR05** | The system shall retain report records for at least six months after the report status changes to Recovered to support report history and auditing. The recovery date is stored in the report record. | Partially met · see note |
+| **DR06** | The system shall store, for every moderation decision (approve or reject), the Administrator responsible and the date and time when it occurred. | Partially met · only the latest decision is stored in the report; edits and removals by Administrators (FR21) are not recorded |
+| **DR07** | The system shall store each contact message with its report, its sender, its text, and its sending date. Messages are deleted together with their report. | Met |
+| **DR08** | The system shall store each item category with a name that is unique, regardless of uppercase or lowercase letters. | Met |
+| **DR09** | The system shall store, for each user account, the Administrator who last changed its role and the date, and the Administrator who last changed its status (active or inactive) and the date. | Met |
+
+> **Note on DR05:** the application never deletes reports automatically, and it stores the recovery date. However, FR12 allows the creator to delete a report at any time, including a recovered one, which goes against keeping it for six months. The team must choose: block the deletion of recovered reports during the retention period, or change DR05 so that the six months apply only while the creator does not delete the report.
 
 --
 
