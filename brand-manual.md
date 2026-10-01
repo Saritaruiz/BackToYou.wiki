@@ -373,3 +373,18 @@ Si la persona activó "reducir movimiento" en su dispositivo (`prefers-reduced-m
 
 ---
 
+ideas de vistas 
+<img width="1320" height="4300" alt="Vistas-1-Inicio-Editorial" src="https://github.com/user-attachments/assets/44a61568-3924-4623-9758-cd33f514f469" />
+<img width="1320" height="4300" alt="Vistas-2-Reportes" src="https://github.com/user-attachments/assets/8ab156d7-1037-425f-8cd7-7bf08a3cdbe0" />
+<img width="1320" height="4500" alt="Vistas-3-Detalle" src="https://github.com/user-attachments/assets/4b60f391-afa8-467d-8dab-1b072bf5608a" />
+<img width="1320" height="3800" alt="Vistas-4-Registro" src="https://github.com/user-attachments/assets/2e0c31b1-6f8f-4ffc-955d-4c8e15739aa7" />
+<img width="1320" height="3400" alt="Vistas-5-Login" src="https://github.com/user-attachments/assets/2588263b-6a6b-40cb-863d-971999a421d6" />
+<img width="1320" height="4300" alt="Vistas-6-Crear-Perdido" src="https://github.com/user-attachments/assets/d5ba0e8d-7659-4a32-b03e-a4b57e458412" />
+
+
+
+
+
+
+
+
