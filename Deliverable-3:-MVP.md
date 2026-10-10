@@ -31,7 +31,7 @@ Deployment diagram showing the system nodes, execution environments, artifacts, 
 Component diagram showing the software modules, interfaces, and dependencies.
 
 New Component diagram: 
-<img width="4536" height="8192" alt="Component Diagram BTY-2026-10-10-223603" src="https://github.com/user-attachments/assets/cf446729-a53b-4daf-b031-6cd043708d13" />
+
 
 
 Deliverable 2 Component Diagram:
