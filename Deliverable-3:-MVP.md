@@ -25,6 +25,10 @@
 ### 1.1 Deployment View
 Deployment diagram showing the system nodes, execution environments, artifacts, and how they interact.
 
+New Deployment diagram:
+<img width="2046" height="4709" alt="DeploymentDiagram2 drawio" src="https://github.com/user-attachments/assets/e6bb2188-5b93-4172-8017-ccdb2092d758" />
+
+
 <img width="1190" height="802" alt="Deployment diagram" src="https://github.com/user-attachments/assets/a7d2f11a-e1cd-467b-800d-11ac6e985a24" />
 
 ### 1.2 Component Diagram
