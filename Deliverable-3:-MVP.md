@@ -200,7 +200,7 @@ Video including:
 - Functional Progress
 - MVP Demonstration
 
-**Enlace al video:** Pendiente
+**Enlace al video:** (https://youtu.be/1qRtoWtuq_Q)
 
 ---
 
