@@ -15,31 +15,112 @@
 2. [Corporate Identity](#2-corporate-identity)
 3. [Repository](#3-repository)
 4. [Video](#4-video)
-5. [Project Management](#5-project-management)
-6. [Presentation](#6-presentation)
 
 ---
 
 ## 1. Architecture & Data
 
 ### 1.1 Deployment View
+
 Deployment diagram showing the system nodes, execution environments, artifacts, and how they interact.
 
-New Deployment diagram:
-<img width="2046" height="4709" alt="DeploymentDiagram2 drawio" src="https://github.com/user-attachments/assets/e6bb2188-5b93-4172-8017-ccdb2092d758" />
+<img width="2046" height="4709" alt="Deployment diagram" src="https://github.com/user-attachments/assets/e6bb2188-5b93-4172-8017-ccdb2092d758" />
 
+**Versión anterior (Deliverable 2)**
 
-<img width="1190" height="802" alt="Deployment diagram" src="https://github.com/user-attachments/assets/a7d2f11a-e1cd-467b-800d-11ac6e985a24" />
+<img width="1190" height="802" alt="Deployment diagram Deliverable 2" src="https://github.com/user-attachments/assets/a7d2f11a-e1cd-467b-800d-11ac6e985a24" />
 
 ### 1.2 Component Diagram
+
 Component diagram showing the software modules, interfaces, and dependencies.
 
+```mermaid
+flowchart LR
+    subgraph APP["BackToYou Django Application"]
 
+        subgraph REPORTS["«Django app» reports"]
 
-Deliverable 2 Component Diagram:
-<img width="917" height="1063" alt="Component diagram" src="https://github.com/user-attachments/assets/651a780d-d077-4188-abe4-ff9fd653363b" />
+            subgraph R_AI["Creation / AI Interfaces"]
+                submissionConfirmation["submissionConfirmation<br/>RF17"]
+                aiDescription["aiDescription<br/>RF22"]
+                descriptionMethod["descriptionMethod<br/>RF23"]
+            end
+
+            subgraph R_PUBLIC["Public Interfaces"]
+                searchReports["searchReports<br/>RF07"]
+                browseReports["browseReports<br/>RF06"]
+                reportDetail["reportDetail<br/>RF18"]
+                recentReportsFeed["recentReportsFeed<br/>RF24"]
+            end
+
+            subgraph R_OWNER["Authenticated / Owner Interfaces"]
+                editReport["editReport<br/>RF11"]
+                deleteReport["deleteReport<br/>RF12"]
+                markRecovered["markRecovered<br/>RF13"]
+                myReports["myReports<br/>RF16"]
+            end
+
+            subgraph R_AUTH["Authenticated Interfaces"]
+                createFound["createFound<br/>RF04"]
+                createLost["createLost<br/>RF03"]
+                uploadImage["uploadImage<br/>RF05"]
+                contactReporter["contactReporter<br/>RF08"]
+            end
+
+            subgraph R_ADMIN["Administrator Interfaces"]
+                manageCategories["manageCategories<br/>RF14"]
+                lostStatistics["lostStatistics<br/>RF25"]
+                editDeletePending["editDeletePending<br/>RF21*"]
+                moderateReports["moderateReports<br/>RF10"]
+            end
+
+            subgraph R_SERVICES["Internal Services"]
+                ai_description_py["ai_description.py"]
+                querysets_py["querysets.py"]
+                statistics_py["statistics.py"]
+                email_notifications_py["email_notifications.py<br/>RF15"]
+            end
+        end
+
+        subgraph ACCOUNTS["«Django app» accounts"]
+
+            subgraph A_ADMIN["Administrator Interfaces"]
+                manageAdministrators["manageAdministrators<br/>RF20"]
+                administrationPanel["administrationPanel<br/>RF09"]
+                manageUsers["manageUsers<br/>RF19"]
+                administratorRequired["administratorRequired"]
+            end
+
+            subgraph A_INTERNAL["Internal"]
+                roles_py["roles.py"]
+                userModel["User model"]
+            end
+
+            subgraph A_PUBLIC["Public Interfaces"]
+                register["register<br/>RF01"]
+                login["login<br/>RF02"]
+                logout["logout<br/>RF02"]
+            end
+        end
+    end
+
+    HF["«External System»<br/>Hugging Face<br/>Inference Providers"]
+
+    aiDescription -.->|HTTPS Inference API| HF
+    aiDescription -.->|uses| ai_description_py
+    recentReportsFeed -.->|uses| querysets_py
+    lostStatistics -.->|uses| statistics_py
+    contactReporter -->|triggers| email_notifications_py
+    moderateReports -.->|triggers| email_notifications_py
+    moderateReports -.->|requires administrator authorization| administratorRequired
+```
+
+**Versión anterior (Deliverable 2)**
+
+<img width="917" height="1063" alt="Component diagram Deliverable 2" src="https://github.com/user-attachments/assets/651a780d-d077-4188-abe4-ff9fd653363b" />
 
 ### 1.3 Data Model
+
 Relational data model showing the main entities, attributes, keys, and relationships.
 
 ```mermaid
@@ -104,30 +185,28 @@ erDiagram
 ## 2. Corporate Identity
 
 ### 2.1 Brand Identity
-BackToYou brand identity elements, including:
-- Logo
-- Slogan
-- Color Palette
-- Main Interface Screenshots
+
+BackToYou brand identity elements: logo, slogan, and color palette.
 
 #### Logo
 
-> **Pendiente.** El logo definitivo está en proceso de diseño. Por ahora la aplicación usa
-> un monograma provisional: el círculo **BTY** en Ciruela 500.
+<img width="600" alt="Logo BackToYou horizontal" src="https://raw.githubusercontent.com/Saritaruiz/BackToYou/Sara/static/images/logo-backtoyou-horizontal.png" />
+
+<img width="200" alt="Monograma BTY" src="https://raw.githubusercontent.com/Saritaruiz/BackToYou/Sara/static/images/logo-bty.png" />
+
+El logo combina el monograma **BTY** con el nombre **BackToYou**. Las letras van en Ciruela, y la **Y** en Salvia termina en una hoja que representa el regreso del objeto a su dueño. El monograma solo se usa como ícono y favicon de la aplicación.
 
 #### Slogan
 
 > ## Lost. Found. BackToYou.
 
-Resume el recorrido de cada objeto en tres pasos: se pierde, alguien lo encuentra y vuelve
-a su dueño. Termina con el nombre de la marca, así el slogan y el nombre se refuerzan entre sí.
+Resume el recorrido de cada objeto en tres pasos: se pierde, alguien lo encuentra y vuelve a su dueño. Termina con el nombre de la marca, así el slogan y el nombre se refuerzan entre sí.
 
 #### Color Palette — Salvia + Ciruela
 
 <img width="1200" height="1040" alt="Paleta BackToYou" src="https://github.com/user-attachments/assets/ed5a411c-cd92-482a-9908-983f7f3021a6" />
 
-La base es **Salvia**, un verde grisáceo en 8 tonos que transmite calma y confianza.
-**Ciruela** es el acento: aparece poco, en los detalles que queremos destacar.
+La base es **Salvia**, un verde grisáceo en 8 tonos que transmite calma y confianza. **Ciruela** es el acento: aparece poco, en los detalles que queremos destacar.
 
 **Base · Salvia**
 
@@ -157,97 +236,24 @@ La base es **Salvia**, un verde grisáceo en 8 tonos que transmite calma y confi
 - **20 %** Salvia oscuro (500–900): texto y botones principales
 - **10 %** Ciruela: acentos
 
-> Las acciones de peligro van en ciruela relleno y los botones secundarios en ciruela de
-> contorno, así se distinguen sin usar rojo. Todo el texto cumple el contraste WCAG AA.
-
-#### Main Interface Screenshots
-
-> **Pendiente.** Capturas de las pantallas principales donde se ven integrados el logo,
-> el slogan y la paleta de colores.
-
-| Pantalla | Captura |
-|----------|---------|
-| Inicio | Pendiente |
-| Lista de reportes | Pendiente |
-| Detalle de un reporte | Pendiente |
-| Crear reporte | Pendiente |
-| Administración | Pendiente |
+> Las acciones de peligro van en ciruela relleno y los botones secundarios en ciruela de contorno, así se distinguen sin usar rojo. Todo el texto cumple el contraste WCAG AA.
 
 ---
 
 ## 3. Repository
 
 ### 3.1 GitHub Repository
+
 Repository link and evidence of contributions from each team member.
 
 **Repositorio:** https://github.com/Saritaruiz/BackToYou
-
-| Integrante | Usuario de GitHub | Commits | Aportes |
-|------------|-------------------|---------|---------|
-| Sara Ruiz | [Saritaruiz](https://github.com/Saritaruiz/BackToYou/commits?author=Saritaruiz) | 15 | RF11, RF12, RF13, RF16, RF18, RF19, RF20, RF21, RF22, RNF27, RNF28 |
-| Isabel Acevedo Acosta | [isaace11](https://github.com/Saritaruiz/BackToYou/commits?author=isaace11) | 6 | Interfaz base, RF14, RF15, RF17, RF23, RF24, RF25, README y requisitos |
 
 ---
 
 ## 4. Video
 
 ### 4.1 MVP Video
-Video including:
-- Project Pitch
-- Requirements Addressed
-- Functional Progress
-- MVP Demonstration
 
-**Enlace al video:** (https://youtu.be/1qRtoWtuq_Q)
+Video including: project pitch, requirements addressed, functional progress, and MVP demonstration.
 
----
-
-## 5. Project Management
-
-### 5.1 Product Backlog
-Updated GitHub backlog including:
-- Requirement status
-- Tasks
-- Acceptance criteria
-- Responsible team member
-
-**Enlace al Backlog (GitHub Projects):** Pendiente
-
-> **Pendiente.** Captura del backlog con el estado, las tareas, los criterios de aceptación
-> y la responsable de cada requisito.
-
-### 5.2 Weekly Meetings
-Evidence of weekly meetings and team progress.
-
-> **Pendiente.** Una entrada por reunión, incluidas las reuniones con los gerentes de proyecto.
-
-#### Semana 1 · Pendiente
-
-**Tipo:** Reunión del equipo / Reunión con gerente de proyecto
-**Asistentes:** Pendiente
-**Evidencia:** Pendiente
-
-| Integrante | ¿Qué hice esta semana? | ¿Qué impedimentos tuve? | ¿Qué haré la próxima semana? |
-|------------|------------------------|-------------------------|------------------------------|
-| Sara Ruiz | Pendiente | Pendiente | Pendiente |
-| Isabel Acevedo Acosta | Pendiente | Pendiente | Pendiente |
-
-### 5.3 Sprint Retrospective
-Team retrospective covering:
-- What should we continue doing?
-- What should we start doing?
-- What should we stop doing?
-
-**Fecha:** Pendiente
-**Evidencia:** Pendiente
-
-**¿Qué debemos seguir haciendo?** (mejores prácticas)
-- Pendiente
-
-**¿Qué debemos empezar a hacer?** (mejoras en los procesos)
-- Pendiente
-
-**¿Qué debemos dejar de hacer?** (problemas de procesos y embotellamientos)
-- Pendiente
-
----
+**Enlace al video:** https://youtu.be/1qRtoWtuq_Q
