@@ -23,8 +23,55 @@
 ### 1.1 Deployment View
 
 Deployment diagram showing the system nodes, execution environments, artifacts, and how they interact.
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryTextColor": "#1C2621", "lineColor": "#8A9B90", "edgeLabelBackground": "#E6EDE8"}, "flowchart": {"nodeSpacing": 40, "rankSpacing": 60, "padding": 14}}}%%
+flowchart TB
+    subgraph pc["«device» Client PC / Laptop"]
+        pcBrowser["«execution environment»<br/>Web Browser<br/>Windows / macOS"]
+    end
 
-<img width="2046" height="4709" alt="Deployment diagram" src="https://github.com/user-attachments/assets/e6bb2188-5b93-4172-8017-ccdb2092d758" />
+    subgraph mobile["«device» Client Mobile"]
+        mobileBrowser["«execution environment»<br/>Mobile Web Browser<br/>Android / iOS"]
+    end
+
+    fonts["«external service»<br/>Google Fonts"]
+
+    subgraph workstation["«device» Local Development Workstation"]
+        subgraph runtime["«execution environment» Python 3.12 + Django 6.0.7 · Django Development Server"]
+            project["«artifact»<br/>BackToYou Django Project<br/><br/>backtoyou/<br/>accounts/<br/>reports/<br/>templates/<br/>static/<br/>requirements.txt"]
+            email["Console Email Backend"]
+        end
+
+        database[("«database»<br/>SQLite · local.sqlite3<br/><br/>User<br/>Category<br/>ItemReport<br/>ContactMessage")]
+        media["«artifact»<br/>Media Storage<br/>media_local/reports/<br/><br/>Uploaded report images"]
+    end
+
+    huggingFace["«external service»<br/>Hugging Face<br/>Inference Providers"]
+
+    pcBrowser -->|HTTP| project
+    mobileBrowser -->|HTTP| project
+    pcBrowser -.->|HTTPS| fonts
+    mobileBrowser -.->|HTTPS| fonts
+    project -->|reads / writes| database
+    project -->|stores images| media
+    project -.->|"HTTPS Inference API (reports · RF22)"| huggingFace
+
+    classDef client fill:#EDF3EE,stroke:#647C6E,stroke-width:1.5px,color:#1C2621
+    classDef app fill:#F6EFF3,stroke:#56425C,stroke-width:2px,color:#2B1F2A
+    classDef storage fill:#FAFAFA,stroke:#9AA39E,stroke-width:1.5px,color:#2B3B33
+    classDef external fill:#FFF7E6,stroke:#B8904A,stroke-width:2px,color:#3D2E12
+
+    class pcBrowser,mobileBrowser client
+    class project,email app
+    class database,media storage
+    class fonts,huggingFace external
+
+    style pc fill:#F5F8F5,stroke:#A3B5A9,color:#1C2621
+    style mobile fill:#F5F8F5,stroke:#A3B5A9,color:#1C2621
+    style workstation fill:#EFF3FC,stroke:#A3B4EA,stroke-width:1.5px,color:#1C2621
+    style runtime fill:#FDF5FC,stroke:#C99AC4,color:#1C2621
+```
+
 
 **Versión anterior (Deliverable 2)**
 
