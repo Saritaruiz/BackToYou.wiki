@@ -34,8 +34,6 @@ New Deployment diagram:
 ### 1.2 Component Diagram
 Component diagram showing the software modules, interfaces, and dependencies.
 
-New Component diagram: 
-
 
 
 Deliverable 2 Component Diagram:
