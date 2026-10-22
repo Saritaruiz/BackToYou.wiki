@@ -36,6 +36,19 @@ The following table presents the prioritization of the project requirements usin
 | RNF31 | Consistent User Experience | Should | Sprint 4 | No |
 | RNF32 | UI Components and Interaction States | Should | Sprint 4 | No |
 | RNF33 | Application Performance | Could | Sprint 4 | No |
+| RNF34 | Security and Privacy | Must | Sprint 3 | No |
+| RNF35 | Automated Testing | Should | Sprints 1–3 | No |
+| RNF36 | Motion and Animations | Could | Sprint 4 | No |
+| RNF37 | Category Iconography | Could | Sprint 4 | No |
+| RNF38 | Editorial Page Design | Could | Sprint 4 | No |
+| RF39 | Password Recovery and Change | Must | Sprint 4 | No |
+| RF40 | Reply to Contact Messages | Should | Sprint 4 | No |
+| RF41 | Lost and Found Match Suggestions | Should | Sprint 4 | No |
+| RF42 | Advanced Search Filters and Sorting | Should | Sprint 4 | No |
+| RF43 | Flag Inappropriate Reports | Could | Sprint 4 | No |
+| RF44 | Moderation Activity Log | Could | Sprint 4 | No |
+| RF45 | Report Expiration and Renewal | Could | Sprint 4 | No |
+| RF46 | despliegue | Could | Sprint 4 | No |
 
 ## MoSCoW Priority Levels
 | Priority | Description |
@@ -77,12 +90,25 @@ Account management, additional features, and brand foundations:
 - Lost item statistics dashboard
 - Layout and page centering
 - Brand color palette
+- Security and privacy
+- Automated testing (applied from Sprint 1 to Sprint 3)
 
 ### Sprint 4
-Deferred features, brand identity, and non-functional requirements:
+Deferred features, new user and administrator features, brand identity, and non-functional requirements:
 - Report review notifications
+- Password recovery and change
+- Reply to contact messages
+- Lost and found match suggestions
+- Advanced search filters and sorting
+- Flag inappropriate reports
+- Moderation activity log
+- Report expiration and renewal
 - Typography
 - Brand logo
 - Consistent user experience
 - UI components and interaction states
 - Application performance
+- Motion and animations
+- Category iconography
+- Editorial page design
+- Despliegue
