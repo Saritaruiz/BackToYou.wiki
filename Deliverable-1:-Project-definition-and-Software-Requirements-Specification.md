@@ -213,7 +213,7 @@ The functional requirements were prioritized using the **MoSCoW method**.
 
 ### Prioritized Functional Requirements
 
-The first 20 requirements (FR01–FR20) are the prioritized scope of the project. FR21–FR25 were added to the backlog and delivered in Sprint 3. FR26 remains planned for a future sprint.
+The first 20 requirements (FR01–FR20) are the prioritized scope of the project. FR21–FR25 were added to the backlog and delivered in Sprint 3. FR26 and FR39–FR45 are planned for Sprint 4. FR27–FR38 are not used because those numbers belong to the non-functional requirements (NFR27–NFR38).
 
 | ID | Functional Requirement | Priority | Sprint | Status | Responsible |
 |----|------------------------|----------|--------|--------|-------------|
@@ -243,6 +243,13 @@ The first 20 requirements (FR01–FR20) are the prioritized scope of the project
 | FR24 | Recent Reports Feed | Could | Sprint 3 | Done | Isabel Acevedo Acosta |
 | FR25 | Lost Item Statistics Dashboard | Could | Sprint 3 | Done | Isabel Acevedo Acosta |
 | FR26 | In-App Report Review Notification | Won't for now | Sprint 4 | Pending | To be assigned |
+| FR39 | Password Recovery and Change | Must | Sprint 4 | Pending | To be assigned |
+| FR40 | Reply to Contact Messages | Should | Sprint 4 | Pending | To be assigned |
+| FR41 | Lost and Found Match Suggestions | Should | Sprint 4 | Pending | To be assigned |
+| FR42 | Advanced Search Filters and Sorting | Should | Sprint 4 | Pending | To be assigned |
+| FR43 | Flag Inappropriate Reports | Could | Sprint 4 | Pending | To be assigned |
+| FR44 | Moderation Activity Log | Could | Sprint 4 | Pending | To be assigned |
+| FR45 | Report Expiration and Renewal | Could | Sprint 4 | Pending | To be assigned |
 
 > **Note on FR21:** FR21 was originally listed as *Dashboard Statistics*. During Sprint 3 it was redefined as the administrator's ability to edit and remove reports while they are pending review, which is what the application implements. The statistics view is covered by FR25.
 >
@@ -285,15 +292,27 @@ The first 20 requirements (FR01–FR20) are the prioritized scope of the project
 - FR25 — Lost Item Statistics Dashboard
 - NFR27 — Layout and Page Centering
 - NFR28 — Brand Color Palette
+- NFR34 — Security and Privacy
+- NFR35 — Automated Testing (applied from Sprint 1 to Sprint 3)
 
-#### Sprint 4 — Planned
+#### Sprint 4 — Brand Identity, Communication, and Final Features
 
 - FR26 — In-App Report Review Notification
-- NFR29 — Typography
-- NFR30 — Brand Logo
+- FR39 — Password Recovery and Change
+- FR40 — Reply to Contact Messages
+- FR41 — Lost and Found Match Suggestions
+- FR42 — Advanced Search Filters and Sorting
+- FR43 — Flag Inappropriate Reports
+- FR44 — Moderation Activity Log
+- FR45 — Report Expiration and Renewal
+- NFR29 — Typography (Done)
+- NFR30 — Brand Logo (Done)
 - NFR31 — Consistent User Experience
 - NFR32 — UI Components and Interaction States
 - NFR33 — Application Performance
+- NFR36 — Motion and Animations
+- NFR37 — Category Iconography
+- NFR38 — Editorial Page Design
 
 ---
 
@@ -1590,8 +1609,8 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 |-----------|-------|
 | **Priority** | Should |
 | **Sprint** | Sprint 4 |
-| **Status** | Pending |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Isabel Acevedo Acosta |
 
 ### Preconditions
 
@@ -1639,10 +1658,10 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 |-----------|-------|
 | **Priority** | Should |
 | **Sprint** | Sprint 4 |
-| **Status** | Pending |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Isabel Acevedo Acosta |
 
-> The application currently uses a provisional monogram: the **BTY** circle in Ciruela 500.
+> **Delivered in Sprint 4:** the header shows the horizontal logo, which changes to the **BTY** monogram on small screens, and the monogram is used as the browser favicon. The logo files are currently PNG images.
 
 ### Preconditions
 
@@ -2028,6 +2047,297 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 
 ---
 
+## Additional Requirements for Sprint 4 (FR39–FR45)
+
+The following functional requirements were added to the backlog for the fourth delivery. They cover gaps found in the application at the end of Sprint 3: account recovery, two-way communication between users, help to find matching reports, better search, reports from the community about published content, auditing of moderation, and the cleanup of old reports.
+
+## FR39 — Password Recovery and Change
+
+**Description:** As a user, I want to recover my password through my institutional email and change it from my account, so that I do not lose access to BackToYou if I forget it.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Must |
+| **Sprint** | Sprint 4 |
+| **Status** | Pending |
+| **Responsible** | To be assigned |
+
+### Preconditions
+
+- The user has a registered account with an institutional email address.
+- The application can send emails (FR15).
+
+### Main Flow
+
+1. On the login page, the user selects **Forgot your password?**
+2. The user enters their institutional email address.
+3. The system shows a neutral confirmation message and, if the account exists, sends an email with a single-use link that expires.
+4. The user opens the link and enters a new password twice.
+5. The system saves the new password and asks the user to log in.
+6. A logged-in user can also open **Change password**, enter the current password and the new one twice, and save the change.
+
+### Acceptance Criteria
+
+- Given the login page, when the user selects "Forgot your password?" and enters a registered institutional email, then the system sends an email with a single-use link to set a new password.
+- Given an email that is not registered, when it is entered in the recovery form, then the system shows the same confirmation message used for registered emails, without revealing whether the account exists.
+- Given a recovery link, when it has already been used or has expired, then the system rejects it and offers to request a new one.
+- Given a logged-in user, when they enter their current password and a new valid password twice, then the system updates the password and keeps the session open.
+- Given a logged-in user, when the current password is wrong or the new passwords do not match, then the system does not change the password and shows a clear error.
+- Given an inactive account, when its password is reset, then the account still cannot log in.
+
+### Postconditions
+
+- The user can access the account with the new password.
+- The previous password and the used recovery link no longer work.
+
+---
+
+## FR40 — Reply to Contact Messages
+
+**Description:** As a report creator, I want to reply inside BackToYou to the people who contact me about my report, so that we can agree on how to return the item without leaving the application.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Should |
+| **Sprint** | Sprint 4 |
+| **Status** | Pending |
+| **Responsible** | To be assigned |
+
+> Today FR08 works in one direction: the creator reads the messages in the report details (FR18), but can only answer outside the application.
+
+### Preconditions
+
+- The user is authenticated.
+- Another user sent a message about the user's Active report (FR08).
+
+### Main Flow
+
+1. The report creator opens the report details and sees the messages received.
+2. The creator selects a message and writes a reply.
+3. The system saves the reply in the same conversation and notifies the other participant by email.
+4. The other participant opens the conversation from the report details and can reply.
+5. Both participants see the full conversation in chronological order.
+
+### Acceptance Criteria
+
+- Given a message received about a report, when the creator writes a reply, then the system saves it in the same conversation and the sender can read it.
+- Given a conversation, when either participant opens it, then the messages are shown in chronological order with their date.
+- Given a new reply, when it is saved, then the system notifies the other participant by email (FR15).
+- Given a reply from the report creator, when the other participant reads it, then the creator appears only as "BackToYou community member" (NFR34).
+- Given a conversation between two users, when a third user tries to open it, then the system denies access.
+- Given a report marked as Recovered, when a participant opens the conversation, then the previous messages are still visible and new replies are disabled.
+
+### Postconditions
+
+- Both participants can coordinate the return of the item inside BackToYou.
+- The identity of the report creator remains protected.
+
+---
+
+## FR41 — Lost and Found Match Suggestions
+
+**Description:** As a user who lost an item, I want BackToYou to suggest found reports that may match mine, so that I can find my item without reviewing every report.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Should |
+| **Sprint** | Sprint 4 |
+| **Status** | Pending |
+| **Responsible** | To be assigned |
+
+### Preconditions
+
+- The user has an Active Lost report.
+
+### Main Flow
+
+1. The creator opens the details of their Active Lost report.
+2. The system looks for Active Found reports with the same category and an event date within 15 days after the loss.
+3. The system displays up to five suggestions, most recent first.
+4. The user opens a suggestion and, if it is their item, contacts its creator (FR08).
+5. When an Administrator approves a Found report, the system emails the creators of the matching Active Lost reports.
+
+### Acceptance Criteria
+
+- Given an Active Lost report, when its creator opens it, then the system shows up to five Active Found reports with the same category and an event date within 15 days after the loss, most recent first.
+- Given a Found report, when an Administrator approves it, then the creators of matching Active Lost reports receive an email about the possible match.
+- Given a Lost report with no matches, when its creator opens it, then the system shows a message saying there are no suggestions yet.
+- Given a suggested report, when the user opens it, then they can contact its creator (FR08).
+- Given a report that is Pending Review, Rejected, or Recovered, when matches are calculated, then it is never suggested.
+- Given a Lost report, when a user who is not its creator views it, then the suggestions are not shown.
+
+### Postconditions
+
+- Users with Lost reports learn about possible matches without searching manually.
+- No report is modified by the suggestions.
+
+---
+
+## FR42 — Advanced Search Filters and Sorting
+
+**Description:** As a user, I want to filter reports by date range and location and choose their order, so that I can find a specific item faster.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Should |
+| **Sprint** | Sprint 4 |
+| **Status** | Pending |
+| **Responsible** | To be assigned |
+
+> FR07 searches by text, category, and report type. FR42 adds the filters that are still missing.
+
+### Preconditions
+
+- The report list is available (FR06).
+
+### Main Flow
+
+1. The user opens the report list.
+2. The user enters a date range, a location, or both, and chooses an order.
+3. The system combines these filters with the text search, category, and type (FR07).
+4. The system displays the matching reports in the selected order.
+5. The user can clear all filters with one action.
+
+### Acceptance Criteria
+
+- Given the report list, when the user enters a start date and an end date, then only reports whose event date is within that range are shown.
+- Given the report list, when the user enters a location, then only reports whose location contains that text are shown, regardless of uppercase or lowercase letters.
+- Given the report list, when the user selects "Newest first" or "Oldest first", then the reports are sorted by event date in that order.
+- Given several filters, when they are applied together with the text search, category, and type, then the system shows only the reports that meet all of them.
+- Given an end date earlier than the start date, when the filter is applied, then the system shows a clear error and does not filter.
+- Given applied filters, when the user moves to another page of results (NFR33), then the filters are kept.
+- Given applied filters, when the user selects "Clear filters", then the full list is shown again.
+
+### Postconditions
+
+- The list shows only the reports that meet the selected filters.
+
+---
+
+## FR43 — Flag Inappropriate Reports
+
+**Description:** As a user, I want to warn administrators about a published report that is false, offensive, or contains personal data, so that BackToYou stays reliable and safe.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Could |
+| **Sprint** | Sprint 4 |
+| **Status** | Pending |
+| **Responsible** | To be assigned |
+
+> Today reports are moderated only before they are published (FR10). FR43 lets the community warn about problems after publication.
+
+### Preconditions
+
+- The user is authenticated.
+- The report is Active and belongs to another user.
+
+### Main Flow
+
+1. The user opens the report details and selects **Flag report**.
+2. The user chooses a reason: false information, offensive content, personal data, or other.
+3. The system saves the flag and confirms that it was sent.
+4. The Administrator opens **Flagged Reports** in the administration panel and reviews each report with its reasons.
+5. The Administrator dismisses the flags or removes the report from public view.
+
+### Acceptance Criteria
+
+- Given an Active report from another user, when a logged-in user flags it and chooses a reason, then the system saves the flag and confirms that it was sent.
+- Given a report the user already flagged, when they try to flag it again, then the system does not create a duplicate flag.
+- Given the user's own report, when they view it, then the flag option is not available.
+- Given flagged reports, when an Administrator opens the administration panel, then they see the list of flagged reports with the number of flags and their reasons.
+- Given a flagged report, when an Administrator reviews it, then they can dismiss the flags or remove the report from public view.
+- Given a flagged report, when other users view it, then they cannot see who flagged it.
+
+### Postconditions
+
+- Administrators can act on problems in published reports.
+- The identity of the user who flagged a report is not shown to other users.
+
+---
+
+## FR44 — Moderation Activity Log
+
+**Description:** As an Administrator, I want to see a history of every moderation action, so that the team can audit who approved, rejected, edited, or removed each report.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Could |
+| **Sprint** | Sprint 4 |
+| **Status** | Pending |
+| **Responsible** | To be assigned |
+
+> FR44 completes DR06, which today stores only the latest moderation decision of each report.
+
+### Preconditions
+
+- The user is authenticated as an active Administrator.
+
+### Main Flow
+
+1. When an Administrator approves, rejects, edits, or removes a report (FR10, FR21), the system records the action.
+2. Each entry stores the action, the Administrator, the date and time, and the report title.
+3. The Administrator opens **Activity Log** from the administration panel.
+4. The system lists the entries from most recent to oldest.
+5. The Administrator can filter the entries by Administrator or by action type.
+
+### Acceptance Criteria
+
+- Given a report, when an Administrator approves, rejects, edits, or removes it, then the system records the action, the Administrator, the date and time, and the report title.
+- Given the administration panel, when an Administrator opens the activity log, then the actions are listed from most recent to oldest.
+- Given the activity log, when an Administrator filters by Administrator or by action type, then only the matching entries are shown.
+- Given a removed report, when the log is consulted, then its entry is still visible with the report title.
+- Given a Regular User, when they try to open the activity log, then the system denies access.
+- Given a log entry, when anyone tries to edit or delete it from the application, then the system does not allow it.
+
+### Postconditions
+
+- Every moderation action can be audited.
+- Log entries cannot be changed from the application.
+
+---
+
+## FR45 — Report Expiration and Renewal
+
+**Description:** As a report creator, I want to be reminded when my report has been active for a long time, so that the public list only shows items that are still lost or waiting for their owner.
+
+| Attribute | Value |
+|-----------|-------|
+| **Priority** | Could |
+| **Sprint** | Sprint 4 |
+| **Status** | Pending |
+| **Responsible** | To be assigned |
+
+> FR45 adds a new report status: **Expired**.
+
+### Preconditions
+
+- The report is Active.
+- The application can send emails (FR15).
+
+### Main Flow
+
+1. Once a day, the system checks the Active reports.
+2. When a report reaches 30 days since it was published or last renewed, the system emails its creator a reminder to renew it or mark it as recovered (FR13).
+3. If the creator renews it, the report stays Active for another 30 days.
+4. If 7 days pass after the reminder without any action, the system changes the report status to Expired and removes it from the public list.
+5. The creator can renew an Expired report from My Reports (FR16).
+
+### Acceptance Criteria
+
+- Given an Active report, when 30 days have passed since it was published or last renewed, then the system sends its creator an email asking them to renew it or mark it as recovered.
+- Given the reminder, when the creator renews the report, then it stays Active for another 30 days.
+- Given a reminder that was sent, when 7 days pass without any action from the creator, then the system changes the report status to Expired and removes it from the public list.
+- Given an Expired report, when its creator opens My Reports, then they see it with the Expired status and can renew it.
+- Given the expiration process, when it runs more than once on the same day, then it does not send duplicate reminders.
+
+### Postconditions
+
+- The public list shows only current reports.
+- Expired reports are kept and can be renewed by their creators.
+
+---
+
 ## 2.2 Usability Requirements
 
 Usability requirements define measurable criteria related to the effectiveness, efficiency, accessibility, and consistency of the BackToYou user experience.
@@ -2039,7 +2349,7 @@ Usability requirements define measurable criteria related to the effectiveness, 
 | **UR03** | A first-time user shall be able to create a lost or found item report, including an image, within five minutes and without external guidance. The optional AI description (FR22) helps reduce this time. | Implemented · pending usability test |
 | **UR04** | The user interface shall remain legible and fully functional on devices with screen widths between 360 pixels and 1920 pixels. | Met · verified at 360, 768, and 1440 px (NFR27) |
 | **UR05** | At least 90% of users participating in a usability test shall correctly identify whether a report has Pending Review, Active, Recovered, or Rejected status without additional explanation. | Partially met · statuses are labeled with text; distinct colors per status are pending (NFR32) |
-| **UR06** | The visual identity of the application, including colors, typography, terminology, and logo usage, shall remain consistent with the **BackToYou brand manual** across all application pages, as verified through a design compliance checklist. | Partially met · palette applied (NFR28); typography and logo pending (NFR29, NFR30) |
+| **UR06** | The visual identity of the application, including colors, typography, terminology, and logo usage, shall remain consistent with the **BackToYou brand manual** across all application pages, as verified through a design compliance checklist. | Partially met · palette, typography, and logo applied (NFR28–NFR30); design compliance checklist pending |
 | **UR07** | When a user opens a page they cannot access or that does not exist, the system shall return them to the previous page with a short, clear notice, instead of showing a technical error page. | Met (NFR31) |
 
 > **UR06 changed:** it previously referred to EAFIT's institutional branding guidelines. The team created its own identity for BackToYou (Salvia + Ciruela), so the reference is now the BackToYou brand manual.
@@ -2057,7 +2367,7 @@ Logical database requirements define the information that BackToYou must store, 
 | **DR03** | The system shall allow one optional image per report, stored as a file whose reference is saved in the report record, so that the image can be retrieved through its report. Only JPG, JPEG, and PNG images of up to 5 MB are accepted. | Met |
 | **DR04** | The system shall enforce referential integrity: every item report shall belong to an existing registered user and an existing category. Deleting a user deletes their reports, and a category cannot be deleted while reports use it. | Met |
 | **DR05** | The system shall retain report records for at least six months after the report status changes to Recovered to support report history and auditing. The recovery date is stored in the report record. | Partially met · see note |
-| **DR06** | The system shall store, for every moderation decision (approve or reject), the Administrator responsible and the date and time when it occurred. | Partially met · only the latest decision is stored in the report; edits and removals by Administrators (FR21) are not recorded |
+| **DR06** | The system shall store, for every moderation decision (approve or reject), the Administrator responsible and the date and time when it occurred. | Partially met · only the latest decision is stored in the report; edits and removals by Administrators (FR21) are not recorded · completed by FR44 (Sprint 4) |
 | **DR07** | The system shall store each contact message with its report, its sender, its text, and its sending date. Messages are deleted together with their report. | Met |
 | **DR08** | The system shall store each item category with a name that is unique, regardless of uppercase or lowercase letters. | Met |
 | **DR09** | The system shall store, for each user account, the Administrator who last changed its role and the date, and the Administrator who last changed its status (active or inactive) and the date. | Met |
@@ -2074,6 +2384,10 @@ Logical database requirements define the information that BackToYou must store, 
 
 The BackToYou project tasks and requirements are managed through GitHub Projects.
 
+**GitHub Project:** https://github.com/users/Saritaruiz/projects/5
+
+Each requirement in this document (FR01–FR26, NFR27–NFR38, and FR39–FR45) is tracked as one issue in the project, with the same ID and name, a label for its sprint, and a status (Todo, In Progress, or Done). The [requirements page](https://github.com/Saritaruiz/BackToYou/wiki/requirements) links each requirement to its issue.
+
 The following Must requirements were assigned to Sprint 1:
 
 - FR01 — User Registration
@@ -2086,8 +2400,6 @@ The following Must requirements were assigned to Sprint 1:
 - FR08 — Contact Reporter
 - FR09 — Access Administration Panel
 - FR10 — Moderate Reports
-
-**GitHub Project link:** To be added
 
 ## 4.2 Weekly Meetings
 

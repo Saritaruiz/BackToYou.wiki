@@ -1,54 +1,60 @@
 # Product Backlog Prioritization (MoSCoW)
-The following table presents the prioritization of the project requirements using the **MoSCoW** method, their assigned sprint, and whether they are included in the first **20 prioritized requirements**.
+The following table presents the prioritization of the project requirements using the **MoSCoW** method, their assigned sprint, their current status, whether they are included in the first **20 prioritized requirements**, and the GitHub issue where each one is tracked.
 
-| ID | Requirement | MoSCoW Priority | Sprint | Top 20 |
-|----|-------------|-----------------|---------|--------|
-| RF01 | User Registration | Must | Sprint 1 | Yes |
-| RF02 | User Login | Must | Sprint 1 | Yes |
-| RF03 | Create Lost Item Report | Must | Sprint 1 | Yes |
-| RF04 | Create Found Item Report | Must | Sprint 1 | Yes |
-| RF05 | Upload Item Image | Must | Sprint 1 | Yes |
-| RF06 | Browse Reports | Must | Sprint 1 | Yes |
-| RF07 | Search Items | Must | Sprint 1 | Yes |
-| RF08 | Contact Reporter | Must | Sprint 1 | Yes |
-| RF09 | Access Administration Panel | Must | Sprint 1 | Yes |
-| RF10 | Moderate Report | Must | Sprint 1 | Yes |
-| RF11 | Edit Report | Should | Sprint 2 | Yes |
-| RF12 | Delete Report | Should | Sprint 2 | Yes |
-| RF13 | Mark Item as Recovered | Should | Sprint 2 | Yes |
-| RF14 | Manage Categories | Should | Sprint 2 | Yes |
-| RF15 | Email Notifications | Should | Sprint 2 | Yes |
-| RF16 | Report History | Should | Sprint 2 | Yes |
-| RF17 | Report Submission Confirmation | Should | Sprint 2 | Yes |
-| RF18 | View Report Details | Should | Sprint 2 | Yes |
-| RF19 | Manage User Accounts | Could | Sprint 3 | Yes |
-| RF20 | Manage Administrator Accounts | Could | Sprint 3 | Yes |
-| RF21 | Administrator Role Management | Could | Sprint 3 | No |
-| RF22 | AI-Based Object Description | Could | Sprint 3 | No |
-| RF23 | Description Method Selection | Could | Sprint 3 | No |
-| RF24 | Recent Reports Feed | Could | Sprint 3 | No |
-| RF25 | Lost Item Statistics Dashboard | Could | Sprint 3 | No |
-| RF26 | Report Review Notification | Won't (for now) | Sprint 4 | No |
-| RNF27 | Layout and Page Centering | Must | Sprint 3 | No |
-| RNF28 | Brand Color Palette | Must | Sprint 3 | No |
-| RNF29 | Typography | Should | Sprint 4 | No |
-| RNF30 | Brand Logo | Should | Sprint 4 | No |
-| RNF31 | Consistent User Experience | Should | Sprint 4 | No |
-| RNF32 | UI Components and Interaction States | Should | Sprint 4 | No |
-| RNF33 | Application Performance | Could | Sprint 4 | No |
-| RNF34 | Security and Privacy | Must | Sprint 3 | No |
-| RNF35 | Automated Testing | Should | Sprints 1–3 | No |
-| RNF36 | Motion and Animations | Could | Sprint 4 | No |
-| RNF37 | Category Iconography | Could | Sprint 4 | No |
-| RNF38 | Editorial Page Design | Could | Sprint 4 | No |
-| RF39 | Password Recovery and Change | Must | Sprint 4 | No |
-| RF40 | Reply to Contact Messages | Should | Sprint 4 | No |
-| RF41 | Lost and Found Match Suggestions | Should | Sprint 4 | No |
-| RF42 | Advanced Search Filters and Sorting | Should | Sprint 4 | No |
-| RF43 | Flag Inappropriate Reports | Could | Sprint 4 | No |
-| RF44 | Moderation Activity Log | Could | Sprint 4 | No |
-| RF45 | Report Expiration and Renewal | Could | Sprint 4 | No |
-| RF46 | despliegue | Could | Sprint 4 | No |
+The IDs, names, priorities, sprints, and statuses are the same as in the [Software Requirements Specification](https://github.com/Saritaruiz/BackToYou/wiki/Deliverable-1:-Project-definition-and-Software-Requirements-Specification) and in the [GitHub Project](https://github.com/users/Saritaruiz/projects/5). In the GitHub Project, the status *Pending* appears as **Todo**.
+
+- **FR:** Functional Requirement
+- **NFR:** Non-Functional Requirement (design, usability, and performance)
+
+FR27–FR38 are not used because those numbers belong to the non-functional requirements (NFR27–NFR38).
+
+| ID | Requirement | MoSCoW Priority | Sprint | Status | Top 20 | Issue |
+|----|-------------|-----------------|--------|--------|--------|-------|
+| FR01 | User Registration | Must | Sprint 1 | Done | Yes | [#2](https://github.com/Saritaruiz/BackToYou/issues/2) |
+| FR02 | User Login | Must | Sprint 1 | Done | Yes | [#3](https://github.com/Saritaruiz/BackToYou/issues/3) |
+| FR03 | Create Lost Item Report | Must | Sprint 1 | Done | Yes | [#4](https://github.com/Saritaruiz/BackToYou/issues/4) |
+| FR04 | Create Found Item Report | Must | Sprint 1 | Done | Yes | [#5](https://github.com/Saritaruiz/BackToYou/issues/5) |
+| FR05 | Upload Item Image | Must | Sprint 1 | Done | Yes | [#6](https://github.com/Saritaruiz/BackToYou/issues/6) |
+| FR06 | Browse Reports | Must | Sprint 1 | Done | Yes | [#7](https://github.com/Saritaruiz/BackToYou/issues/7) |
+| FR07 | Search Items | Must | Sprint 1 | Done | Yes | [#8](https://github.com/Saritaruiz/BackToYou/issues/8) |
+| FR08 | Contact Reporter | Must | Sprint 1 | Done | Yes | [#9](https://github.com/Saritaruiz/BackToYou/issues/9) |
+| FR09 | Access Administration Panel | Must | Sprint 1 | Done | Yes | [#10](https://github.com/Saritaruiz/BackToYou/issues/10) |
+| FR10 | Moderate Reports | Must | Sprint 1 | Done | Yes | [#33](https://github.com/Saritaruiz/BackToYou/issues/33) |
+| FR11 | Edit Report | Should | Sprint 2 | Done | Yes | [#12](https://github.com/Saritaruiz/BackToYou/issues/12) |
+| FR12 | Delete Report | Should | Sprint 2 | Done | Yes | [#34](https://github.com/Saritaruiz/BackToYou/issues/34) |
+| FR13 | Mark Item as Recovered | Should | Sprint 2 | Done | Yes | [#35](https://github.com/Saritaruiz/BackToYou/issues/35) |
+| FR14 | Manage Categories | Should | Sprint 2 | Done | Yes | [#15](https://github.com/Saritaruiz/BackToYou/issues/15) |
+| FR15 | Email Notifications | Should | Sprint 2 | Done | Yes | [#16](https://github.com/Saritaruiz/BackToYou/issues/16) |
+| FR16 | Report History | Should | Sprint 2 | Done | Yes | [#17](https://github.com/Saritaruiz/BackToYou/issues/17) |
+| FR17 | Report Submission Confirmation | Should | Sprint 2 | Done | Yes | [#18](https://github.com/Saritaruiz/BackToYou/issues/18) |
+| FR18 | View Report Details | Should | Sprint 2 | Done | Yes | [#19](https://github.com/Saritaruiz/BackToYou/issues/19) |
+| FR19 | Manage User Accounts | Could | Sprint 3 | Done | Yes | [#20](https://github.com/Saritaruiz/BackToYou/issues/20) |
+| FR20 | Manage Administrator Accounts | Could | Sprint 3 | Done | Yes | [#21](https://github.com/Saritaruiz/BackToYou/issues/21) |
+| FR21 | Edit and Remove Pending Reports | Could | Sprint 3 | Done | No | [#22](https://github.com/Saritaruiz/BackToYou/issues/22) |
+| FR22 | AI-Based Object Description | Could | Sprint 3 | Done | No | [#23](https://github.com/Saritaruiz/BackToYou/issues/23) |
+| FR23 | Description Method Selection | Could | Sprint 3 | Done | No | [#24](https://github.com/Saritaruiz/BackToYou/issues/24) |
+| FR24 | Recent Reports Feed | Could | Sprint 3 | Done | No | [#25](https://github.com/Saritaruiz/BackToYou/issues/25) |
+| FR25 | Lost Item Statistics Dashboard | Could | Sprint 3 | Done | No | [#26](https://github.com/Saritaruiz/BackToYou/issues/26) |
+| FR26 | In-App Report Review Notification | Won't for now | Sprint 4 | Pending | No | [#27](https://github.com/Saritaruiz/BackToYou/issues/27) |
+| NFR27 | Layout and Page Centering | Must | Sprint 3 | Done | No | [#36](https://github.com/Saritaruiz/BackToYou/issues/36) |
+| NFR28 | Brand Color Palette | Must | Sprint 3 | Done | No | [#37](https://github.com/Saritaruiz/BackToYou/issues/37) |
+| NFR29 | Typography | Should | Sprint 4 | Done | No | [#38](https://github.com/Saritaruiz/BackToYou/issues/38) |
+| NFR30 | Brand Logo | Should | Sprint 4 | Done | No | [#39](https://github.com/Saritaruiz/BackToYou/issues/39) |
+| NFR31 | Consistent User Experience | Should | Sprint 4 | In progress | No | [#40](https://github.com/Saritaruiz/BackToYou/issues/40) |
+| NFR32 | UI Components and Interaction States | Should | Sprint 4 | In progress | No | [#41](https://github.com/Saritaruiz/BackToYou/issues/41) |
+| NFR33 | Application Performance | Could | Sprint 4 | In progress | No | [#42](https://github.com/Saritaruiz/BackToYou/issues/42) |
+| NFR34 | Security and Privacy | Must | Sprint 3 | Done | No | [#52](https://github.com/Saritaruiz/BackToYou/issues/52) |
+| NFR35 | Automated Testing | Should | Sprints 1–3 | Done | No | [#53](https://github.com/Saritaruiz/BackToYou/issues/53) |
+| NFR36 | Motion and Animations | Could | Sprint 4 | Pending | No | [#54](https://github.com/Saritaruiz/BackToYou/issues/54) |
+| NFR37 | Category Iconography | Could | Sprint 4 | Pending | No | [#55](https://github.com/Saritaruiz/BackToYou/issues/55) |
+| NFR38 | Editorial Page Design | Could | Sprint 4 | Pending | No | [#56](https://github.com/Saritaruiz/BackToYou/issues/56) |
+| FR39 | Password Recovery and Change | Must | Sprint 4 | Pending | No | [#45](https://github.com/Saritaruiz/BackToYou/issues/45) |
+| FR40 | Reply to Contact Messages | Should | Sprint 4 | Pending | No | [#46](https://github.com/Saritaruiz/BackToYou/issues/46) |
+| FR41 | Lost and Found Match Suggestions | Should | Sprint 4 | Pending | No | [#47](https://github.com/Saritaruiz/BackToYou/issues/47) |
+| FR42 | Advanced Search Filters and Sorting | Should | Sprint 4 | Pending | No | [#48](https://github.com/Saritaruiz/BackToYou/issues/48) |
+| FR43 | Flag Inappropriate Reports | Could | Sprint 4 | Pending | No | [#49](https://github.com/Saritaruiz/BackToYou/issues/49) |
+| FR44 | Moderation Activity Log | Could | Sprint 4 | Pending | No | [#50](https://github.com/Saritaruiz/BackToYou/issues/50) |
+| FR45 | Report Expiration and Renewal | Could | Sprint 4 | Pending | No | [#51](https://github.com/Saritaruiz/BackToYou/issues/51) |
 
 ## MoSCoW Priority Levels
 | Priority | Description |
@@ -56,7 +62,7 @@ The following table presents the prioritization of the project requirements usin
 | **Must** | Critical requirements that are essential for the system to function. |
 | **Should** | Important requirements that provide significant value but can be postponed if necessary. |
 | **Could** | Desirable features that improve the user experience but are not essential. |
-| **Won't (for now)** | Requirements intentionally deferred to future iterations. |
+| **Won't for now** | Requirements intentionally deferred to future iterations. |
 
 ## Sprint Planning
 
@@ -83,7 +89,7 @@ Report management and usability improvements:
 Account management, additional features, and brand foundations:
 - Manage user accounts
 - Manage administrator accounts
-- Administrator role management
+- Edit and remove pending reports
 - AI-assisted object description
 - Description method selection
 - Recent reports feed
@@ -95,7 +101,7 @@ Account management, additional features, and brand foundations:
 
 ### Sprint 4
 Deferred features, new user and administrator features, brand identity, and non-functional requirements:
-- Report review notifications
+- In-app report review notifications
 - Password recovery and change
 - Reply to contact messages
 - Lost and found match suggestions
@@ -103,12 +109,11 @@ Deferred features, new user and administrator features, brand identity, and non-
 - Flag inappropriate reports
 - Moderation activity log
 - Report expiration and renewal
-- Typography
-- Brand logo
+- Typography (done)
+- Brand logo (done)
 - Consistent user experience
 - UI components and interaction states
 - Application performance
 - Motion and animations
 - Category iconography
 - Editorial page design
-- Despliegue
