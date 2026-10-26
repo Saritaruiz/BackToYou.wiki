@@ -2292,10 +2292,10 @@ The following functional requirements were added to the backlog for the fourth d
 
 ### Main Flow
 
-1. When an Administrator approves, rejects, edits, or removes a report (FR10, FR21), the system records the action.
-2. Each entry stores the action, the Administrator, the date and time, and the report title.
-3. The Administrator opens **Activity Log** from the administration panel.
-4. The system lists the entries from most recent to oldest.
+1. When an Administrator approves, rejects, edits, or removes a pending report (FR10, FR21), or dismisses the flags of a report or removes it from public view (FR43), the system records the action.
+2. Each entry stores the action, the Administrator, the date and time, the report title, and its details: the fields that changed in an edit, or the reasons of the flags.
+3. The Administrator opens **Activity Log** from the administration panel or the Administration menu.
+4. The system lists the entries from most recent to oldest, 50 per page, with the time in Colombia.
 5. The Administrator can filter the entries by Administrator or by action type.
 
 ### Acceptance Criteria
@@ -2306,6 +2306,8 @@ The following functional requirements were added to the backlog for the fourth d
 - Given a removed report, when the log is consulted, then its entry is still visible with the report title.
 - Given a Regular User, when they try to open the activity log, then the system denies access.
 - Given a log entry, when anyone tries to edit or delete it from the application, then the system does not allow it.
+- Given the Django administration site, when an Administrator opens the log there, then they can read it but cannot add, change, or delete entries.
+- Given an edit saved without changes, when the Administrator saves it, then no entry is recorded.
 
 ### Postconditions
 
