@@ -46,14 +46,14 @@ FR27–FR38 are not used because those numbers belong to the non-functional requ
 | NFR34 | Security and Privacy | Must | Sprint 3 | Done | No | [#52](https://github.com/Saritaruiz/BackToYou/issues/52) |
 | NFR35 | Automated Testing | Should | Sprints 1–3 | Done | No | [#53](https://github.com/Saritaruiz/BackToYou/issues/53) |
 | NFR36 | Motion and Animations | Could | Sprint 4 | Done | No | [#54](https://github.com/Saritaruiz/BackToYou/issues/54) |
-| NFR37 | Category Iconography | Could | Sprint 4 | In progress | No | [#55](https://github.com/Saritaruiz/BackToYou/issues/55) |
+| NFR37 | Category Iconography | Could | Sprint 4 | Done | No | [#55](https://github.com/Saritaruiz/BackToYou/issues/55) |
 | NFR38 | Editorial Page Design | Could | Sprint 4 | Done | No | [#56](https://github.com/Saritaruiz/BackToYou/issues/56) |
 | FR39 | Password Recovery and Change | Must | Sprint 4 | Done | No | [#45](https://github.com/Saritaruiz/BackToYou/issues/45) |
 | FR40 | Reply to Contact Messages | Should | Sprint 4 | Pending | No | [#46](https://github.com/Saritaruiz/BackToYou/issues/46) |
 | FR41 | Lost and Found Match Suggestions | Should | Sprint 4 | Pending | No | [#47](https://github.com/Saritaruiz/BackToYou/issues/47) |
 | FR42 | Advanced Search Filters and Sorting | Should | Sprint 4 | Pending | No | [#48](https://github.com/Saritaruiz/BackToYou/issues/48) |
-| FR43 | Flag Inappropriate Reports | Could | Sprint 4 | Pending | No | [#49](https://github.com/Saritaruiz/BackToYou/issues/49) |
-| FR44 | Moderation Activity Log | Could | Sprint 4 | Pending | No | [#50](https://github.com/Saritaruiz/BackToYou/issues/50) |
+| FR43 | Flag Inappropriate Reports | Could | Sprint 4 | Done | No | [#49](https://github.com/Saritaruiz/BackToYou/issues/49) |
+| FR44 | Moderation Activity Log | Could | Sprint 4 | In progress | No | [#50](https://github.com/Saritaruiz/BackToYou/issues/50) |
 | FR45 | Report Expiration and Renewal | Could | Sprint 4 | Pending | No | [#51](https://github.com/Saritaruiz/BackToYou/issues/51) |
 
 ## MoSCoW Priority Levels
@@ -106,8 +106,8 @@ Deferred features, new user and administrator features, brand identity, and non-
 - Reply to contact messages
 - Lost and found match suggestions
 - Advanced search filters and sorting
-- Flag inappropriate reports
-- Moderation activity log
+- Flag inappropriate reports (done)
+- Moderation activity log (in progress)
 - Report expiration and renewal
 - Typography (done)
 - Brand logo (done)
@@ -115,5 +115,5 @@ Deferred features, new user and administrator features, brand identity, and non-
 - UI components and interaction states (done)
 - Application performance (in progress)
 - Motion and animations (done)
-- Category iconography (in progress)
+- Category iconography (done)
 - Editorial page design (done)

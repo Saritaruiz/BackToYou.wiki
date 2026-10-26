@@ -200,7 +200,7 @@ The functional requirements were prioritized using the **MoSCoW method**.
 
 ### Prioritized Functional Requirements
 
-The first 20 requirements (FR01–FR20) are the prioritized scope of the project. FR21–FR25 were added to the backlog and delivered in Sprint 3. FR26 and FR39–FR45 belong to Sprint 4; FR39 is already delivered. FR27–FR38 are not used because those numbers belong to the non-functional requirements (NFR27–NFR38).
+The first 20 requirements (FR01–FR20) are the prioritized scope of the project. FR21–FR25 were added to the backlog and delivered in Sprint 3. FR26 and FR39–FR45 belong to Sprint 4; FR39 and FR43 are already delivered. FR27–FR38 are not used because those numbers belong to the non-functional requirements (NFR27–NFR38).
 
 | ID | Functional Requirement | Priority | Sprint | Status | Responsible |
 |----|------------------------|----------|--------|--------|-------------|
@@ -234,8 +234,8 @@ The first 20 requirements (FR01–FR20) are the prioritized scope of the project
 | FR40 | Reply to Contact Messages | Should | Sprint 4 | Pending | Isabel Acevedo Acosta |
 | FR41 | Lost and Found Match Suggestions | Should | Sprint 4 | Pending | Isabel Acevedo Acosta |
 | FR42 | Advanced Search Filters and Sorting | Should | Sprint 4 | Pending | Isabel Acevedo Acosta |
-| FR43 | Flag Inappropriate Reports | Could | Sprint 4 | Pending | Sara Ruiz |
-| FR44 | Moderation Activity Log | Could | Sprint 4 | Pending | Sara Ruiz |
+| FR43 | Flag Inappropriate Reports | Could | Sprint 4 | Done | Sara Ruiz |
+| FR44 | Moderation Activity Log | Could | Sprint 4 | In progress | Sara Ruiz |
 | FR45 | Report Expiration and Renewal | Could | Sprint 4 | Pending | Isabel Acevedo Acosta |
 
 > **Note on FR21:** FR21 was originally listed as *Dashboard Statistics*. During Sprint 3 it was redefined as the administrator's ability to edit and remove reports while they are pending review, which is what the application implements. The statistics view is covered by FR25.
@@ -289,8 +289,8 @@ The first 20 requirements (FR01–FR20) are the prioritized scope of the project
 - FR40 — Reply to Contact Messages
 - FR41 — Lost and Found Match Suggestions
 - FR42 — Advanced Search Filters and Sorting
-- FR43 — Flag Inappropriate Reports
-- FR44 — Moderation Activity Log
+- FR43 — Flag Inappropriate Reports (Done)
+- FR44 — Moderation Activity Log (In progress)
 - FR45 — Report Expiration and Renewal
 - NFR29 — Typography (Done)
 - NFR30 — Brand Logo (Done)
@@ -298,7 +298,7 @@ The first 20 requirements (FR01–FR20) are the prioritized scope of the project
 - NFR32 — UI Components and Interaction States (Done)
 - NFR33 — Application Performance (In progress)
 - NFR36 — Motion and Animations (Done)
-- NFR37 — Category Iconography (In progress)
+- NFR37 — Category Iconography (Done)
 - NFR38 — Editorial Page Design (Done)
 
 ---
@@ -1986,7 +1986,7 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 |-----------|-------|
 | **Priority** | Could |
 | **Sprint** | Sprint 4 |
-| **Status** | In progress |
+| **Status** | Done |
 | **Responsible** | Sara Ruiz |
 
 > The icon set was designed during Sprint 3 for the brand manual: line icons on a 24 × 24 px grid, with a 1.5 px stroke, rounded corners, and one detail filled in Ciruela 200.
@@ -2238,7 +2238,7 @@ The following functional requirements were added to the backlog for the fourth d
 |-----------|-------|
 | **Priority** | Could |
 | **Sprint** | Sprint 4 |
-| **Status** | Pending |
+| **Status** | Done |
 | **Responsible** | Sara Ruiz |
 
 > Today reports are moderated only before they are published (FR10). FR43 lets the community warn about problems after publication.
@@ -2251,10 +2251,10 @@ The following functional requirements were added to the backlog for the fourth d
 ### Main Flow
 
 1. The user opens the report details and selects **Flag report**.
-2. The user chooses a reason: false information, offensive content, personal data, or other.
+2. The user chooses a reason: false information, offensive content, personal data, or other, and can add optional details.
 3. The system saves the flag and confirms that it was sent.
-4. The Administrator opens **Flagged Reports** in the administration panel and reviews each report with its reasons.
-5. The Administrator dismisses the flags or removes the report from public view.
+4. The Administrator opens **Flagged Reports** in the administration panel, which shows how many reports are waiting, and reviews each report with its reasons. The reports with the most flags come first.
+5. The Administrator dismisses the flags, and the report stays public, or, after a confirmation, removes the report from public view: the report changes to Rejected, and its creator receives an email with the reasons, without knowing who flagged it.
 
 ### Acceptance Criteria
 
@@ -2264,6 +2264,7 @@ The following functional requirements were added to the backlog for the fourth d
 - Given flagged reports, when an Administrator opens the administration panel, then they see the list of flagged reports with the number of flags and their reasons.
 - Given a flagged report, when an Administrator reviews it, then they can dismiss the flags or remove the report from public view.
 - Given a flagged report, when other users view it, then they cannot see who flagged it.
+- Given a report removed from public view, when its creator is notified, then the email includes the reasons but not who flagged it.
 
 ### Postconditions
 
@@ -2280,7 +2281,7 @@ The following functional requirements were added to the backlog for the fourth d
 |-----------|-------|
 | **Priority** | Could |
 | **Sprint** | Sprint 4 |
-| **Status** | Pending |
+| **Status** | In progress |
 | **Responsible** | Sara Ruiz |
 
 > FR44 completes DR06, which today stores only the latest moderation decision of each report.
