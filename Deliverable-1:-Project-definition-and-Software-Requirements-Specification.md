@@ -200,7 +200,7 @@ The functional requirements were prioritized using the **MoSCoW method**.
 
 ### Prioritized Functional Requirements
 
-The first 20 requirements (FR01–FR20) are the prioritized scope of the project. FR21–FR25 were added to the backlog and delivered in Sprint 3. FR26 and FR39–FR45 belong to Sprint 4; FR39 and FR43 are already delivered. FR27–FR38 are not used because those numbers belong to the non-functional requirements (NFR27–NFR38).
+The first 20 requirements (FR01–FR20) are the prioritized scope of the project. FR21–FR25 were added to the backlog and delivered in Sprint 3. FR26 and FR39–FR45 belong to Sprint 4; FR39, FR43, and FR44 are already delivered. FR27–FR38 are not used because those numbers belong to the non-functional requirements (NFR27–NFR38).
 
 | ID | Functional Requirement | Priority | Sprint | Status | Responsible |
 |----|------------------------|----------|--------|--------|-------------|
@@ -235,7 +235,7 @@ The first 20 requirements (FR01–FR20) are the prioritized scope of the project
 | FR41 | Lost and Found Match Suggestions | Should | Sprint 4 | Pending | Isabel Acevedo Acosta |
 | FR42 | Advanced Search Filters and Sorting | Should | Sprint 4 | Pending | Isabel Acevedo Acosta |
 | FR43 | Flag Inappropriate Reports | Could | Sprint 4 | Done | Sara Ruiz |
-| FR44 | Moderation Activity Log | Could | Sprint 4 | In progress | Sara Ruiz |
+| FR44 | Moderation Activity Log | Could | Sprint 4 | Done | Sara Ruiz |
 | FR45 | Report Expiration and Renewal | Could | Sprint 4 | Pending | Isabel Acevedo Acosta |
 
 > **Note on FR21:** FR21 was originally listed as *Dashboard Statistics*. During Sprint 3 it was redefined as the administrator's ability to edit and remove reports while they are pending review, which is what the application implements. The statistics view is covered by FR25.
@@ -290,7 +290,7 @@ The first 20 requirements (FR01–FR20) are the prioritized scope of the project
 - FR41 — Lost and Found Match Suggestions
 - FR42 — Advanced Search Filters and Sorting
 - FR43 — Flag Inappropriate Reports (Done)
-- FR44 — Moderation Activity Log (In progress)
+- FR44 — Moderation Activity Log (Done)
 - FR45 — Report Expiration and Renewal
 - NFR29 — Typography (Done)
 - NFR30 — Brand Logo (Done)
@@ -2281,10 +2281,10 @@ The following functional requirements were added to the backlog for the fourth d
 |-----------|-------|
 | **Priority** | Could |
 | **Sprint** | Sprint 4 |
-| **Status** | In progress |
+| **Status** | Done |
 | **Responsible** | Sara Ruiz |
 
-> FR44 completes DR06, which today stores only the latest moderation decision of each report.
+> FR44 completes DR06: before it, each report stored only its latest moderation decision.
 
 ### Preconditions
 
@@ -2386,7 +2386,7 @@ Logical database requirements define the information that BackToYou must store, 
 | **DR03** | The system shall allow one image per report, optional for Lost reports and required when a Found report is created, stored as a file whose reference is saved in the report record, so that the image can be retrieved through its report. Only JPG, JPEG, and PNG images of up to 5 MB are accepted. | Met |
 | **DR04** | The system shall enforce referential integrity: every item report shall belong to an existing registered user and an existing category. Deleting a user deletes their reports, and a category cannot be deleted while reports use it. | Met |
 | **DR05** | The system shall retain report records for at least six months after the report status changes to Recovered to support report history and auditing. The recovery date is stored in the report record. | Partially met · see note |
-| **DR06** | The system shall store, for every moderation decision (approve or reject), the Administrator responsible and the date and time when it occurred. | Partially met · only the latest decision is stored in the report; edits and removals by Administrators (FR21) are not recorded · completed by FR44 (Sprint 4) |
+| **DR06** | The system shall store, for every moderation decision (approve or reject), the Administrator responsible and the date and time when it occurred. | Met · every approval, rejection, edit, and removal is stored in the Activity Log (FR44); the report also keeps its latest decision |
 | **DR07** | The system shall store each contact message with its report, its sender, its text, and its sending date. Messages are deleted together with their report. | Met |
 | **DR08** | The system shall store each item category with a name that is unique, regardless of uppercase or lowercase letters. | Met |
 | **DR09** | The system shall store, for each user account, the Administrator who last changed its role and the date, and the Administrator who last changed its status (active or inactive) and the date. | Met |

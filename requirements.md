@@ -10,7 +10,7 @@ FR27–FR38 are not used because those numbers belong to the non-functional requ
 
 ## Progress
 
-**38 of 45** requirements are done, **2** are in progress, and **5** are pending.
+**39 of 45** requirements are done, **1** is in progress, and **5** are pending.
 
 ### Sprint 4
 
@@ -25,7 +25,7 @@ FR27–FR38 are not used because those numbers belong to the non-functional requ
 | Done | NFR36 — Motion and Animations ([#54](https://github.com/Saritaruiz/BackToYou/issues/54)) | Sara Ruiz | [`14ca7d1`](https://github.com/Saritaruiz/BackToYou/commit/14ca7d1) |
 | Done | NFR37 — Category Iconography ([#55](https://github.com/Saritaruiz/BackToYou/issues/55)) | Sara Ruiz | [`20d9ba1`](https://github.com/Saritaruiz/BackToYou/commit/20d9ba1) |
 | Done | FR43 — Flag Inappropriate Reports ([#49](https://github.com/Saritaruiz/BackToYou/issues/49)) | Sara Ruiz | [`c7d0800`](https://github.com/Saritaruiz/BackToYou/commit/c7d0800) |
-| In progress | FR44 — Moderation Activity Log ([#50](https://github.com/Saritaruiz/BackToYou/issues/50)) | Sara Ruiz | — |
+| Done | FR44 — Moderation Activity Log ([#50](https://github.com/Saritaruiz/BackToYou/issues/50)) | Sara Ruiz | [`7081452`](https://github.com/Saritaruiz/BackToYou/commit/7081452) |
 | In progress | NFR33 — Application Performance ([#42](https://github.com/Saritaruiz/BackToYou/issues/42)) | Isabel Acevedo Acosta | — |
 | Pending | FR40 — Reply to Contact Messages ([#46](https://github.com/Saritaruiz/BackToYou/issues/46)) | Isabel Acevedo Acosta | — |
 | Pending | FR41 — Lost and Found Match Suggestions ([#47](https://github.com/Saritaruiz/BackToYou/issues/47)) | Isabel Acevedo Acosta | — |
@@ -33,7 +33,7 @@ FR27–FR38 are not used because those numbers belong to the non-functional requ
 | Pending | FR45 — Report Expiration and Renewal ([#51](https://github.com/Saritaruiz/BackToYou/issues/51)) | Isabel Acevedo Acosta | — |
 | Pending | FR26 — In-App Report Review Notification ([#27](https://github.com/Saritaruiz/BackToYou/issues/27)) | Isabel Acevedo Acosta | — |
 
-> FR39, NFR36, NFR37, and FR43 are in the `Sara` branch until it is merged into `main`.
+> FR39, NFR36, NFR37, FR43, and FR44 are in the `Sara` branch until it is merged into `main`.
 
 ## Requirements
 
@@ -82,7 +82,7 @@ FR27–FR38 are not used because those numbers belong to the non-functional requ
 | FR41 | Lost and Found Match Suggestions | Should | Sprint 4 | Pending | Isabel Acevedo Acosta | No | [#47](https://github.com/Saritaruiz/BackToYou/issues/47) |
 | FR42 | Advanced Search Filters and Sorting | Should | Sprint 4 | Pending | Isabel Acevedo Acosta | No | [#48](https://github.com/Saritaruiz/BackToYou/issues/48) |
 | FR43 | Flag Inappropriate Reports | Could | Sprint 4 | Done | Sara Ruiz | No | [#49](https://github.com/Saritaruiz/BackToYou/issues/49) |
-| FR44 | Moderation Activity Log | Could | Sprint 4 | In progress | Sara Ruiz | No | [#50](https://github.com/Saritaruiz/BackToYou/issues/50) |
+| FR44 | Moderation Activity Log | Could | Sprint 4 | Done | Sara Ruiz | No | [#50](https://github.com/Saritaruiz/BackToYou/issues/50) |
 | FR45 | Report Expiration and Renewal | Could | Sprint 4 | Pending | Isabel Acevedo Acosta | No | [#51](https://github.com/Saritaruiz/BackToYou/issues/51) |
 
 ## MoSCoW Priority Levels
@@ -136,7 +136,7 @@ Deferred features, new user and administrator features, brand identity, and non-
 - Lost and found match suggestions
 - Advanced search filters and sorting
 - Flag inappropriate reports (done)
-- Moderation activity log (in progress)
+- Moderation activity log (done)
 - Report expiration and renewal
 - Typography (done)
 - Brand logo (done)
