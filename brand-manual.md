@@ -118,7 +118,7 @@ misma historia.
 
 
 ### 3.1 Concepto elegido
-🔲 **Pendiente:** elegir entre las propuestas trabajadas.
+Monograma **BTY** junto al nombre **BackToYou** (versión horizontal). En pantallas pequeñas se usa solo el monograma, que también es el favicon. Los archivos están en `static/images`.
 **Justificación del concepto:** _(¿qué representa y por qué se eligió?)_
 
 
@@ -129,43 +129,50 @@ misma historia.
 ### 4.1 Base — Salvia
 | Token | Hex | Uso |
 |-------|-----|-----|
-| Salvia 900 | `#1C2621` | Texto principal y títulos |
-| Salvia 800 | `#2B3B33` | Botones principales, encabezado, estado *Lost* |
-| Salvia 700 | `#3F564A` | Íconos y elementos secundarios fuertes |
-| Salvia 500 | `#647C6E` | Texto secundario, metadatos |
+| Salvia 900 | `#1C2621` | Texto principal, títulos, botones principales, pie de página y etiqueta *Lost* |
+| Salvia 800 | `#2B3B33` | Texto de los mensajes de éxito |
+| Salvia 700 | `#3F564A` | Texto secundario, metadatos e íconos |
+| Salvia 500 | `#647C6E` | Borde punteado del estado *Pending Review* |
 | Salvia 300 | `#A3B5A9` | Bordes fuertes, barras de gráficas |
-| Salvia 200 | `#CDD9D0` | Bordes y divisores |
+| Salvia 200 | `#CDD9D0` | Bordes, divisores y estado *Recovered* |
 | Salvia 100 | `#E6EDE8` | Secciones y superficies secundarias |
 | Salvia 50 | `#F5F8F5` | Fondo de la página |
+
+> El texto secundario va en Salvia 700 y no en Salvia 500: Salvia 500 sobre el fondo Salvia 50 no alcanza el contraste mínimo en letra pequeña.
 
 ### 4.2 Acento — Ciruela
 | Token | Hex | Uso |
 |-------|-----|-----|
-| Ciruela claro | `#EDE7EE` | Fondo de botones secundarios |
-| Ciruela suave | `#D8CEDA` | Fondo del estado *Found* |
-| Ciruela medio | `#B2A3B6` | Acento sobre fondos oscuros |
-| Ciruela fuerte | `#56425C` | Logo, frase destacada, enlaces, texto de *Found* |
+| Ciruela claro | `#EDE7EE` | Fondo de los mensajes de error y de los campos que llenó la descripción automática |
+| Ciruela suave | `#D8CEDA` | Fondo de *Found* y detalle relleno de los íconos de categoría |
+| Ciruela medio | `#B2A3B6` | Acento sobre fondos oscuros (pie de página) |
+| Ciruela fuerte | `#56425C` | Logo, palabra destacada de los títulos, antetítulos, enlaces, texto de *Found* y *Rejected*, botones secundarios (borde) y de peligro (relleno), mensajes de error |
 
-**El acento solo aparece en:** el logo, la frase destacada del inicio, el estado *Found*, el valor destacado de una gráfica y los enlaces.
+**El acento solo aparece en:** el logo, la palabra destacada de los títulos y los antetítulos, los enlaces, los estados *Found* y *Rejected*, los botones secundarios y de peligro, el detalle de los íconos, los mensajes de error y el valor destacado de una gráfica.
 
 ### 4.3 Colores de estado de reportes
 Los estados se distinguen por **color y forma**, no solo por color.
 
 | Estado | Fondo | Texto | Forma |
 |--------|-------|-------|-------|
-| Lost | Salvia 800 | Salvia 50 | Sólido |
+| Lost | Salvia 900 | Salvia 50 | Sólido |
 | Found | Ciruela suave | Ciruela fuerte | Sólido suave |
-| Recovered | Salvia 200 | Salvia 800 | Tinte claro |
-| Pending Review | Transparente | Salvia 500 | Borde punteado Salvia 300 |
-| Rejected | 🔲 Pendiente | 🔲 Pendiente | 🔲 Pendiente |
+| Active | Transparente | Salvia 900 | Borde Salvia 900 |
+| Recovered | Salvia 200 | Salvia 900 | Tinte claro |
+| Pending Review | Transparente | Salvia 700 | Borde punteado Salvia 500 |
+| Rejected | Transparente | Ciruela fuerte | Borde Ciruela fuerte |
+
+*Lost* y *Found* son el tipo del reporte; los demás son su estado. Todas las etiquetas van en mayúsculas espaciadas, con esquinas de 2 px.
 
 ### 4.4 Colores de mensajes del sistema
-🔲 Pendiente: definir dentro de la paleta.
-| Mensaje | Fondo | Texto |
-|---------|-------|-------|
-| Éxito | | |
-| Error | | |
-| Información | | |
+Los mensajes llevan una línea de 3 px a la izquierda, sin esquinas redondeadas.
+
+| Mensaje | Fondo | Texto | Línea |
+|---------|-------|-------|-------|
+| Éxito | Salvia 100 | Salvia 800 | Salvia 700 |
+| Error | Ciruela claro | Ciruela fuerte | Ciruela fuerte |
+| Información | Blanco | Salvia 900 | Salvia 900 |
+| Objeto recuperado | Se llena de Salvia 200 y aparece un check (sección 10.4) | Salvia 800 | Salvia 700 |
 
 ### 4.5 Proporción de uso
 - **70 %** Salvia claro (50–200): fondos y superficies
@@ -179,22 +186,26 @@ Los estados se distinguen por **color y forma**, no solo por color.
 ### 5.1 Familias
 | Rol | Fuente | Fuente de respaldo | Licencia |
 |-----|--------|--------------------|----------|
-| Títulos y nombre de marca | **DM Serif Display** 🔲 _confirmar_ | Georgia, serif | Gratuita (Google Fonts) |
-| Texto, menús, botones, datos | **DM Sans** 🔲 _confirmar_ | system-ui, sans-serif | Gratuita (Google Fonts) |
+| Títulos y nombre de marca | **DM Serif Display** | Georgia, Times New Roman, serif | Gratuita (Google Fonts) |
+| Texto, menús, botones, datos | **DM Sans** | Arial, Helvetica, sans-serif | Gratuita (Google Fonts) |
 
 ### 5.2 Escala tipográfica
 | Nivel | Fuente | Computador / Celular | Peso |
 |-------|--------|----------------------|------|
-| Título del inicio | DM Serif Display | 64 px / 36 px | Regular |
-| Título de página (H1) | DM Serif Display | 40 px / 30 px | Regular |
-| Título de sección (H2) | DM Serif Display | 28 px / 22 px | Regular |
-| Título de tarjeta (H3) | DM Sans | 16 px | Bold |
+| Pregunta del inicio ("What did you lose?") | DM Serif Display | 120 px / 60 px, nunca más del 12 % del ancho | Regular |
+| Título de las vistas principales | DM Serif Display | 60 px / 44 px | Regular |
+| Título de página (H1) | DM Serif Display | 48 px / 36 px | Regular |
+| Título de sección (H2) | DM Serif Display | 36 px / 30 px | Regular |
+| Subtítulo (H3) | DM Serif Display | 28 px / 24 px | Regular |
+| Título de tarjeta | DM Serif Display | 22 px / 20 px | Regular |
 | Texto | DM Sans | 16 px | Regular |
-| Texto secundario | DM Sans | 13 px | Regular |
-| Etiquetas y estados | DM Sans, MAYÚSCULAS, espaciado | 11–12 px | Medium / Bold |
+| Texto secundario | DM Sans | 14 px | Regular |
+| Etiquetas y estados | DM Sans, MAYÚSCULAS, espaciado | 11–12 px | Semibold / Bold |
+
+La palabra destacada de un título va en cursiva y en Ciruela fuerte (por ejemplo, "What did you *lose?*").
 
 ### 5.3 Reglas
-- Ancho máximo de párrafos: unos 70 caracteres.
+- Ancho máximo de párrafos: unos 75 caracteres.
 - La jerarquía se marca con tamaño, peso y espacio, no solo con color.
 - No usar más de dos familias tipográficas.
 
@@ -203,23 +214,27 @@ Los estados se distinguen por **color y forma**, no solo por color.
 ## 6. Iconografía
 <img width="1200" height="1900" alt="Iconos-BackToYou" src="https://github.com/user-attachments/assets/da78241b-f97c-4cb1-ab02-6a3993991a27" />
 
-- **Estilo:** 🔲 Pendiente _(sugerido: lineal, trazo de 1.5 px, esquinas redondeadas)_
-- **Librería:** 🔲 Pendiente _(sugeridas gratuitas: Lucide, Phosphor, Heroicons)_
-- **Tamaños:** 16, 20 y 24 px
-- **Color:** Salvia 700; Ciruela fuerte solo para íconos activos
+- **Estilo:** lineal, trazo de 1.5 px, esquinas redondeadas, sobre una cuadrícula de 24 × 24 px, con un solo detalle relleno en Ciruela suave.
+- **Librería:** ninguna. Son íconos propios de BackToYou, dibujados como SVG dentro de la página (`reports/templatetags/icons.py`).
+- **Tamaños:** 20 a 24 px junto a un nombre (filtros, atajos, detalle); 28 a 32 px en las filas; 64 px en las tarjetas sin foto y 96 px en el detalle sin foto.
+- **Color:** línea Salvia 700 y detalle Ciruela suave. Sobre fondo oscuro (categoría elegida en el filtro) la línea pasa a Salvia 50 y el detalle a Ciruela fuerte.
+- **Sin foto:** el ícono va sobre blanco, con borde fino Salvia 200 y la etiqueta *No photo*.
 
 ### Íconos de categorías
 | Categoría | Ícono |
 |-----------|-------|
-| Electronics | 🔲 |
-| IDs & cards | 🔲 |
-| Bottles | 🔲 |
-| Clothing | 🔲 |
-| Bags & cases | 🔲 |
-| Keys | 🔲 |
-| Books & notebooks | 🔲 |
-| Accessories | 🔲 |
-| Other | 🔲 |
+| Electronics | Portátil |
+| IDs & cards | Carné con foto (también *Documents*) |
+| Bottles | Botella con agua |
+| Clothing | Camiseta |
+| Bags & cases | Morral (también *Bags*) |
+| Keys | Llave |
+| Books & notebooks | Libro con separador |
+| Accessories | Gafas |
+| Other | Etiqueta |
+| Todas (filtro) | Cuadrícula de cuatro |
+
+Una categoría nueva sin ícono propio usa el de *Other*.
 
 ---
 
@@ -231,7 +246,7 @@ Los estados se distinguen por **color y forma**, no solo por color.
 | Ancho máximo del contenido | 1120 px, centrado |
 | Margen lateral en computador | 32 px |
 | Margen lateral en celular | 16 px |
-| Escala de espacios | 4 · 8 · 12 · 16 · 24 · 32 · 48 px |
+| Escala de espacios | 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 px |
 
 ### 8.2 Puntos de quiebre
 | Dispositivo | Ancho | Columnas de reportes | Menú |
@@ -243,9 +258,9 @@ Los estados se distinguen por **color y forma**, no solo por color.
 ### 8.3 Estructura de las páginas
 | Página | Orden de secciones |
 |--------|--------------------|
-| Inicio | Encabezado → Hero (título, slogan, acciones) → Reportes recientes → Pie de página |
-| Lista de reportes | Encabezado → Título → Filtros → Cuadrícula de reportes → Pie |
-| Detalle de reporte | Encabezado → Foto → Estado y título → Datos → Descripción → Acciones → Pie |
+| Inicio | Cabecera de periódico (fecha, logo centrado, menú) → Franja de datos → Slogan y pregunta "What did you lose?" con buscador → Atajos por categoría → Reportes recientes → BackToYou en números → Qué pasa después de reportar y entrega segura → Pie |
+| Lista de reportes | Encabezado compacto → Título y conteo → Filtros (buscador, tipo y categorías con ícono) → Con foto (tarjetas) → Sin foto (filas) → Pie |
+| Detalle de reporte | Encabezado compacto → Ruta (Reports / categoría / Nº) → Foto o ícono a la izquierda; etiquetas, título, datos, descripción y acciones a la derecha → Entrega segura → Zona de riesgo → Mensajes (solo el creador) → Pie |
 | Formularios | Encabezado → Tarjeta centrada (680 px) → Pie |
 | Administración | Encabezado → Título → Accesos a secciones → Pie |
 
@@ -256,22 +271,24 @@ Los estados se distinguen por **color y forma**, no solo por color.
 ### 9.1 Botones
 | Tipo | Estilo | Uso |
 |------|--------|-----|
-| Principal | Fondo Salvia 800, texto claro | La acción más importante de la página |
-| Secundario | Fondo Ciruela claro, texto Ciruela fuerte | Acción alternativa |
-| Fantasma | Solo texto o borde | Volver, cancelar |
-| Peligro | 🔲 Pendiente | Eliminar, desactivar |
+| Principal | Fondo Salvia 900, texto claro; al pasar el mouse, Salvia 700 | La acción más importante de la página |
+| Secundario | Borde y texto Ciruela fuerte, fondo transparente; al pasar el mouse se rellena | Acción alternativa |
+| Fantasma | Texto subrayado | Volver, cancelar |
+| Peligro | Fondo Ciruela fuerte, texto claro | Eliminar, rechazar, desactivar |
+
+En el detalle del reporte, *Delete Report* va aparte, en la **zona de riesgo** al final.
 
 **Estados:** normal · hover · foco (teclado) · presionado · desactivado.
 
 ### 9.2 Otros componentes
 | Componente | Descripción | Captura |
 |------------|-------------|---------|
-| Encabezado y menú | Logo a la izquierda, menú a la derecha, botón "Menu" en celular | 🔲 |
-| Tarjeta de reporte | Foto 4:3, estado, título, datos, botón al fondo | 🔲 |
+| Encabezado y menú | En el inicio, cabecera de periódico con el logo centrado; en las demás páginas, logo a la izquierda y menú a la derecha. Botón "Menu" en celular | 🔲 |
+| Tarjeta de reporte | Foto 4:3 (o ícono sobre blanco), número, etiquetas, título, datos y enlace *View Details*, sin caja | 🔲 |
 | Etiqueta de estado | Ver sección 4.3 | 🔲 |
 | Campos de formulario | Etiqueta arriba, error debajo del campo | 🔲 |
-| Filtros y buscador | Campos que se reparten el ancho | 🔲 |
-| Mensajes del sistema | Arriba del contenido, mismo ancho que el formulario | 🔲 |
+| Filtros y buscador | Campos que se reparten el ancho; las categorías son casillas con ícono | 🔲 |
+| Mensajes del sistema | Arriba del contenido, mismo ancho que el formulario, con línea a la izquierda | 🔲 |
 | Tablas | Deslizables dentro de su panel en celular | 🔲 |
 | Estado vacío | Mensaje + sugerencia de qué hacer | 🔲 |
 | Confirmaciones | Tarjeta con resumen y dos botones | 🔲 |
@@ -280,12 +297,12 @@ Los estados se distinguen por **color y forma**, no solo por color.
 ### 9.3 Forma
 | Elemento | Radio de esquinas |
 |----------|-------------------|
-| Botones | 🔲 _(sugerido: 10 px o totalmente redondeado)_ |
-| Tarjetas | 🔲 _(sugerido: 14 px)_ |
-| Campos | 🔲 _(sugerido: 9 px)_ |
-| Etiquetas de estado | 🔲 _(sugerido: 6 px)_ |
+| Botones | 2 px |
+| Tarjetas | Sin caja ni esquinas: las separan líneas finas |
+| Campos | Solo línea inferior |
+| Etiquetas de estado | 2 px |
 
-**Sombras:** suaves y del mismo tono Salvia, nunca negras ni fuertes.
+**Sombras:** el estilo editorial no usa sombras; separa con líneas finas y dobles. Solo el menú desplegable lleva una sombra suave del mismo tono Salvia.
 
 ---
 
@@ -315,13 +332,16 @@ Los estados se distinguen por **color y forma**, no solo por color.
 | Elemento | Animación |
 |----------|-----------|
 | Botón (hover) | Oscurece un tono y sube 1 px |
-| Tarjeta de reporte (hover) | Sube 3 px y su sombra crece suavemente |
-| Enlace (hover) | Aparece el subrayado de izquierda a derecha |
+| Tarjeta de reporte (hover) | Sube 3 px, la foto se acerca y el título se subraya |
+| Enlace (hover) | Sobre la línea suave se dibuja la línea Ciruela de izquierda a derecha |
 | Menú de celular | Se despliega hacia abajo con aparición suave |
 | Mensajes del sistema | Aparecen deslizándose 8 px desde arriba |
 | Botón de IA (RF22) | Indicador de carga mientras analiza la foto |
 | Carga de la página | Las secciones aparecen una tras otra, con 60 ms de diferencia |
-| Marcar como recuperado | 🔲 Pendiente _(sugerido: pequeña celebración sutil en el estado)_ |
+| Cambio de página | Fundido suave entre una página y la otra, si el navegador lo permite |
+| "Photos first" / "All as list" | El bloque oscuro se desliza a la opción elegida |
+| Números del inicio | Cuentan desde 0 la primera vez que se ven |
+| Marcar como recuperado | El aviso se llena de Salvia de izquierda a derecha y aparece un check |
 
 ### 10.5 Lo que no se hace
 - Rebotes exagerados, giros o parpadeos.
@@ -356,20 +376,20 @@ Si la persona activó "reducir movimiento" en su dispositivo (`prefers-reduced-m
 | Reporte enviado | "Report submitted successfully. It is currently Pending Review…" |
 | Sin permiso | "You don't have permission to access that page." |
 | Página no disponible | "That page is not available." |
-| Lista vacía | 🔲 Pendiente |
-| Objeto recuperado | 🔲 Pendiente |
+| Lista vacía | "No active reports are currently available." + "Try adjusting your filters or check again later." |
+| Objeto recuperado | "The item was marked as recovered. It is back with its owner." |
 
 ---
 
 ## 12. Accesibilidad
 
 - [ ] Contraste WCAG AA en todo el texto.
-- [ ] Estados identificables sin depender del color.
-- [ ] Todo se puede usar con teclado y el foco siempre es visible.
+- [x] Estados identificables sin depender del color.
+- [x] Todo se puede usar con teclado y el foco siempre es visible.
 - [ ] Imágenes con texto alternativo (`alt`).
 - [ ] Formularios con etiquetas visibles y errores explicados.
-- [ ] Respeta "reducir movimiento".
-- [ ] Funciona desde 360 px de ancho sin desplazamiento horizontal.
+- [x] Respeta "reducir movimiento".
+- [x] Funciona desde 360 px de ancho sin desplazamiento horizontal.
 
 ---
 

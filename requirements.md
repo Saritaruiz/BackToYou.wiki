@@ -40,15 +40,15 @@ FR27–FR38 are not used because those numbers belong to the non-functional requ
 | NFR28 | Brand Color Palette | Must | Sprint 3 | Done | No | [#37](https://github.com/Saritaruiz/BackToYou/issues/37) |
 | NFR29 | Typography | Should | Sprint 4 | Done | No | [#38](https://github.com/Saritaruiz/BackToYou/issues/38) |
 | NFR30 | Brand Logo | Should | Sprint 4 | Done | No | [#39](https://github.com/Saritaruiz/BackToYou/issues/39) |
-| NFR31 | Consistent User Experience | Should | Sprint 4 | In progress | No | [#40](https://github.com/Saritaruiz/BackToYou/issues/40) |
-| NFR32 | UI Components and Interaction States | Should | Sprint 4 | In progress | No | [#41](https://github.com/Saritaruiz/BackToYou/issues/41) |
+| NFR31 | Consistent User Experience | Should | Sprint 4 | Done | No | [#40](https://github.com/Saritaruiz/BackToYou/issues/40) |
+| NFR32 | UI Components and Interaction States | Should | Sprint 4 | Done | No | [#41](https://github.com/Saritaruiz/BackToYou/issues/41) |
 | NFR33 | Application Performance | Could | Sprint 4 | In progress | No | [#42](https://github.com/Saritaruiz/BackToYou/issues/42) |
 | NFR34 | Security and Privacy | Must | Sprint 3 | Done | No | [#52](https://github.com/Saritaruiz/BackToYou/issues/52) |
 | NFR35 | Automated Testing | Should | Sprints 1–3 | Done | No | [#53](https://github.com/Saritaruiz/BackToYou/issues/53) |
-| NFR36 | Motion and Animations | Could | Sprint 4 | Pending | No | [#54](https://github.com/Saritaruiz/BackToYou/issues/54) |
-| NFR37 | Category Iconography | Could | Sprint 4 | Pending | No | [#55](https://github.com/Saritaruiz/BackToYou/issues/55) |
-| NFR38 | Editorial Page Design | Could | Sprint 4 | Pending | No | [#56](https://github.com/Saritaruiz/BackToYou/issues/56) |
-| FR39 | Password Recovery and Change | Must | Sprint 4 | Pending | No | [#45](https://github.com/Saritaruiz/BackToYou/issues/45) |
+| NFR36 | Motion and Animations | Could | Sprint 4 | Done | No | [#54](https://github.com/Saritaruiz/BackToYou/issues/54) |
+| NFR37 | Category Iconography | Could | Sprint 4 | In progress | No | [#55](https://github.com/Saritaruiz/BackToYou/issues/55) |
+| NFR38 | Editorial Page Design | Could | Sprint 4 | Done | No | [#56](https://github.com/Saritaruiz/BackToYou/issues/56) |
+| FR39 | Password Recovery and Change | Must | Sprint 4 | Done | No | [#45](https://github.com/Saritaruiz/BackToYou/issues/45) |
 | FR40 | Reply to Contact Messages | Should | Sprint 4 | Pending | No | [#46](https://github.com/Saritaruiz/BackToYou/issues/46) |
 | FR41 | Lost and Found Match Suggestions | Should | Sprint 4 | Pending | No | [#47](https://github.com/Saritaruiz/BackToYou/issues/47) |
 | FR42 | Advanced Search Filters and Sorting | Should | Sprint 4 | Pending | No | [#48](https://github.com/Saritaruiz/BackToYou/issues/48) |
@@ -102,7 +102,7 @@ Account management, additional features, and brand foundations:
 ### Sprint 4
 Deferred features, new user and administrator features, brand identity, and non-functional requirements:
 - In-app report review notifications
-- Password recovery and change
+- Password recovery and change (done)
 - Reply to contact messages
 - Lost and found match suggestions
 - Advanced search filters and sorting
@@ -111,9 +111,9 @@ Deferred features, new user and administrator features, brand identity, and non-
 - Report expiration and renewal
 - Typography (done)
 - Brand logo (done)
-- Consistent user experience
-- UI components and interaction states
-- Application performance
-- Motion and animations
-- Category iconography
-- Editorial page design
+- Consistent user experience (done)
+- UI components and interaction states (done)
+- Application performance (in progress)
+- Motion and animations (done)
+- Category iconography (in progress)
+- Editorial page design (done)

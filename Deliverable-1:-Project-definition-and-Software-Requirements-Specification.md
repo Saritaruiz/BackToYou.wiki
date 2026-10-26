@@ -175,19 +175,6 @@ The specific requirements define the functions, quality characteristics, and dat
 Each requirement is identified with a unique code:
 
 - **FR:** Functional Requirement
-- **UR:** Usability Requirement
-- **DR:** Logical Database Requirement
-
-The requirements describe what the web application must provide without defining a particular implementation technology.
-
----
-# 2. Specific Requirements
-
-The specific requirements define the functions, quality characteristics, and data constraints that BackToYou must satisfy.
-
-Each requirement is identified with a unique code:
-
-- **FR:** Functional Requirement
 - **NFR:** Non-Functional Requirement (design, usability, and performance)
 - **UR:** Usability Requirement
 - **DR:** Logical Database Requirement
@@ -213,7 +200,7 @@ The functional requirements were prioritized using the **MoSCoW method**.
 
 ### Prioritized Functional Requirements
 
-The first 20 requirements (FR01–FR20) are the prioritized scope of the project. FR21–FR25 were added to the backlog and delivered in Sprint 3. FR26 and FR39–FR45 are planned for Sprint 4. FR27–FR38 are not used because those numbers belong to the non-functional requirements (NFR27–NFR38).
+The first 20 requirements (FR01–FR20) are the prioritized scope of the project. FR21–FR25 were added to the backlog and delivered in Sprint 3. FR26 and FR39–FR45 belong to Sprint 4; FR39 is already delivered. FR27–FR38 are not used because those numbers belong to the non-functional requirements (NFR27–NFR38).
 
 | ID | Functional Requirement | Priority | Sprint | Status | Responsible |
 |----|------------------------|----------|--------|--------|-------------|
@@ -242,14 +229,14 @@ The first 20 requirements (FR01–FR20) are the prioritized scope of the project
 | FR23 | Description Method Selection | Could | Sprint 3 | Done | Isabel Acevedo Acosta |
 | FR24 | Recent Reports Feed | Could | Sprint 3 | Done | Isabel Acevedo Acosta |
 | FR25 | Lost Item Statistics Dashboard | Could | Sprint 3 | Done | Isabel Acevedo Acosta |
-| FR26 | In-App Report Review Notification | Won't for now | Sprint 4 | Pending | To be assigned |
-| FR39 | Password Recovery and Change | Must | Sprint 4 | Pending | To be assigned |
-| FR40 | Reply to Contact Messages | Should | Sprint 4 | Pending | To be assigned |
-| FR41 | Lost and Found Match Suggestions | Should | Sprint 4 | Pending | To be assigned |
-| FR42 | Advanced Search Filters and Sorting | Should | Sprint 4 | Pending | To be assigned |
-| FR43 | Flag Inappropriate Reports | Could | Sprint 4 | Pending | To be assigned |
-| FR44 | Moderation Activity Log | Could | Sprint 4 | Pending | To be assigned |
-| FR45 | Report Expiration and Renewal | Could | Sprint 4 | Pending | To be assigned |
+| FR26 | In-App Report Review Notification | Won't for now | Sprint 4 | Pending | Isabel Acevedo Acosta |
+| FR39 | Password Recovery and Change | Must | Sprint 4 | Done | Sara Ruiz |
+| FR40 | Reply to Contact Messages | Should | Sprint 4 | Pending | Isabel Acevedo Acosta |
+| FR41 | Lost and Found Match Suggestions | Should | Sprint 4 | Pending | Isabel Acevedo Acosta |
+| FR42 | Advanced Search Filters and Sorting | Should | Sprint 4 | Pending | Isabel Acevedo Acosta |
+| FR43 | Flag Inappropriate Reports | Could | Sprint 4 | Pending | Sara Ruiz |
+| FR44 | Moderation Activity Log | Could | Sprint 4 | Pending | Sara Ruiz |
+| FR45 | Report Expiration and Renewal | Could | Sprint 4 | Pending | Isabel Acevedo Acosta |
 
 > **Note on FR21:** FR21 was originally listed as *Dashboard Statistics*. During Sprint 3 it was redefined as the administrator's ability to edit and remove reports while they are pending review, which is what the application implements. The statistics view is covered by FR25.
 >
@@ -298,7 +285,7 @@ The first 20 requirements (FR01–FR20) are the prioritized scope of the project
 #### Sprint 4 — Brand Identity, Communication, and Final Features
 
 - FR26 — In-App Report Review Notification
-- FR39 — Password Recovery and Change
+- FR39 — Password Recovery and Change (Done)
 - FR40 — Reply to Contact Messages
 - FR41 — Lost and Found Match Suggestions
 - FR42 — Advanced Search Filters and Sorting
@@ -307,12 +294,12 @@ The first 20 requirements (FR01–FR20) are the prioritized scope of the project
 - FR45 — Report Expiration and Renewal
 - NFR29 — Typography (Done)
 - NFR30 — Brand Logo (Done)
-- NFR31 — Consistent User Experience
-- NFR32 — UI Components and Interaction States
-- NFR33 — Application Performance
-- NFR36 — Motion and Animations
-- NFR37 — Category Iconography
-- NFR38 — Editorial Page Design
+- NFR31 — Consistent User Experience (Done)
+- NFR32 — UI Components and Interaction States (Done)
+- NFR33 — Application Performance (In progress)
+- NFR36 — Motion and Animations (Done)
+- NFR37 — Category Iconography (In progress)
+- NFR38 — Editorial Page Design (Done)
 
 ---
 
@@ -504,7 +491,7 @@ Each functional requirement includes:
 5. The user selects an item category.
 6. The user enters the date when the item was found.
 7. The user enters the location where the item was found.
-8. Optionally, the user attaches an image of the item (FR05).
+8. The user attaches a photo of the item (FR05). The photo is required, because the person who found the item has it in hand and the photo helps the owner recognize it.
 9. The user submits the report.
 10. The system validates the required information.
 11. The system creates the report as a Found Item report with Pending Review status.
@@ -515,7 +502,7 @@ Each functional requirement includes:
 - Given an authenticated user who completes all required fields, when the report is submitted, then the system creates a Found Item report.
 - Given a successfully created report, when the system stores it, then the report is associated with the authenticated user who created it.
 - Given a successfully created report, when the system stores it, then its type is recorded as Found and its status as Pending Review.
-- Given a report submitted without an image, when all required fields are complete, then the system creates the report, because the image is optional.
+- Given a found item report without a photo, when the user submits it, then the system does not create the report and asks for a photo so the owner can recognize the item.
 - Given one or more missing required fields, when the user submits the form, then the system prevents report creation and identifies the incomplete fields.
 - Given a date with an invalid format, when the user submits the form, then the system rejects the value and displays a validation message.
 - Given a user who is not logged in, when they open the report form, then the system redirects them to the login page and returns them to the form after logging in.
@@ -524,7 +511,7 @@ Each functional requirement includes:
 
 - A new Found Item report exists in the system with Pending Review status.
 - The report is associated with its creator and appears in their report history (FR16).
-- The report contains its title, description, category, date, location, type, status, and optional image.
+- The report contains its title, description, category, date, location, type, status, and image.
 - The report is not publicly visible until an Administrator approves it (FR10).
 
 ---
@@ -561,7 +548,8 @@ Each functional requirement includes:
 - Given a file in another format, or a file that is not a real image, when the user attempts to upload it, then the system rejects the file and displays a format validation message.
 - Given an image larger than 5 MB, when the user attempts to upload it, then the system rejects the file and displays a size validation message.
 - Given a valid attached image, when the report is saved, then the image remains associated with that report.
-- Given a report without an image, when the form is submitted, then the system saves the report, because the image is optional.
+- Given a Lost report without an image, when the form is submitted, then the system saves the report, because the image is optional for Lost reports.
+- Given a new Found report without an image, when the form is submitted, then the system rejects it, because a photo is required to report a found item (FR04).
 - Given an existing report, when its creator edits it, then they can replace the image with a new one or remove it.
 - Given an image upload failure, when the system cannot associate the image with the report, then the system informs the user and does not display the upload as successful.
 
@@ -593,7 +581,9 @@ Each functional requirement includes:
 2. The system retrieves reports with Active status.
 3. The system orders the reports from newest to oldest.
 4. The system displays summary information for each report: image, status, title, type, category, location, and date.
-5. The user browses the available reports and can open any of them (FR18).
+5. The system shows the reports with a photo as cards under **With photo**, and the reports without a photo as compact rows with their category icon under **Without photo** (NFR37).
+6. The user can select **All as list** to see every report as a row, or **Photos first** to return to the default view.
+7. The user browses the available reports and can open any of them (FR18).
 
 ### Acceptance Criteria
 
@@ -601,6 +591,8 @@ Each functional requirement includes:
 - Given a visitor who is not logged in, when they open the reports section, then the system displays the Active reports.
 - Given a report with Pending Review, Rejected, or Recovered status, when the user opens the reports section, then the report is not displayed.
 - Given that no Active reports exist, when the user opens the reports section, then the system displays an informative empty state.
+- Given Active reports with and without a photo, when the reports section is displayed, then the reports with a photo appear first as cards and the others appear as rows.
+- Given the **All as list** option, when the user selects it, then every Active report is displayed as a row and the search filters are kept.
 
 ### Postconditions
 
@@ -843,7 +835,7 @@ Each functional requirement includes:
 ### Main Flow
 
 1. The user opens one of their reports.
-2. The user selects the Delete Report option.
+2. The user selects the Delete Report option, which is placed apart from the other actions, in a **Danger zone** at the end of the report details.
 3. The system displays a confirmation page with the report information and explains that the action cannot be undone.
 4. The user confirms the deletion.
 5. The system permanently deletes the report and the messages other users sent about it.
@@ -1096,6 +1088,8 @@ Each functional requirement includes:
 4. The system displays the attached image, if there is one.
 5. The system displays the creator as "BackToYou community member", without their name or email.
 6. The system displays the actions available to the user according to their relationship with the report.
+7. For an Active report, the system displays a safe handover guide: meet at a campus security point or another busy place, ask for a detail only the owner knows, and never share passwords or personal documents.
+8. When the report has no image, the system displays its category icon instead (NFR37).
 
 ### Acceptance Criteria
 
@@ -1107,6 +1101,7 @@ Each functional requirement includes:
 - Given an Active report created by another user, when an authenticated user views it, then the Contact Reporter action is available.
 - Given a report owned by the authenticated user, when its details are displayed, then the creator's actions are available: Edit Report, Mark as Recovered, and Delete Report, according to the report status.
 - Given any report, when its details are displayed, then the creator's name and email address are not shown.
+- Given an Active report, when its details are displayed, then the system shows the safe handover guide.
 
 ### Postconditions
 
@@ -1279,19 +1274,21 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 | **Status** | Done |
 | **Responsible** | Sara Ruiz |
 
+> **Changed after Sprint 3:** the description service moved from Hugging Face to **Ollama**, which runs a vision model (`gemma3:4b` by default) on the same computer as the application, with no usage cost.
+
 ### Preconditions
 
 - The user is authenticated.
 - The user is creating a Lost or Found report.
 - The user has selected the AI-assisted description method (FR23).
-- The AI service is configured for the application.
+- The AI service (Ollama with a vision model) is running and has the model available.
 
 ### Main Flow
 
 1. The user uploads a photo of the item.
 2. The user selects **Suggest description with AI**.
 3. The system validates that the photo is a JPG, JPEG, or PNG image of 5 MB or less.
-4. The system sends the photo, the report type, and the list of existing categories to the AI description service (Hugging Face).
+4. The system sends the photo, the report type, and the list of existing categories to the AI description service (the vision model running in Ollama).
 5. The system receives a suggested title, description, and category.
 6. The system fills the corresponding report fields and indicates that they were generated automatically.
 7. The user reviews, edits, or discards the suggestions.
@@ -1304,10 +1301,10 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 - Given AI-generated suggestions, when the user has not submitted the form, then the system does not create the report.
 - Given a suggested category that does not exist in the system, when the suggestions are applied, then the category field is left for the user to select.
 - Given a photo that shows personal data, such as a name or a student ID number, when the AI describes it, then the suggestion does not copy that data.
-- Given that the AI service is unavailable, fails, or takes longer than 45 seconds, when the user requests a suggestion, then the system displays an informative message and keeps the form available to complete manually.
+- Given that the AI service is unavailable, fails, or takes longer than its maximum waiting time (3 minutes by default), when the user requests a suggestion, then the system displays an informative message and keeps the form available to complete manually.
 - Given a photo that does not clearly show an item, when the AI cannot identify it, then the system informs the user and keeps the form editable.
 - Given a file that is not a valid image or is larger than 5 MB, when the user requests a suggestion, then the system rejects it without contacting the AI service.
-- Given that the AI service is not configured, when the form is displayed, then the AI button is disabled and the form works manually.
+- Given that the AI service is not running or does not have the model, when the form is displayed, then the AI button is disabled and the form works manually.
 
 ### Postconditions
 
@@ -1460,7 +1457,7 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 | **Priority** | Won't for now |
 | **Sprint** | Sprint 4 |
 | **Status** | Pending |
-| **Responsible** | To be assigned |
+| **Responsible** | Isabel Acevedo Acosta |
 
 > The email notification for approved and rejected reports was delivered in Sprint 2 as part of FR15. FR26 covers only what is still pending: the in-app notification and the rejection reason.
 
@@ -1516,7 +1513,7 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 2. The system applies side margins of 32 px on wide screens and 16 px on screens of 600 px or less.
 3. On screens of 1080 px or less, the system replaces the horizontal menu with a **Menu** button that opens the options as a vertical list.
 4. The system displays report cards in 4 columns on wide screens, 2 columns from 1080 px, and 1 column from 599 px.
-5. The system centers forms (up to 680 px wide) and report details (up to 880 px wide).
+5. The system centers forms (up to 680 px wide). Report details use the width of the container, with the photo and the information side by side on wide screens and one below the other on small screens.
 6. The system applies a spacing scale based on multiples of 4 px between sections.
 
 ### Acceptance Criteria
@@ -1529,7 +1526,8 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 - Given cards in the same row, when they are displayed, then they share the same height and their action buttons are aligned at the bottom.
 - Given a data table on a small screen, when it is wider than the screen, then it scrolls inside its panel and the page does not scroll sideways.
 - Given a page with little content, when it is displayed, then the footer stays at the bottom of the screen.
-- Given forms and detail pages, when they are displayed, then they are centered and do not exceed a readable width.
+- Given forms, when they are displayed, then they are centered and do not exceed 680 px.
+- Given the report details on a small screen, when they are displayed, then the photo and the information are shown one below the other.
 
 ### Postconditions
 
@@ -1564,10 +1562,10 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 
 | Token | Hex | Use in the application |
 |-------|-----|------------------------|
-| Salvia 900 | `#1C2621` | Main text and headings |
-| Salvia 800 | `#2B3B33` | Primary buttons |
-| Salvia 700 | `#3F564A` | Icons and success messages |
-| Salvia 500 | `#647C6E` | Secondary text and metadata |
+| Salvia 900 | `#1C2621` | Main text, headings, primary buttons, and the *Lost* label |
+| Salvia 800 | `#2B3B33` | Text of success messages |
+| Salvia 700 | `#3F564A` | Secondary text, metadata, icons, and the line of success messages |
+| Salvia 500 | `#647C6E` | Dashed border of the *Pending Review* label |
 | Salvia 300 | `#A3B5A9` | Strong borders |
 | Salvia 200 | `#CDD9D0` | Borders and dividers |
 | Salvia 100 | `#E6EDE8` | Soft buttons and secondary surfaces |
@@ -1577,15 +1575,17 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 
 | Token | Hex | Use in the application |
 |-------|-----|------------------------|
-| Ciruela 500 | `#56425C` | Logo mark, links, secondary buttons (outline), destructive actions (filled), error message text |
-| Ciruela 300 | `#B2A3B6` | Accent on dark backgrounds |
-| Ciruela 200 | `#D8CEDA` | Borders of role and status labels |
-| Ciruela 100 | `#EDE7EE` | Background of role and status labels and of error messages |
+| Ciruela 500 | `#56425C` | Logo mark, highlighted word of headlines, small labels above titles, links, secondary buttons (outline), destructive actions (filled), *Found* and *Rejected* labels, error message text |
+| Ciruela 300 | `#B2A3B6` | Accent on dark backgrounds, such as the footer |
+| Ciruela 200 | `#D8CEDA` | Background of the *Found* label and filled detail of the category icons |
+| Ciruela 100 | `#EDE7EE` | Background of error messages and of the fields filled by the AI description |
+
+> Secondary text uses Salvia 700 instead of Salvia 500, because Salvia 500 over the Salvia 50 page background does not reach the minimum contrast for small text.
 
 ### Acceptance Criteria
 
 - Given any page of the application, when it is displayed, then all colors come from the approved Salvia and Ciruela tones.
-- Given the Ciruela accent, when it is used, then it appears only in the logo mark, links, secondary and destructive buttons, role and status labels, and error messages.
+- Given the Ciruela accent, when it is used, then it appears only in the logo mark, the highlighted word of headlines and the small labels above them, links, secondary and destructive buttons, role and status labels, the details of the category icons, and error messages.
 - Given a destructive action (delete, reject, remove, revoke, deactivate), when its button is displayed, then it uses filled Ciruela 500, while secondary buttons use a Ciruela outline, so the two can be told apart without using red.
 - Given any text over a background, when its contrast is measured, then it meets WCAG AA (at least 4.5:1 for normal text and 3:1 for large text).
 - Given a new component, when it is styled, then it uses the palette variables and not new color values.
@@ -1597,7 +1597,7 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 
 ### Future Improvements
 
-- A distinct color and shape for each report status (Lost, Found, Recovered, Pending Review), planned in NFR32.
+- A distinct color and shape for each report status was delivered in Sprint 4 (NFR32).
 
 ---
 
@@ -1627,13 +1627,17 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 
 | Level | Typeface | Size (desktop / mobile) | Weight |
 |-------|----------|-------------------------|--------|
-| Hero heading | DM Serif Display | 64 px / 36 px | Regular |
-| Page title (H1) | DM Serif Display | 40 px / 30 px | Regular |
-| Section title (H2) | DM Serif Display | 28 px / 22 px | Regular |
-| Card title (H3) | DM Sans | 16 px | Bold |
+| Home question ("What did you lose?") | DM Serif Display | 120 px / 60 px, never wider than 12 % of the screen | Regular |
+| Page heading of the main views | DM Serif Display | 60 px / 44 px | Regular |
+| Page title (H1) | DM Serif Display | 48 px / 36 px | Regular |
+| Section title (H2) | DM Serif Display | 36 px / 30 px | Regular |
+| Subsection title (H3) | DM Serif Display | 28 px / 24 px | Regular |
+| Card title | DM Serif Display | 22 px / 20 px | Regular |
 | Body text | DM Sans | 16 px | Regular |
-| Secondary text and metadata | DM Sans | 13 px | Regular |
-| Labels, navigation, and status badges | DM Sans (uppercase, letter-spaced) | 11–12 px | Medium / Bold |
+| Secondary text and metadata | DM Sans | 14 px | Regular |
+| Labels, navigation, and status badges | DM Sans (uppercase, letter-spaced) | 11–12 px | Semibold / Bold |
+
+> **Updated in Sprint 4:** the editorial design (NFR38) enlarged the headings and moved card titles to DM Serif Display. The table shows the scale used by the application.
 
 ### Acceptance Criteria
 
@@ -1702,8 +1706,8 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 |-----------|-------|
 | **Priority** | Should |
 | **Sprint** | Sprint 4 |
-| **Status** | In progress |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Sara Ruiz |
 
 > **Already delivered in Sprint 3:** the interface text is in English; buttons and links use the same capitalization; destructive actions ask for confirmation; lists show empty states; pages without permission or that do not exist show a notice instead of an error page.
 
@@ -1739,9 +1743,9 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 - Users can predict how each section works based on the rest of the application.
 - Terminology, feedback, and navigation are consistent across all pages.
 
-### Pending for Sprint 4
+### Delivered in Sprint 4
 
-- Highlight the current section in the navigation bar.
+- The navigation bar highlights the current section, and only one section at a time.
 
 ---
 
@@ -1753,10 +1757,10 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 |-----------|-------|
 | **Priority** | Should |
 | **Sprint** | Sprint 4 |
-| **Status** | In progress |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Sara Ruiz |
 
-> **Already delivered in Sprint 3:** primary buttons in Salvia 800, secondary buttons with a Ciruela outline, destructive buttons in filled Ciruela, links in Ciruela, hover states on buttons and menu items, a visible focus indicator on form fields, and a disabled state for the AI button.
+> **Already delivered in Sprint 3:** primary buttons in dark Salvia, secondary buttons with a Ciruela outline, destructive buttons in filled Ciruela, links in Ciruela, hover states on buttons and menu items, a visible focus indicator on form fields, and a disabled state for the AI button.
 
 ### Preconditions
 
@@ -1766,19 +1770,19 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 ### Main Flow
 
 1. The development team defines reusable styles for buttons, links, cards, form fields, status labels, navigation, and messages.
-2. The system displays the **primary button** in solid Salvia 800 with light text for the main action of each page.
+2. The system displays the **primary button** in solid Salvia 900 with light text for the main action of each page.
 3. The system displays **secondary buttons** with a Ciruela 500 outline and **destructive buttons** in filled Ciruela 500.
 4. The system displays **text links** in Ciruela 500.
-5. The system displays **cards** on a white surface with a thin Salvia 200 border and rounded corners.
-6. The system displays a distinct label for each report status: *Lost*, *Found*, *Recovered*, and *Pending Review*.
+5. The system displays **cards** without a box, following the editorial style (NFR38): the photo, or the category icon on white with a thin border, followed by the report number, the labels, the title, and the data.
+6. The system displays a distinct label for each report type and status: *Lost*, *Found*, *Active*, *Recovered*, *Pending Review*, and *Rejected*.
 7. The system applies subtle hover, focus, and disabled states to every interactive element.
 8. The system displays success and error messages with the palette tones and a clear text explanation.
 
 ### Acceptance Criteria
 
 - Given any page, when it has a main action, then that action uses the primary button style.
-- Given buttons of the same type, when they are displayed on different pages, then they share the same color, size, corner radius, and typography.
-- Given a report status, when its label is displayed, then each status has its own color and shape: *Lost* (solid Salvia 800), *Found* (Ciruela 200 with Ciruela 500 text), *Recovered* (Salvia 200), and *Pending Review* (dashed Salvia 300 border).
+- Given buttons of the same type, when they are displayed on different pages, then they share the same color, size, corner radius (2 px), and typography.
+- Given a report status, when its label is displayed, then each type and status has its own color and shape: *Lost* (solid Salvia 900 with light text), *Found* (Ciruela 200 with Ciruela 500 text), *Active* (Salvia 900 outline), *Recovered* (Salvia 200), *Pending Review* (dashed Salvia 500 border), and *Rejected* (Ciruela 500 outline).
 - Given an interactive element, when the user hovers over it, then it shows a subtle tonal change.
 - Given an interactive element, when it receives keyboard focus, then it shows a visible focus indicator.
 - Given a disabled button, when it is displayed, then it looks inactive and cannot be activated.
@@ -1790,9 +1794,9 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 - Components look and behave consistently throughout the application.
 - New pages can be built reusing the defined components.
 
-### Pending for Sprint 4
+### Delivered in Sprint 4
 
-- A distinct label for each report status.
+- A distinct label for each report type and status.
 - A visible focus indicator on buttons and links, not only on form fields.
 - Respect for the reduced-motion preference.
 
@@ -1806,9 +1810,9 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 | **Priority** | Could |
 | **Sprint** | Sprint 4 |
 | **Status** | In progress |
-| **Responsible** | To be assigned |
+| **Responsible** | Isabel Acevedo Acosta |
 
-> **Already delivered in Sprint 3:** the AI description (FR22) shows a loading message and stops waiting after 45 seconds; the home page feed (FR24) and the report history (FR16) load each report's category in the same database query.
+> **Already delivered:** the AI description (FR22) shows a loading indicator and stops waiting after 3 minutes; the home page feed (FR24), the report history (FR16), and the public report list (FR06) load each report's category in the same database query.
 
 ### Preconditions
 
@@ -1842,7 +1846,7 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 ### Pending for Sprint 4
 
 - Pagination of the report list.
-- Loading each report's category in the same query in the public report list and the moderation list.
+- Loading each report's category in the same query in the moderation list.
 - Reduced image versions for lists.
 - Browser caching of static files in production.
 
@@ -1867,10 +1871,11 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 
 1. The system stores passwords only as secure hashes.
 2. The system protects every form against cross-site request forgery.
-3. The system reads secret values, such as the application secret key and the AI service token, from configuration files that are excluded from the repository.
+3. The system reads secret values, such as the application secret key and the password of the email account that sends the notifications, from configuration files that are excluded from the repository.
 4. The system never displays the email address or name of a report creator to other users.
 5. The system responds to unavailable reports with the same neutral message, whether they exist or not.
 6. The system instructs the AI service not to copy personal data visible in photos.
+7. The system greets the logged-in user by their first name and never shows their email address in the header.
 
 ### Acceptance Criteria
 
@@ -1881,6 +1886,7 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 - Given a report that is pending or rejected and belongs to another user, when someone opens its address, then the system shows the same neutral message used for reports that do not exist.
 - Given an inactive account, when someone tries to log in with it, then the system shows the same message used for wrong credentials, without revealing that the account exists.
 - Given a function restricted to administrators, when a Regular User tries to use it, then the system denies access.
+- Given a logged-in user, when any page is displayed, then the header greets them by their first name and does not show their email address.
 
 ### Postconditions
 
@@ -1931,8 +1937,8 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 |-----------|-------|
 | **Priority** | Could |
 | **Sprint** | Sprint 4 |
-| **Status** | Pending |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Sara Ruiz |
 
 ### Preconditions
 
@@ -1946,12 +1952,16 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 3. The system animates elements that appear or open, such as the mobile menu and system messages.
 4. The system displays a loading indicator for operations that take more than a moment.
 5. The system disables animations for users who prefer reduced motion.
+6. When the user moves to another page, the browser fades smoothly from one page to the other, when it supports it.
+7. When the creator marks a report as recovered, the confirmation message fills with Salvia and shows a check, as a small celebration.
+8. On the home page, the community numbers count up from 0 the first time they are seen.
 
 | Use | Duration | Easing |
 |-----|----------|--------|
 | Hover and color changes | 150 ms | ease-in-out |
-| Menus, messages, and cards | 250 ms | ease-out |
-| Sections appearing on page load | 400 ms | ease-out |
+| Menus, messages, and cards | 250 ms | ease-out — `cubic-bezier(0.2, 0, 0, 1)` |
+| Sections appearing on page load, one after another 60 ms apart | 400 ms | ease-out — `cubic-bezier(0.2, 0, 0, 1)` |
+| Elements that leave or fade | 150–400 ms | ease-in — `cubic-bezier(0.4, 0, 1, 1)` |
 
 ### Acceptance Criteria
 
@@ -1976,10 +1986,10 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 |-----------|-------|
 | **Priority** | Could |
 | **Sprint** | Sprint 4 |
-| **Status** | Pending |
-| **Responsible** | To be assigned |
+| **Status** | In progress |
+| **Responsible** | Sara Ruiz |
 
-> The icon set was designed during Sprint 3 for the brand manual: line icons with a 1.5 px stroke and one detail filled in Ciruela.
+> The icon set was designed during Sprint 3 for the brand manual: line icons on a 24 × 24 px grid, with a 1.5 px stroke, rounded corners, and one detail filled in Ciruela 200.
 
 ### Preconditions
 
@@ -1987,18 +1997,21 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 
 ### Main Flow
 
-1. The development team adds the category icons to the application as SVG files.
-2. The system displays the category icon next to the category name in filters and report details.
-3. When a report has no photo, the system displays its category icon as a placeholder image.
-4. When a category has no specific icon, the system uses the general "Other" icon.
+1. The development team draws the brand manual icons in the application as inline SVG, so they take the text color of each place.
+2. The system displays the category icon next to the category name in the home page shortcuts, the report list, the report details, and My Reports.
+3. In the report list, the category filter is a row of tiles, each with its icon and name, plus an **All** tile. The selected tile is filled in dark.
+4. When a report has no photo, the system displays its category icon on a white background with a thin border and the label **No photo**.
+5. When a category has no specific icon, the system uses the general "Other" icon.
 
 ### Acceptance Criteria
 
 - Given a default category, when it is displayed in a filter or a report, then its icon appears next to its name.
-- Given a report without a photo, when it is displayed in a list, then the card shows the category icon on a soft Salvia background instead of an empty space.
+- Given a report without a photo, when it is displayed in a list, then it shows the category icon on a white background with a thin Salvia 200 border and the label "No photo", instead of an empty space.
+- Given the report list, when the category filter is displayed, then each category appears as a tile with its icon and name, and the selected category is filled in dark.
+- Given a category tile, when the user selects it with the mouse or by touch, then the list is filtered at once; with the keyboard, the arrow keys mark it and Search applies it.
 - Given a category created by an Administrator without a specific icon, when it is displayed, then the "Other" icon is used.
 - Given any icon, when it is displayed, then it uses only colors from the approved palette.
-- Given an icon, when a screen reader reaches it, then it is ignored if it is decorative or announces the category name if it carries meaning.
+- Given an icon, when a screen reader reaches it, then it is ignored, because the category name is always written next to it or in the same card or row.
 
 ### Postconditions
 
@@ -2014,10 +2027,10 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 |-----------|-------|
 | **Priority** | Could |
 | **Sprint** | Sprint 4 |
-| **Status** | Pending |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Sara Ruiz |
 
-> During Sprint 3 the team designed three proposals for each main view and chose the **editorial style**: a centered wordmark, navigation in uppercase between thin lines, serif headlines, and reports shown as lists with thin dividers.
+> During Sprint 3 the team designed three proposals for each main view and chose the **editorial style**. It was applied in Sprint 4 to every page: a newspaper-style header on the home page, serif headlines, small uppercase labels, and thin lines instead of boxes.
 
 ### Preconditions
 
@@ -2026,18 +2039,21 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 
 ### Main Flow
 
-1. The development team applies the chosen editorial design to the main views: Home, Reports list, Report details, Register, Login, and Create Report.
-2. The system displays the wordmark centered in the header, with the navigation in uppercase between thin lines.
-3. The system uses serif headlines and keeps the slogan "Lost. Found. BackToYou." visible on the home page.
-4. The system displays reports as lists or cards following the chosen design for each view.
-5. The system keeps every function of each view unchanged.
+1. The development team applies the editorial design to every view: Home, Reports, Report details, Create Report, My Reports, Login, Register, the password pages, and the administration pages.
+2. On the home page, the system displays a newspaper-style header: the date, the centered logo, and the navigation in uppercase between a double and a single line. The other pages use a compact header with the logo on the left and the navigation on the right.
+3. The system uses serif headlines and shows the slogan "Lost. Found. Back to You." on the home page, above the question "What did you lose?" and the search box.
+4. The home page also shows shortcuts by category, the Recently Published Reports (FR24), BackToYou in numbers (items back with their owners, recovery rate, and active reports), and the steps that follow a report.
+5. The report list shows reports with a photo as cards and reports without a photo as rows (FR06).
+6. The footer shows the names of the team: Sara Ruiz and Isabel Acevedo Acosta.
+7. The system keeps every function of each view unchanged.
 
 ### Acceptance Criteria
 
 - Given each main view, when it is displayed, then it follows the editorial proposal chosen by the team.
 - Given the redesigned views, when they are used, then every function, form field, and action of the previous version is still available.
-- Given the header, when any page is displayed, then it shows the centered wordmark and the navigation between thin lines.
-- Given the home page, when it is displayed, then the slogan "Lost. Found. BackToYou." is visible.
+- Given the home page, when it is displayed, then the header shows the date, the centered logo, and the navigation between thin lines; the other pages show a compact header.
+- Given the home page, when it is displayed, then the slogan "Lost. Found. Back to You." is visible.
+- Given any page, when the footer is displayed, then it shows the names of the team members.
 - Given a redesigned view, when it is displayed at 360 px, then it meets the layout rules of NFR27.
 - Given the automated tests, when they are run after the redesign, then all of them pass.
 
@@ -2059,8 +2075,8 @@ The following functional requirements were added to the backlog for the fourth d
 |-----------|-------|
 | **Priority** | Must |
 | **Sprint** | Sprint 4 |
-| **Status** | Pending |
-| **Responsible** | To be assigned |
+| **Status** | Done |
+| **Responsible** | Sara Ruiz |
 
 ### Preconditions
 
@@ -2071,10 +2087,10 @@ The following functional requirements were added to the backlog for the fourth d
 
 1. On the login page, the user selects **Forgot your password?**
 2. The user enters their institutional email address.
-3. The system shows a neutral confirmation message and, if the account exists, sends an email with a single-use link that expires.
+3. The system shows a neutral confirmation message and, if the account exists, sends an email with a single-use link that expires after 24 hours.
 4. The user opens the link and enters a new password twice.
-5. The system saves the new password and asks the user to log in.
-6. A logged-in user can also open **Change password**, enter the current password and the new one twice, and save the change.
+5. The system saves the new password, explains that the link no longer works, and offers to log in.
+6. A logged-in user can also open **Change password** from My Reports or the footer, enter the current password and the new one twice, and save the change.
 
 ### Acceptance Criteria
 
@@ -2083,7 +2099,7 @@ The following functional requirements were added to the backlog for the fourth d
 - Given a recovery link, when it has already been used or has expired, then the system rejects it and offers to request a new one.
 - Given a logged-in user, when they enter their current password and a new valid password twice, then the system updates the password and keeps the session open.
 - Given a logged-in user, when the current password is wrong or the new passwords do not match, then the system does not change the password and shows a clear error.
-- Given an inactive account, when its password is reset, then the account still cannot log in.
+- Given an inactive account, when a password recovery is requested for it, then the system sends no email, and the account still cannot log in.
 
 ### Postconditions
 
@@ -2101,7 +2117,7 @@ The following functional requirements were added to the backlog for the fourth d
 | **Priority** | Should |
 | **Sprint** | Sprint 4 |
 | **Status** | Pending |
-| **Responsible** | To be assigned |
+| **Responsible** | Isabel Acevedo Acosta |
 
 > Today FR08 works in one direction: the creator reads the messages in the report details (FR18), but can only answer outside the application.
 
@@ -2143,7 +2159,7 @@ The following functional requirements were added to the backlog for the fourth d
 | **Priority** | Should |
 | **Sprint** | Sprint 4 |
 | **Status** | Pending |
-| **Responsible** | To be assigned |
+| **Responsible** | Isabel Acevedo Acosta |
 
 ### Preconditions
 
@@ -2182,7 +2198,7 @@ The following functional requirements were added to the backlog for the fourth d
 | **Priority** | Should |
 | **Sprint** | Sprint 4 |
 | **Status** | Pending |
-| **Responsible** | To be assigned |
+| **Responsible** | Isabel Acevedo Acosta |
 
 > FR07 searches by text, category, and report type. FR42 adds the filters that are still missing.
 
@@ -2223,7 +2239,7 @@ The following functional requirements were added to the backlog for the fourth d
 | **Priority** | Could |
 | **Sprint** | Sprint 4 |
 | **Status** | Pending |
-| **Responsible** | To be assigned |
+| **Responsible** | Sara Ruiz |
 
 > Today reports are moderated only before they are published (FR10). FR43 lets the community warn about problems after publication.
 
@@ -2265,7 +2281,7 @@ The following functional requirements were added to the backlog for the fourth d
 | **Priority** | Could |
 | **Sprint** | Sprint 4 |
 | **Status** | Pending |
-| **Responsible** | To be assigned |
+| **Responsible** | Sara Ruiz |
 
 > FR44 completes DR06, which today stores only the latest moderation decision of each report.
 
@@ -2306,7 +2322,7 @@ The following functional requirements were added to the backlog for the fourth d
 | **Priority** | Could |
 | **Sprint** | Sprint 4 |
 | **Status** | Pending |
-| **Responsible** | To be assigned |
+| **Responsible** | Isabel Acevedo Acosta |
 
 > FR45 adds a new report status: **Expired**.
 
@@ -2348,8 +2364,8 @@ Usability requirements define measurable criteria related to the effectiveness, 
 | **UR02** | The system shall return search results within three seconds for at least 95% of search requests under normal operating conditions. | Implemented · pending measurement |
 | **UR03** | A first-time user shall be able to create a lost or found item report, including an image, within five minutes and without external guidance. The optional AI description (FR22) helps reduce this time. | Implemented · pending usability test |
 | **UR04** | The user interface shall remain legible and fully functional on devices with screen widths between 360 pixels and 1920 pixels. | Met · verified at 360, 768, and 1440 px (NFR27) |
-| **UR05** | At least 90% of users participating in a usability test shall correctly identify whether a report has Pending Review, Active, Recovered, or Rejected status without additional explanation. | Partially met · statuses are labeled with text; distinct colors per status are pending (NFR32) |
-| **UR06** | The visual identity of the application, including colors, typography, terminology, and logo usage, shall remain consistent with the **BackToYou brand manual** across all application pages, as verified through a design compliance checklist. | Partially met · palette, typography, and logo applied (NFR28–NFR30); design compliance checklist pending |
+| **UR05** | At least 90% of users participating in a usability test shall correctly identify whether a report has Pending Review, Active, Recovered, or Rejected status without additional explanation. | Implemented · each status has its own label color and shape (NFR32); usability test pending |
+| **UR06** | The visual identity of the application, including colors, typography, terminology, and logo usage, shall remain consistent with the **BackToYou brand manual** across all application pages, as verified through a design compliance checklist. | Partially met · palette, typography, logo, editorial design, and category icons applied (NFR28–NFR30, NFR37, NFR38); design compliance checklist pending |
 | **UR07** | When a user opens a page they cannot access or that does not exist, the system shall return them to the previous page with a short, clear notice, instead of showing a technical error page. | Met (NFR31) |
 
 > **UR06 changed:** it previously referred to EAFIT's institutional branding guidelines. The team created its own identity for BackToYou (Salvia + Ciruela), so the reference is now the BackToYou brand manual.
@@ -2364,7 +2380,7 @@ Logical database requirements define the information that BackToYou must store, 
 |----|------------------------------|--------|
 | **DR01** | The system shall store a record for each user containing the user's full name, institutional email address, assigned role, account status, password hash, and registration date. The institutional email address shall be unique, regardless of uppercase or lowercase letters, and shall also be used as the username. | Met |
 | **DR02** | The system shall store a record for each item report containing its type, title, description, category, event date, location, status, creation date, last update date, reporting user reference, optional image reference, moderation data (responsible Administrator and date), and recovery date. | Met |
-| **DR03** | The system shall allow one optional image per report, stored as a file whose reference is saved in the report record, so that the image can be retrieved through its report. Only JPG, JPEG, and PNG images of up to 5 MB are accepted. | Met |
+| **DR03** | The system shall allow one image per report, optional for Lost reports and required when a Found report is created, stored as a file whose reference is saved in the report record, so that the image can be retrieved through its report. Only JPG, JPEG, and PNG images of up to 5 MB are accepted. | Met |
 | **DR04** | The system shall enforce referential integrity: every item report shall belong to an existing registered user and an existing category. Deleting a user deletes their reports, and a category cannot be deleted while reports use it. | Met |
 | **DR05** | The system shall retain report records for at least six months after the report status changes to Recovered to support report history and auditing. The recovery date is stored in the report record. | Partially met · see note |
 | **DR06** | The system shall store, for every moderation decision (approve or reject), the Administrator responsible and the date and time when it occurred. | Partially met · only the latest decision is stored in the report; edits and removals by Administrators (FR21) are not recorded · completed by FR44 (Sprint 4) |
