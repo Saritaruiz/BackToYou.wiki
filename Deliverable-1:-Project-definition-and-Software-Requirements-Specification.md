@@ -2420,32 +2420,18 @@ The following Must requirements were assigned to Sprint 1:
 
 ## 4.2 Weekly Meetings
 
-Weekly meeting records will be added after confirming the required format with the course instructor.
-
-## 4.3 Sprint Retrospective
-
-The Sprint 1 retrospective will be documented after completing the sprint and confirming the required format with the course instructor.
-
-## 4.4 Class Activities
-
-Class activities related to the project will be documented in this section as they are assigned.
----
-
-## Weekly Meetings
-
-Each team member should answer:
+The weekly meeting records are on the [Weekly Meetings](https://github.com/Saritaruiz/BackToYou/wiki/Weekly-Meetings) page. In each meeting, every team member answers:
 
 1. What did you do last week?
 2. What are you going to do this week?
 3. Are there any obstacles?
+
 <img width="1600" height="915" alt="image" src="https://github.com/user-attachments/assets/11a9935f-5a29-466f-9c4f-0ed66770bbac" />
 <img width="1600" height="902" alt="image" src="https://github.com/user-attachments/assets/5efef713-e0c3-4bbf-8ed8-b1b6d5b2314c" />
 
----
+## 4.3 Sprint Retrospective
 
-## Sprint Retrospective
-
-The team should answer:
+At the end of each sprint, the team answers:
 
 ### Continue Doing
 
@@ -2458,3 +2444,7 @@ Process improvements that should be introduced.
 ### Stop Doing
 
 Practices, bottlenecks, or problems that should be eliminated.
+
+## 4.4 Class Activities
+
+Class activities are documented on the [Activities](https://github.com/Saritaruiz/BackToYou/wiki/BackToYou-%E2%80%90-Activities) page.
