@@ -102,3 +102,95 @@ Amazon Web Services (AWS)
 **Deployment Limitations:**  
 
 The current AWS deployment was created primarily for academic demonstration and MVP validation purposes. Although the application can be accessed and tested by end users, the current deployment has not been designed for large-scale production traffic or high availability. Additional infrastructure, monitoring, scalability mechanisms, security hardening, and backup strategies would be required before deploying BackToYou as a university-wide production service.
+
+---
+## 2. System Design
+
+### 2.1. Deployment View
+
+The deployment view represents how the different physical and software elements of BackToYou are integrated to provide the application's functionality.
+
+The system is deployed on **Amazon Web Services (AWS)**. Users access the application from desktop or mobile web browsers through HTTP/HTTPS requests. The Django application runs in the deployed environment and manages user authentication, lost and found reports, administration features, media files, and integration with external services.
+
+The application also communicates with **Hugging Face Inference Providers** for the AI-assisted object description functionality and uses **Google Fonts** for the visual typography of the web interface.
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryTextColor": "#1C2621", "lineColor": "#8A9B90", "edgeLabelBackground": "#E6EDE8"}, "flowchart": {"nodeSpacing": 40, "rankSpacing": 60, "padding": 14}}}%%
+flowchart TB
+    subgraph pc["«device» Client PC / Laptop"]
+        pcBrowser["«execution environment»<br/>Web Browser<br/>Windows / macOS"]
+    end
+
+    subgraph mobile["«device» Client Mobile"]
+        mobileBrowser["«execution environment»<br/>Mobile Web Browser<br/>Android / iOS"]
+    end
+
+    fonts["«external service»<br/>Google Fonts"]
+
+    subgraph workstation["«device» Local Development Workstation"]
+        subgraph runtime["«execution environment» Python 3.12 + Django 6.0.7 · Django Development Server"]
+            project["«artifact»<br/>BackToYou Django Project<br/><br/>backtoyou/<br/>accounts/<br/>reports/<br/>templates/<br/>static/<br/>requirements.txt"]
+            email["Console Email Backend"]
+        end
+
+        database[("«database»<br/>SQLite · local.sqlite3<br/><br/>User<br/>Category<br/>ItemReport<br/>ContactMessage")]
+        media["«artifact»<br/>Media Storage<br/>media_local/reports/<br/><br/>Uploaded report images"]
+    end
+
+    huggingFace["«external service»<br/>Hugging Face<br/>Inference Providers"]
+
+    pcBrowser -->|HTTP| project
+    mobileBrowser -->|HTTP| project
+    pcBrowser -.->|HTTPS| fonts
+    mobileBrowser -.->|HTTPS| fonts
+    project -->|reads / writes| database
+    project -->|stores images| media
+    project -.->|"HTTPS Inference API (reports · RF22)"| huggingFace
+
+    classDef client fill:#EDF3EE,stroke:#647C6E,stroke-width:1.5px,color:#1C2621
+    classDef app fill:#F6EFF3,stroke:#56425C,stroke-width:2px,color:#2B1F2A
+    classDef storage fill:#FAFAFA,stroke:#9AA39E,stroke-width:1.5px,color:#2B3B33
+    classDef external fill:#FFF7E6,stroke:#B8904A,stroke-width:2px,color:#3D2E12
+
+    class pcBrowser,mobileBrowser client
+    class project,email app
+    class database,media storage
+    class fonts,huggingFace external
+
+    style pc fill:#F5F8F5,stroke:#A3B5A9,color:#1C2621
+    style mobile fill:#F5F8F5,stroke:#A3B5A9,color:#1C2621
+    style workstation fill:#EFF3FC,stroke:#A3B4EA,stroke-width:1.5px,color:#1C2621
+    style runtime fill:#FDF5FC,stroke:#C99AC4,color:#1C2621
+
+---
+
+### 2.2. Implementation View
+
+The implementation view represents the main software components of BackToYou and the dependencies between them.
+
+BackToYou is organized primarily around two Django application components:
+
+- **accounts:** responsible for user registration, authentication, account management, administrator management, roles, and access control.
+- **reports:** responsible for lost and found reports, report creation and management, moderation, categories, contact messages, statistics, AI-assisted descriptions, and other report-related functionality.
+
+The `reports` component depends on the `accounts` component for user authentication and administrator authorization. It also integrates with the external **Hugging Face Inference API** for AI-generated object descriptions.
+
+[Insert final UML Component Diagram here]
+
+---
+
+### 2.3. Data Model
+
+The BackToYou data model represents the main entities required to manage users, lost and found reports, categories, and communication between users.
+
+The main entities are:
+
+- **User:** represents registered EAFIT users and administrators.
+- **Category:** represents the classification assigned to lost and found objects.
+- **ItemReport:** represents lost and found item reports created by users.
+- **ContactMessage:** represents messages sent between users regarding a specific report.
+
+The relationships between these entities allow users to create reports, associate them with categories, manage report status, and communicate about lost or found objects.
+
+[Insert final relational data model here]
+
