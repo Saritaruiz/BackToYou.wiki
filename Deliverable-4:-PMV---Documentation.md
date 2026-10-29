@@ -226,9 +226,6 @@ The AI-assisted object description functionality uses **Ollama** with the `gemma
 
 ### Local Installation
 
-Clone the repository:
-
-```bash
 git clone https://github.com/Saritaruiz/BackToYou.git
 cd BackToYou
 
@@ -295,7 +292,7 @@ BackToYou is a centralized web application for the EAFIT community that allows u
 ### Project Links
 
 **Source Code Repository:**  
-[https://github.com/Saritaruiz/BackToYou](https://github.com/Saritaruiz/BackToYou)
+https://github.com/Saritaruiz/BackToYou
 
 **Deployed Application:**  
 [Insert AWS deployment URL]
