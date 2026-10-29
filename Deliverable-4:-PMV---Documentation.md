@@ -157,18 +157,110 @@ The `reports` component depends on the `accounts` component for user authenticat
 
 ### 2.3. Data Model
 
-The BackToYou data model represents the main entities required to manage users, lost and found reports, categories, and communication between users.
+The BackToYou data model represents the entities required to manage users, lost and found reports, categories, communication between users, community flags, and the moderation history.
 
 The main entities are:
 
-- **User:** represents registered EAFIT users and administrators.
-- **Category:** represents the classification assigned to lost and found objects.
-- **ItemReport:** represents lost and found item reports created by users.
-- **ContactMessage:** represents messages sent between users regarding a specific report.
+- **User:** represents registered EAFIT users and administrators. The `role` field distinguishes regular users from BackToYou administrators, and the account also records who last changed its role or status, and when.
+- **Category:** represents the classification assigned to lost and found objects, such as Electronics, Keys or Clothing.
+- **ItemReport:** represents lost and found item reports created by users. Every new report starts as `PENDING_REVIEW` and can become `ACTIVE`, `REJECTED` or `RECOVERED`. It stores who moderated it, when it was recovered, and an optional image.
+- **ContactMessage:** represents messages sent by users to the creator of a specific report.
+- **ReportFlag:** represents a notice sent by a community member about a published report that may be inappropriate (FR43). Each user can flag the same report only once.
+- **ModerationLogEntry:** represents a permanent record of each moderation action taken by an administrator (FR44). It keeps a copy of the administrator's email and the report title, so the entry remains readable even if the report is deleted.
 
-The relationships between these entities allow users to create reports, associate them with categories, manage report status, and communicate about lost or found objects.
+The relationships between these entities allow users to create reports, associate them with categories, manage report status, communicate about lost or found objects, flag inappropriate content, and keep a traceable moderation history:
 
-[Insert final relational data model here]
+- Deleting a user also deletes their reports, messages and flags.
+- A category that is used by reports cannot be deleted.
+- References to the administrator who moderated a report, reviewed a flag or performed a logged action are optional. They are cleared if that account is deleted, so the history is preserved.
+
+Django's built-in tables (sessions, permissions, groups and the admin log) are not shown.
+
+```mermaid
+erDiagram
+    USER ||--o{ ITEM_REPORT : "creates"
+    USER ||--o{ ITEM_REPORT : "moderates"
+    USER ||--o{ CONTACT_MESSAGE : "sends"
+    USER ||--o{ USER : "changes role of"
+    USER ||--o{ USER : "changes status of"
+    CATEGORY ||--o{ ITEM_REPORT : "classifies"
+    ITEM_REPORT ||--o{ CONTACT_MESSAGE : "receives"
+    ITEM_REPORT ||--o{ REPORT_FLAG : "receives"
+    USER ||--o{ REPORT_FLAG : "flags"
+    USER ||--o{ REPORT_FLAG : "reviews"
+    USER ||--o{ MODERATION_LOG_ENTRY : "performs"
+    ITEM_REPORT ||--o{ MODERATION_LOG_ENTRY : "is recorded in"
+
+    USER {
+        bigint id PK
+        varchar(150) username UK "institutional email"
+        varchar(254) email UK "unique, case-insensitive"
+        varchar(150) first_name "full name"
+        varchar(128) password "hashed"
+        varchar(20) role "REGULAR_USER | ADMINISTRATOR"
+        boolean is_active
+        datetime date_joined
+        bigint role_changed_by_id FK "nullable, SET_NULL"
+        datetime role_changed_at "nullable"
+        bigint status_changed_by_id FK "nullable, SET_NULL"
+        datetime status_changed_at "nullable"
+    }
+
+    CATEGORY {
+        bigint id PK
+        varchar(100) name UK
+    }
+
+    ITEM_REPORT {
+        bigint id PK
+        varchar(150) title
+        text description
+        varchar(10) report_type "LOST | FOUND"
+        varchar(20) status "PENDING_REVIEW | ACTIVE | RECOVERED | REJECTED"
+        date event_date
+        varchar(200) location
+        varchar(100) image "nullable"
+        bigint category_id FK "PROTECT"
+        bigint creator_id FK "CASCADE"
+        bigint moderated_by_id FK "nullable, SET_NULL"
+        datetime moderated_at "nullable"
+        datetime recovered_at "nullable"
+        datetime created_at
+        datetime updated_at
+    }
+
+    CONTACT_MESSAGE {
+        bigint id PK
+        bigint report_id FK "CASCADE"
+        bigint sender_id FK "CASCADE"
+        text message
+        datetime created_at
+    }
+
+    REPORT_FLAG {
+        bigint id PK
+        bigint report_id FK "CASCADE, unique with flagged_by_id"
+        bigint flagged_by_id FK "CASCADE"
+        varchar(20) reason "FALSE_INFORMATION | OFFENSIVE | PERSONAL_DATA | OTHER"
+        text details "optional"
+        bigint reviewed_by_id FK "nullable, SET_NULL"
+        datetime reviewed_at "nullable"
+        datetime created_at
+    }
+
+    MODERATION_LOG_ENTRY {
+        bigint id PK
+        varchar(30) action "APPROVED | REJECTED | EDITED | REMOVED | FLAGS_DISMISSED | REMOVED_FROM_PUBLIC"
+        bigint administrator_id FK "nullable, SET_NULL"
+        varchar(254) administrator_email "copy at action time"
+        bigint report_id FK "nullable, SET_NULL"
+        varchar(150) report_title "copy at action time"
+        varchar(255) details "optional"
+        datetime created_at
+    }
+```
+
+---
 
 ---
 
