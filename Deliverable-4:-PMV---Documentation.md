@@ -90,18 +90,41 @@ A total of **45 requirements** were defined throughout the project. At the time 
 ### 1.4. Deployment Validation
 
 **Deployment Platform:**  
-Amazon Web Services (AWS)
+Amazon Web Services (AWS), Amazon EC2 inside an AWS Academy Learner Lab
 
 **Deployment URL:**  
-[Insert deployment URL]
+[http://54.205.59.211](http://54.205.59.211)
 
 **Deployment Evidence:**  
 
-[Insert screenshot of BackToYou running on AWS]
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/65327ef9-f0b0-41e5-8a9d-caede7348962" />
+
+**Deployment Architecture:**  
+
+| Element | Configuration |
+|---|---|
+| **Server** | Amazon EC2 `t3.micro` instance (Ubuntu Server 24.04 LTS), region `us-east-1` |
+| **Public address** | Elastic IP `54.205.59.211`, which stays the same when the instance is restarted |
+| **Web server** | Nginx receives the requests, serves static files and uploaded images, and forwards the rest to the application |
+| **Application server** | Gunicorn runs the Django application as a `systemd` service that starts automatically with the server |
+| **Database** | SQLite, stored on the instance's disk |
+| **Uploaded images** | Stored on the instance's disk (`media_local/`) |
+| **Configuration** | Secret key, `DEBUG=False` and allowed hosts are read from environment variables in `/etc/backtoyou.env`, outside the repository |
+| **Network access** | Security group allows HTTP (80) and HTTPS (443) from anywhere, and SSH (22) only from the team's IP address |
+
+The deployment scripts and configuration files are included in the repository in the [`deploy/`](https://github.com/Saritaruiz/BackToYou/tree/main/deploy) folder (`setup.sh`, `nginx.conf` and `backtoyou.service`), so the deployment can be reproduced on a new server.
 
 **Deployment Limitations:**  
 
-The current AWS deployment was created primarily for academic demonstration and MVP validation purposes. Although the application can be accessed and tested by end users, the current deployment has not been designed for large-scale production traffic or high availability. Additional infrastructure, monitoring, scalability mechanisms, security hardening, and backup strategies would be required before deploying BackToYou as a university-wide production service.
+The current AWS deployment was created primarily for academic demonstration and MVP validation purposes. Although the application can be accessed and tested by end users, the deployment has the following limitations:
+
+- **Availability:** the AWS Academy Learner Lab stops the instance when each lab session ends, so the application is only reachable while a session is active.
+- **No HTTPS:** the application is served over HTTP through a public IP address, without a domain name or TLS certificate.
+- **AI-based description (FR22) disabled:** the `gemma3:4b` vision model requires about 5 GB of RAM, more than the instance provides. The rest of the application works normally and the AI button is shown as unavailable.
+- **Email disabled:** password recovery (FR39) and email notifications (FR15) are not configured on the deployed instance.
+- **Single server:** there is no load balancing, automatic scaling, monitoring or automated backups.
+
+Additional infrastructure, monitoring, scalability mechanisms, security hardening, and backup strategies would be required before deploying BackToYou as a university-wide production service.
 
 ---
 ## 2. System Design
