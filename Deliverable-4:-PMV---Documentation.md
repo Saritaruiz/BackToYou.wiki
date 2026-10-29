@@ -114,53 +114,6 @@ The system is deployed on **Amazon Web Services (AWS)**. Users access the applic
 
 The application also communicates with **Hugging Face Inference Providers** for the AI-assisted object description functionality and uses **Google Fonts** for the visual typography of the web interface.
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryTextColor": "#1C2621", "lineColor": "#8A9B90", "edgeLabelBackground": "#E6EDE8"}, "flowchart": {"nodeSpacing": 40, "rankSpacing": 60, "padding": 14}}}%%
-flowchart TB
-    subgraph pc["«device» Client PC / Laptop"]
-        pcBrowser["«execution environment»<br/>Web Browser<br/>Windows / macOS"]
-    end
-
-    subgraph mobile["«device» Client Mobile"]
-        mobileBrowser["«execution environment»<br/>Mobile Web Browser<br/>Android / iOS"]
-    end
-
-    fonts["«external service»<br/>Google Fonts"]
-
-    subgraph workstation["«device» Local Development Workstation"]
-        subgraph runtime["«execution environment» Python 3.12 + Django 6.0.7 · Django Development Server"]
-            project["«artifact»<br/>BackToYou Django Project<br/><br/>backtoyou/<br/>accounts/<br/>reports/<br/>templates/<br/>static/<br/>requirements.txt"]
-            email["Console Email Backend"]
-        end
-
-        database[("«database»<br/>SQLite · local.sqlite3<br/><br/>User<br/>Category<br/>ItemReport<br/>ContactMessage")]
-        media["«artifact»<br/>Media Storage<br/>media_local/reports/<br/><br/>Uploaded report images"]
-    end
-
-    huggingFace["«external service»<br/>Hugging Face<br/>Inference Providers"]
-
-    pcBrowser -->|HTTP| project
-    mobileBrowser -->|HTTP| project
-    pcBrowser -.->|HTTPS| fonts
-    mobileBrowser -.->|HTTPS| fonts
-    project -->|reads / writes| database
-    project -->|stores images| media
-    project -.->|"HTTPS Inference API (reports · RF22)"| huggingFace
-
-    classDef client fill:#EDF3EE,stroke:#647C6E,stroke-width:1.5px,color:#1C2621
-    classDef app fill:#F6EFF3,stroke:#56425C,stroke-width:2px,color:#2B1F2A
-    classDef storage fill:#FAFAFA,stroke:#9AA39E,stroke-width:1.5px,color:#2B3B33
-    classDef external fill:#FFF7E6,stroke:#B8904A,stroke-width:2px,color:#3D2E12
-
-    class pcBrowser,mobileBrowser client
-    class project,email app
-    class database,media storage
-    class fonts,huggingFace external
-
-    style pc fill:#F5F8F5,stroke:#A3B5A9,color:#1C2621
-    style mobile fill:#F5F8F5,stroke:#A3B5A9,color:#1C2621
-    style workstation fill:#EFF3FC,stroke:#A3B4EA,stroke-width:1.5px,color:#1C2621
-    style runtime fill:#FDF5FC,stroke:#C99AC4,color:#1C2621
 
 ---
 
@@ -194,3 +147,267 @@ The relationships between these entities allow users to create reports, associat
 
 [Insert final relational data model here]
 
+---
+
+## 3. Usability Analysis
+
+To evaluate the usability of BackToYou, an MVP validation activity was conducted with students from Universidad EAFIT, representing potential users of the platform.
+
+During the validation, participants were shown the main workflows and functionalities of the web application, including browsing lost and found reports, creating reports, searching for items, viewing report information, and interacting with the platform's main interface.
+
+Participants were asked for feedback regarding ease of navigation, clarity of the reporting process, usefulness of the main functionalities, visual design, usefulness within the EAFIT community, and possible improvements.
+
+Overall, the feedback was positive. Participants described the application as easy to understand, intuitive, visually simple and functional, and useful for centralizing the lost-and-found process within the university. They also highlighted the usefulness of organizing reports by categories and location and considered BackToYou a tool they would personally use.
+
+### Usability Findings
+
+| Usability Issue | Severity (High / Medium / Low) | Improvement Implemented |
+|---|---|---|
+| The current search experience could be improved with more specific filters by university location, helping users narrow down reports more efficiently. | Medium | The application currently allows users to browse reports by category and location information. More advanced location-based filtering is proposed as a future improvement. |
+| The application does not currently notify users when a newly published item is similar to an item they previously reported as lost. | Medium | This functionality is not currently implemented. A future improvement would be to introduce a matching and notification system for similar lost and found reports. |
+| Although the current interface was considered easy to use, continued testing with more users is needed to identify additional usability improvements that may only appear during real-world use. | Low | The current interface was maintained based on positive user feedback, and additional usability testing is proposed for future iterations after broader deployment. |
+
+### User Feedback Summary
+
+Participants highlighted the following positive aspects:
+
+- The application is easy to understand and intuitive to use.
+- Reporting lost or found items appears to be a quick and simple process.
+- Having all lost and found reports in one place makes the recovery process easier.
+- Categories and locations help users find relevant reports more efficiently.
+- The visual design was described as simple, sober, and functional.
+- The name **BackToYou** was considered creative, memorable, and aligned with the purpose of the application.
+- Participants indicated that they would personally use the application if they lost or found an item at the university.
+
+### Suggested Future Improvements
+
+Based on the feedback received, the main suggested improvements were:
+
+- Add notifications when a new report is similar to an item previously reported as lost.
+- Improve filtering by specific university locations.
+- Continue evaluating the application with real users after deployment to identify additional usability needs through actual use.
+
+### Validation Evidence
+
+<img width="1266" height="1045" alt="Captura de pantalla 2026-10-28 214353" src="https://github.com/user-attachments/assets/051a62d9-4f5d-4c85-afa5-2b36f9b90db3" />
+<img width="1267" height="1057" alt="Captura de pantalla 2026-10-28 214439" src="https://github.com/user-attachments/assets/d01b9a9a-ddac-4f75-928e-0f6813845207" />
+
+---
+
+## 4. Repository
+
+The source code of BackToYou is hosted in a public GitHub repository. The repository contains the complete source code of the application, its requirements, documentation, issues associated with the project requirements, and the commit history of both team members.
+
+**GitHub Repository:**  
+[https://github.com/Saritaruiz/BackToYou](https://github.com/Saritaruiz/BackToYou)
+
+**Main Branch:** `main`
+
+### Team Members
+
+- Sara Ruiz
+- Isabel Acevedo Acosta
+
+Both team members contributed to the repository throughout the different development sprints. Commits were used to document the implementation of functional and non-functional requirements, fixes, visual improvements, testing, and other changes made during the development of BackToYou.
+
+The project requirements are also tracked through GitHub Issues, allowing each requirement to be associated with its implementation and responsible team member.
+
+### Main Libraries and Dependencies
+
+The application currently uses the following Python dependencies:
+
+| Library | Version | Purpose |
+|---|---|---|
+| Django | 6.0.7 | Main web framework used to implement the application. |
+| Pillow | 12.2.0 | Image processing and management for report images. |
+| python-dotenv | 1.2.3 | Management of environment variables and configuration files. |
+
+The AI-assisted object description functionality uses **Ollama** with the `gemma3:4b` vision model. Ollama runs as an external local service and is therefore not installed through `requirements.txt`.
+
+### Local Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Saritaruiz/BackToYou.git
+cd BackToYou
+
+---
+
+## 5. Executive Project Infographic
+
+The following infographic summarizes the most important aspects of BackToYou, including the problem addressed, the proposed solution, the main implemented features, the technology stack, and the final project results.
+
+[Insert final BackToYou infographic here]
+
+### Project Overview
+
+- **Project Name:** BackToYou
+- **Slogan:** *Lost. Found. Back to You.*
+- **Team Members:** Sara Ruiz and Isabel Acevedo Acosta
+- **Institution:** Universidad EAFIT
+- **Course:** Proyecto Integrador 1
+
+### Problem Statement
+
+The lost-and-found process at Universidad EAFIT is decentralized, making it difficult for students and employees to know where to report, search for, or recover lost objects. Information can be distributed across different channels, reducing the chances of successfully reconnecting lost items with their owners.
+
+### Proposed Solution
+
+BackToYou is a centralized web application for the EAFIT community that allows users to report lost and found objects, upload images, browse and search reports, contact other users, and track the recovery process. The platform also provides moderation tools for administrators, AI-assisted object descriptions, statistics, and other features that make the lost-and-found process more organized, accessible, and efficient.
+
+### System Snapshot
+
+[Insert screenshot showing the main BackToYou interface or one of the most representative workflows.]
+
+### Main Implemented Features
+
+- Institutional user registration and authentication.
+- Creation of Lost and Found reports.
+- Image uploads for reported objects.
+- Search and browsing of reports.
+- Report details and report history.
+- Internal contact between users.
+- Report editing and deletion.
+- Marking items as recovered.
+- Administrative report moderation.
+- Category management.
+- User and administrator account management.
+- AI-assisted object descriptions.
+- Recent reports feed.
+- Lost item statistics dashboard.
+- Password recovery and password change.
+- Report flagging and moderation activity tracking.
+- Responsive and consistent user interface.
+
+### Technology Stack
+
+- **Backend:** Django 6.0.7
+- **Language:** Python
+- **Database:** SQLite
+- **Frontend:** Django Templates, HTML and CSS
+- **Image Management:** Pillow
+- **Configuration:** python-dotenv
+- **AI Integration:** Ollama with `gemma3:4b`
+- **Deployment:** Amazon Web Services (AWS)
+- **Version Control:** Git and GitHub
+
+### Project Links
+
+**Source Code Repository:**  
+[https://github.com/Saritaruiz/BackToYou](https://github.com/Saritaruiz/BackToYou)
+
+**Deployed Application:**  
+[Insert AWS deployment URL]
+
+---
+
+## 6. Limitations and Future Work
+
+The current version of BackToYou successfully implements the main workflows required for a centralized lost-and-found platform at Universidad EAFIT. However, as an MVP, the system still has technical and functional limitations that could be addressed in future versions.
+
+### Technical Limitations
+
+- The current deployment was designed mainly for academic demonstration and MVP validation rather than large-scale production use.
+- The application does not currently include advanced scalability, high-availability, or load-balancing mechanisms.
+- The current database solution is appropriate for the project scope, but a more robust database system would be preferable for a production environment with a larger number of users and reports.
+- The AI-assisted description functionality depends on Ollama and the availability of the configured local vision model.
+- Additional production-level monitoring, backup strategies, and security hardening would be required before using the platform at a university-wide scale.
+
+### Functional Limitations
+
+- The current search and filtering functionality could be expanded with more advanced filters and sorting options.
+- Users do not currently receive automatic notifications when a newly published report is similar to an item they previously reported as lost.
+- The internal communication functionality is currently limited and does not provide a complete conversation or reply workflow.
+- Reports do not currently expire or provide users with an automatic renewal mechanism.
+- The effectiveness of the platform has not yet been evaluated through long-term use by a large number of real users from the university community.
+
+### Planned but Not Completed Features
+
+The following requirements were planned but had not been completed at the time of Deliverable 4:
+
+- **FR26 — In-App Report Review Notification:** Notify users inside the application about the result of the moderation process.
+- **FR40 — Reply to Contact Messages:** Allow users to reply directly to messages related to reports.
+- **FR41 — Lost and Found Match Suggestions:** Suggest possible matches between Lost and Found reports.
+- **FR42 — Advanced Search Filters and Sorting:** Provide additional filtering and sorting options to improve report discovery.
+- **FR45 — Report Expiration and Renewal:** Allow reports to expire after a defined period and provide users with the option to renew them.
+
+Additionally, **NFR33 — Application Performance** is currently in progress.
+
+### Future Enhancements
+
+Future versions of BackToYou could include the following improvements:
+
+- Implement automatic matching between Lost and Found reports based on categories, descriptions, locations, dates, and other relevant information.
+- Send notifications when the system identifies a possible match for an item reported as lost.
+- Expand the internal messaging system to support replies and more complete conversations between users.
+- Add more advanced search filters, including specific university locations, report dates, categories, and sorting options.
+- Implement report expiration and renewal mechanisms to prevent outdated reports from remaining active indefinitely.
+- Improve application performance and scalability for a larger number of simultaneous users.
+- Migrate to infrastructure and database services designed for production-scale use if the application is adopted by the university.
+- Conduct broader usability testing with students and employees after deployment to identify additional improvements based on real-world usage.
+- Introduce additional analytics to identify patterns in lost items, recovery rates, locations, and categories over longer periods of time.
+
+---
+
+## 7. Project Management
+
+### 7.1. Backlog
+
+[Insert the updated project backlog here.]
+
+The backlog should include:
+
+- Requirement identifier
+- Requirement description
+- Acceptance criteria
+- Updated status
+- Tasks
+- Responsible team member
+
+---
+
+### 7.2. Weekly Meetings
+
+[Insert the updated weekly meetings record here.]
+
+Each weekly meeting should include:
+
+- What was done during the previous week
+- What will be done during the current week
+- Obstacles or blockers
+- Product Owner meetings, if applicable
+- Follow-up activities with project managers
+
+| Week | Meeting Date | Sara Ruiz | Isabel Acevedo | Obstacles / Notes |
+|---|---|---|---|---|
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+
+---
+
+### 7.3. Retrospective
+
+#### Continue Doing
+
+- Continue dividing the remaining requirements between team members and tracking their progress through GitHub Issues and commits.
+- Continue testing each functionality before integrating it into the final version of the project.
+- Continue keeping the Wiki, diagrams, and project documentation aligned with the final state of the application.
+
+#### Start Doing
+
+- Complete and validate the remaining Sprint 4 requirements before the final delivery.
+- Perform a final review of application performance, usability, deployment, and documentation before closing the project.
+
+#### Stop Doing
+
+- Stop postponing requirements until the final days of the sprint, since this reduces the time available for testing and integration.
+- Stop allowing local branches and the main branch to remain out of sync for long periods of time.
+- Stop making functional or visual changes without updating the corresponding documentation.
+
+---
+
+## 8. Sprint Review
+
+**Status:** Doing in class
