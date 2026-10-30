@@ -136,62 +136,42 @@ The following deployment diagram represents the final deployment architecture of
 ```mermaid
 flowchart TB
 
-    %% =========================
-    %% CLIENT DEVICES
-    %% =========================
+    Mobile["«Device»<br/>Client Mobile<br/><br/>«Execution Environment»<br/>Mobile Web Browser<br/>Android / iOS"]
 
-    Mobile["&lt;&lt;Device&gt;&gt;<br/>Client Mobile<br/><br/>&lt;&lt;Execution Environment&gt;&gt;<br/>Mobile Web Browser<br/>Android / iOS"]
+    PC["«Device»<br/>Client PC / Laptop<br/><br/>«Execution Environment»<br/>Web Browser<br/>Windows / macOS"]
 
-    PC["&lt;&lt;Device&gt;&gt;<br/>Client PC / Laptop<br/><br/>&lt;&lt;Execution Environment&gt;&gt;<br/>Web Browser<br/>Windows / macOS"]
+    Fonts["«External Service»<br/>Google Fonts"]
 
-    %% =========================
-    %% EXTERNAL SERVICES
-    %% =========================
+    Gmail["«External Service»<br/>Gmail SMTP<br/>smtp.gmail.com"]
 
-    Fonts["&lt;&lt;External Service&gt;&gt;<br/>Google Fonts"]
+    Ollama["«Optional Local Service»<br/>Ollama<br/>gemma3:4b<br/><br/>FR22 AI Description<br/>Available in local environment<br/>Disabled on current small EC2 deployment"]
 
-    Gmail["&lt;&lt;External Service&gt;&gt;<br/>Gmail SMTP<br/>smtp.gmail.com"]
+    subgraph AWS["«Cloud Environment» Amazon Web Services"]
 
-    Ollama["&lt;&lt;Optional Local Service&gt;&gt;<br/>Ollama<br/>gemma3:4b<br/><br/>FR22 AI Description<br/>Available in local environment<br/>Disabled on current small EC2 deployment"]
+        subgraph EC2["«Device» AWS EC2 Instance<br/>Ubuntu 24.04"]
 
-    %% =========================
-    %% AWS
-    %% =========================
+            Nginx["«Execution Environment»<br/>Nginx"]
 
-    subgraph AWS["&lt;&lt;Cloud Environment&gt;&gt; Amazon Web Services"]
+            Gunicorn["«Execution Environment»<br/>Gunicorn 26.2.0<br/>Python + Django 6.0.7"]
 
-        subgraph EC2["&lt;&lt;Device&gt;&gt; AWS EC2 Instance<br/>Ubuntu 24.04"]
+            App["«Artifact»<br/>BackToYou Django Application<br/><br/>backtoyou/<br/>accounts/<br/>reports/<br/>templates/<br/>requirements.txt"]
 
-            Nginx["&lt;&lt;Execution Environment&gt;&gt;<br/>Nginx"]
+            DB[("«Database»<br/>SQLite<br/>local.sqlite3<br/><br/>User<br/>Category<br/>ItemReport<br/>ContactMessage<br/>ReportFlag<br/>ModerationLogEntry")]
 
-            Gunicorn["&lt;&lt;Execution Environment&gt;&gt;<br/>Gunicorn 26.2.0<br/>Python + Django 6.0.7"]
+            Media["«Artifact»<br/>Media Storage<br/>media_local/reports/<br/><br/>Uploaded report images"]
 
-            App["&lt;&lt;Artifact&gt;&gt;<br/>BackToYou Django Application<br/><br/>backtoyou/<br/>accounts/<br/>reports/<br/>templates/<br/>requirements.txt"]
-
-            DB[("&lt;&lt;Database&gt;&gt;<br/>SQLite<br/>local.sqlite3<br/><br/>User<br/>Category<br/>ItemReport<br/>ContactMessage<br/>ReportFlag<br/>ModerationLogEntry")]
-
-            Media["&lt;&lt;Artifact&gt;&gt;<br/>Media Storage<br/>media_local/reports/<br/><br/>Uploaded report images"]
-
-            Static["&lt;&lt;Artifact&gt;&gt;<br/>Static Files<br/>staticfiles/<br/><br/>CSS<br/>JavaScript<br/>Images<br/>Brand assets"]
+            Static["«Artifact»<br/>Static Files<br/>staticfiles/<br/><br/>CSS<br/>JavaScript<br/>Images<br/>Brand assets"]
 
             Console["Console Email Backend<br/>Fallback when SMTP is not configured"]
 
         end
     end
 
-    %% =========================
-    %% CLIENT CONNECTIONS
-    %% =========================
-
     Mobile -->|HTTP / HTTPS| Nginx
     PC -->|HTTP / HTTPS| Nginx
 
     Mobile -.->|HTTPS| Fonts
     PC -.->|HTTPS| Fonts
-
-    %% =========================
-    %% SERVER FLOW
-    %% =========================
 
     Nginx -->|Reverse Proxy| Gunicorn
     Gunicorn -->|WSGI| App
@@ -202,20 +182,25 @@ flowchart TB
     Nginx -->|Serves /media/| Media
     Nginx -->|Serves /static/| Static
 
-    %% =========================
-    %% EMAIL
-    %% =========================
-
     App -->|SMTP / TLS| Gmail
     App -.->|Fallback| Console
 
-    %% =========================
-    %% AI
-    %% =========================
+    App -.->|Local HTTP API - FR22| Ollama
+```
 
-    App -.->|Local HTTP API<br/>FR22| Ollama
+The deployment diagram shows how BackToYou is deployed on an **AWS EC2 instance running Ubuntu 24.04**. Client devices access the application through web browsers using HTTP/HTTPS requests.
 
+**Nginx** acts as the entry point for incoming requests. It serves static and uploaded media files directly and forwards application requests to **Gunicorn**, which acts as the WSGI application server for the **Django 6.0.7** application.
 
+BackToYou uses a local **SQLite database (`local.sqlite3`)** for persistent application data and stores uploaded report images in **`media_local/reports/`**.
+
+The application can use **Gmail SMTP** for email notifications and password recovery when SMTP credentials are configured. Otherwise, Django falls back to the console email backend.
+
+The **FR22 AI-Based Object Description** functionality uses **Ollama with the `gemma3:4b` model** in the local development environment. This functionality is currently disabled on the small AWS EC2 deployment because of the computational resources required by the vision model.
+
+Web browsers also access **Google Fonts** through HTTPS to load the typography used by the BackToYou interface.
+
+---
 ---
 
 ### 2.2. Implementation View
