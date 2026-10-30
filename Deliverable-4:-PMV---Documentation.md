@@ -131,9 +131,89 @@ Additional infrastructure, monitoring, scalability mechanisms, security hardenin
 
 ### 2.1. Deployment View
 
-The deployment view represents how the different physical and software elements of BackToYou are integrated to provide the application's functionality.
+The following deployment diagram represents the final deployment architecture of BackToYou on Amazon Web Services (AWS).
 
-<img width="4823" height="8192" alt="Component Diagram BTY-2026-10-30-221323" src="https://github.com/user-attachments/assets/e8857399-558e-4080-9a71-cb28f0eeb516" />
+```mermaid
+flowchart TB
+
+    %% =========================
+    %% CLIENT DEVICES
+    %% =========================
+
+    Mobile["&lt;&lt;Device&gt;&gt;<br/>Client Mobile<br/><br/>&lt;&lt;Execution Environment&gt;&gt;<br/>Mobile Web Browser<br/>Android / iOS"]
+
+    PC["&lt;&lt;Device&gt;&gt;<br/>Client PC / Laptop<br/><br/>&lt;&lt;Execution Environment&gt;&gt;<br/>Web Browser<br/>Windows / macOS"]
+
+    %% =========================
+    %% EXTERNAL SERVICES
+    %% =========================
+
+    Fonts["&lt;&lt;External Service&gt;&gt;<br/>Google Fonts"]
+
+    Gmail["&lt;&lt;External Service&gt;&gt;<br/>Gmail SMTP<br/>smtp.gmail.com"]
+
+    Ollama["&lt;&lt;Optional Local Service&gt;&gt;<br/>Ollama<br/>gemma3:4b<br/><br/>FR22 AI Description<br/>Available in local environment<br/>Disabled on current small EC2 deployment"]
+
+    %% =========================
+    %% AWS
+    %% =========================
+
+    subgraph AWS["&lt;&lt;Cloud Environment&gt;&gt; Amazon Web Services"]
+
+        subgraph EC2["&lt;&lt;Device&gt;&gt; AWS EC2 Instance<br/>Ubuntu 24.04"]
+
+            Nginx["&lt;&lt;Execution Environment&gt;&gt;<br/>Nginx"]
+
+            Gunicorn["&lt;&lt;Execution Environment&gt;&gt;<br/>Gunicorn 26.2.0<br/>Python + Django 6.0.7"]
+
+            App["&lt;&lt;Artifact&gt;&gt;<br/>BackToYou Django Application<br/><br/>backtoyou/<br/>accounts/<br/>reports/<br/>templates/<br/>requirements.txt"]
+
+            DB[("&lt;&lt;Database&gt;&gt;<br/>SQLite<br/>local.sqlite3<br/><br/>User<br/>Category<br/>ItemReport<br/>ContactMessage<br/>ReportFlag<br/>ModerationLogEntry")]
+
+            Media["&lt;&lt;Artifact&gt;&gt;<br/>Media Storage<br/>media_local/reports/<br/><br/>Uploaded report images"]
+
+            Static["&lt;&lt;Artifact&gt;&gt;<br/>Static Files<br/>staticfiles/<br/><br/>CSS<br/>JavaScript<br/>Images<br/>Brand assets"]
+
+            Console["Console Email Backend<br/>Fallback when SMTP is not configured"]
+
+        end
+    end
+
+    %% =========================
+    %% CLIENT CONNECTIONS
+    %% =========================
+
+    Mobile -->|HTTP / HTTPS| Nginx
+    PC -->|HTTP / HTTPS| Nginx
+
+    Mobile -.->|HTTPS| Fonts
+    PC -.->|HTTPS| Fonts
+
+    %% =========================
+    %% SERVER FLOW
+    %% =========================
+
+    Nginx -->|Reverse Proxy| Gunicorn
+    Gunicorn -->|WSGI| App
+
+    App -->|Reads / Writes| DB
+    App -->|Stores Images| Media
+
+    Nginx -->|Serves /media/| Media
+    Nginx -->|Serves /static/| Static
+
+    %% =========================
+    %% EMAIL
+    %% =========================
+
+    App -->|SMTP / TLS| Gmail
+    App -.->|Fallback| Console
+
+    %% =========================
+    %% AI
+    %% =========================
+
+    App -.->|Local HTTP API<br/>FR22| Ollama
 
 
 ---
