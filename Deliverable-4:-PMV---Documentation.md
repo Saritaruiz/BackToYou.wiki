@@ -205,16 +205,132 @@ Web browsers also access **Google Fonts** through HTTPS to load the typography u
 
 ### 2.2. Implementation View
 
-The implementation view represents the main software components of BackToYou and the dependencies between them.
+The implementation view represents the main software components of BackToYou and the dependency relationships between them.
 
 BackToYou is organized primarily around two Django application components:
 
-- **accounts:** responsible for user registration, authentication, account management, administrator management, roles, and access control.
-- **reports:** responsible for lost and found reports, report creation and management, moderation, categories, contact messages, statistics, AI-assisted descriptions, and other report-related functionality.
+- **accounts:** responsible for user registration, authentication, password recovery and change, account management, administrator management, roles, account status, and access control.
+- **reports:** responsible for Lost and Found reports, report creation and management, moderation, categories, contact messages, statistics, report flagging, moderation activity tracking, AI-assisted descriptions, advanced search, matching suggestions, report renewal, and in-app notifications.
 
-The `reports` component depends on the `accounts` component for user authentication and administrator authorization. It also integrates with the external **Hugging Face Inference API** for AI-generated object descriptions.
+The `reports` component depends on the `accounts` component for authenticated-user information and administrator authorization.
 
-[Insert final UML Component Diagram here]
+The AI-assisted object description functionality implemented in **FR22** communicates with **Ollama** through a local HTTP API. Ollama runs the `gemma3:4b` vision model and returns a suggested title, description, and category that the user can review before submitting a report.
+
+The application also uses Django's email functionality for notifications and password recovery. When SMTP credentials are configured, emails can be sent through Gmail SMTP; otherwise, the console email backend is used as a fallback.
+
+```mermaid
+flowchart LR
+
+    subgraph ACC["«Component» accounts"]
+
+        subgraph ACC_PUBLIC["Public Interfaces"]
+            Register["FR01<br/>register"]
+            Login["FR02<br/>login"]
+            Logout["FR02<br/>logout"]
+            PasswordReset["FR39<br/>password recovery"]
+            PasswordChange["FR39<br/>password change"]
+        end
+
+        subgraph ACC_ADMIN["Administrator Interfaces"]
+            AdminPanel["FR09<br/>administration panel"]
+            ManageUsers["FR19<br/>manage users"]
+            ManageAdmins["FR20<br/>manage administrators"]
+            AdminRequired["administratorRequired"]
+        end
+
+        subgraph ACC_INTERNAL["Internal Services"]
+            Roles["roles.py"]
+            UserModel["User model"]
+            AccountMiddleware["active account middleware"]
+        end
+    end
+
+    subgraph REP["«Component» reports"]
+
+        subgraph REP_PUBLIC["Public Interfaces"]
+            Browse["FR06<br/>browse reports"]
+            Search["FR07<br/>search reports"]
+            Details["FR18<br/>report details"]
+            Recent["FR24<br/>recent reports feed"]
+            AdvancedSearch["FR42<br/>advanced search filters<br/>and sorting"]
+        end
+
+        subgraph REP_AUTH["Authenticated Interfaces"]
+            CreateLost["FR03<br/>create lost report"]
+            CreateFound["FR04<br/>create found report"]
+            Upload["FR05<br/>upload image"]
+            Contact["FR08<br/>contact reporter"]
+            ReplyContact["FR40<br/>reply to contact messages"]
+            Edit["FR11<br/>edit report"]
+            Delete["FR12<br/>delete report"]
+            Recovered["FR13<br/>mark recovered"]
+            History["FR16<br/>my reports"]
+            Confirmation["FR17<br/>submission confirmation"]
+            ReviewNotification["FR26<br/>report review notification"]
+            AIMethod["FR23<br/>description method"]
+            AI["FR22<br/>AI description"]
+            MatchSuggestions["FR41<br/>lost and found<br/>match suggestions"]
+            Expiration["FR45<br/>report expiration<br/>and renewal"]
+            Flag["FR43<br/>flag report"]
+        end
+
+        subgraph REP_ADMIN["Administrator Interfaces"]
+            Moderate["FR10<br/>moderate reports"]
+            Categories["FR14<br/>manage categories"]
+            PendingEdit["FR21<br/>edit / remove pending reports"]
+            Statistics["FR25<br/>lost statistics"]
+            FlaggedReports["FR43<br/>review flagged reports"]
+            ActivityLog["FR44<br/>moderation activity log"]
+        end
+
+        subgraph REP_INTERNAL["Internal Services"]
+            AIService["ai_description.py"]
+            EmailService["email_notifications.py<br/>FR15"]
+            StatisticsService["statistics.py"]
+            QueryService["querysets.py"]
+            MatchingService["matching service<br/>FR41"]
+            NotificationService["in-app notifications<br/>FR26"]
+            ExpirationService["report lifecycle service<br/>FR45"]
+        end
+    end
+
+    Ollama["«Optional Local Service»<br/>Ollama<br/>gemma3:4b"]
+
+    Email["«Email Service»<br/>Gmail SMTP / Console Backend"]
+
+    REP -->|user authentication<br/>and authorization| ACC
+
+    Moderate --> AdminRequired
+    Categories --> AdminRequired
+    PendingEdit --> AdminRequired
+    Statistics --> AdminRequired
+    FlaggedReports --> AdminRequired
+    ActivityLog --> AdminRequired
+
+    AI --> AIService
+    AIMethod --> AIService
+    AIService -.->|Local HTTP API| Ollama
+
+    Contact --> EmailService
+    ReplyContact --> EmailService
+    Confirmation --> EmailService
+    PasswordReset --> Email
+    EmailService -.-> Email
+
+    Statistics --> StatisticsService
+    Recent --> QueryService
+    AdvancedSearch --> QueryService
+
+    MatchSuggestions --> MatchingService
+    ReviewNotification --> NotificationService
+    Expiration --> ExpirationService
+```
+
+The component diagram shows the separation of responsibilities between the two main Django applications. The `accounts` component manages identity, authentication, roles, account administration, and password management, while the `reports` component manages the core Lost and Found functionality, moderation, statistics, communication, advanced search, matching, notifications, report lifecycle, report flagging, and AI-assisted descriptions.
+
+Administrative report functionality depends on the authorization mechanisms provided by `accounts`, while FR22 uses the internal `ai_description.py` service to communicate with Ollama. Email-related functionality is supported through Django's email backend and can use Gmail SMTP when configured.
+
+
 
 ---
 
