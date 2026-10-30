@@ -133,9 +133,7 @@ Additional infrastructure, monitoring, scalability mechanisms, security hardenin
 
 The deployment view represents how the different physical and software elements of BackToYou are integrated to provide the application's functionality.
 
-The system is deployed on **Amazon Web Services (AWS)**. Users access the application from desktop or mobile web browsers through HTTP/HTTPS requests. The Django application runs in the deployed environment and manages user authentication, lost and found reports, administration features, media files, and integration with external services.
-
-The application also communicates with **Hugging Face Inference Providers** for the AI-assisted object description functionality and uses **Google Fonts** for the visual typography of the web interface.
+<img width="4823" height="8192" alt="Component Diagram BTY-2026-10-30-221323" src="https://github.com/user-attachments/assets/e8857399-558e-4080-9a71-cb28f0eeb516" />
 
 
 ---
