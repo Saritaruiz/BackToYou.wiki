@@ -531,6 +531,8 @@ The following infographic summarizes the most important aspects of BackToYou, in
 
 <img width="800" height="2000" alt="Infografía consejos de emprendimiento simple azul" src="https://github.com/user-attachments/assets/05d76a04-de23-4945-9c26-3c4a4bca0d1c" />
 
+[[text](url)](https://canva.link/hxex6kfpcfvon22)
+
 ### Project Overview
 
 - **Project Name:** BackToYou
