@@ -529,7 +529,7 @@ cd BackToYou
 
 The following infographic summarizes the most important aspects of BackToYou, including the problem addressed, the proposed solution, the main implemented features, the technology stack, and the final project results.
 
-[Insert final BackToYou infographic here]
+<img width="800" height="2000" alt="Infografía consejos de emprendimiento simple azul" src="https://github.com/user-attachments/assets/05d76a04-de23-4945-9c26-3c4a4bca0d1c" />
 
 ### Project Overview
 
