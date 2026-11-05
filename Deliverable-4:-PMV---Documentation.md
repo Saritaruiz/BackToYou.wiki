@@ -627,6 +627,8 @@ The following requirements were planned but had not been completed at the time o
 
 Additionally, **NFR33 — Application Performance** is currently in progress.
 
+Today, 5/11/2026, the following requirements planned for the Deliverable 4 are ready. Closed at the backlog.
+
 ### Future Enhancements
 
 Future versions of BackToYou could include the following improvements:
@@ -705,6 +707,32 @@ Each weekly meeting should include:
 - Stop postponing requirements until the final days of the sprint, since this reduces the time available for testing and integration.
 - Stop allowing local branches and the main branch to remain out of sync for long periods of time.
 - Stop making functional or visual changes without updating the corresponding documentation.
+
+## External Feedback and Recommendations
+
+As part of the project validation process, a Project Management team reviewed **BackToYou** and provided feedback regarding usability, interface design, implementation feasibility, and possible improvements.
+
+### Positive Feedback
+
+- The overall front-end design was considered visually strong and well executed.
+- From a user experience perspective, the platform was perceived as **intuitive, well designed, and easy to use**.
+- The reviewers considered the solution **feasible for implementation by the university**, provided that additional security improvements are made.
+- The general structure of the product was considered appropriate and understandable for its intended users.
+
+### Recommendations
+
+- **Home page organization:** Consider removing the report listing from the home page and keeping report-related content mainly within the dedicated Reports section.
+- **Button typography:** Review the typography used in some buttons to improve visual consistency and readability.
+- **Language consistency:** If the university implements the platform, the entire interface should preferably use a single language consistently.
+- **Primary action visibility:** The buttons for creating **Lost** and **Found** reports should be more visually prominent, since they represent the main actions and core purpose of the platform.
+- **Interactive password requirements:** During account creation, password requirements should provide real-time visual feedback, such as a check mark when a condition is satisfied or an “X” when it is not.
+- **Email-related issue:** Correct the identified issue related to email handling.
+- **Report creation guidance:** Clearly indicate which fields are mandatory and which are optional when creating a report. This can reduce friction and make the reporting process faster for users.
+- **Responsive design:** Improve responsiveness across different screen sizes. The mobile version currently feels visually crowded and should be adapted more carefully for smaller devices.
+
+### Overall Assessment
+
+The feedback suggests that **BackToYou has a solid usability foundation and a well-designed interface**, while the main opportunities for improvement are related to interface prioritization, responsive design, form guidance, consistency, and security hardening.
 
 ---
 
