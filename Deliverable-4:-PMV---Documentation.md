@@ -29,7 +29,7 @@ BackToYou incorporates data analytics through the **Lost Item Statistics Dashboa
 
 ### 1.3. Project Requirements
 
-A total of **45 requirements** were defined throughout the project. At the time of Deliverable 4, **44 requirements have been completed and 1 is in progress**. Some were delivered with a different scope from the first plan; the [requirements page](https://github.com/Saritaruiz/BackToYou/wiki/requirements#changes-from-the-first-plan) lists those changes.
+A total of **45 requirements** were defined throughout the project. At the time of Deliverable 4, **all 45 requirements have been completed**. Some were delivered with a different scope from the first plan; the [requirements page](https://github.com/Saritaruiz/BackToYou/wiki/requirements#changes-from-the-first-plan) lists those changes.
 
 | Requirement Identifier | Requirement Description | Developed (Yes / No) | Sprint | Responsible Team Member |
 |---|---|---|---|---|
@@ -67,7 +67,7 @@ A total of **45 requirements** were defined throughout the project. At the time 
 | NFR32 | UI Components and Interaction States | Yes | Sprint 4 | Sara Ruiz |
 | NFR33 | Application Performance | Yes | Sprint 4 | Isabel Acevedo Acosta |
 | NFR34 | Security and Privacy | Yes | Sprint 3 | Sara Ruiz |
-| NFR35 | Automated Testing | In Progress | Sprints 1–3 | Sara Ruiz · Isabel Acevedo Acosta |
+| NFR35 | Automated Testing | Yes | Sprints 1–3 | Sara Ruiz · Isabel Acevedo Acosta |
 | NFR36 | Motion and Animations | Yes | Sprint 4 | Sara Ruiz |
 | NFR37 | Category Iconography | Yes | Sprint 4 | Sara Ruiz |
 | NFR38 | Editorial Page Design | Yes | Sprint 4 | Sara Ruiz |
@@ -81,8 +81,8 @@ A total of **45 requirements** were defined throughout the project. At the time 
 
 #### Requirement Status Summary
 
-- **Completed:** 44 of 45
-- **In Progress:** 1 of 45 (NFR35: 584 of the 586 tests pass, and FR42 does not have tests of its own yet)
+- **Completed:** 45 of 45
+- **In Progress:** 0 of 45
 - **Pending:** 0 of 45
 
 ---
@@ -122,7 +122,7 @@ The current AWS deployment was created primarily for academic demonstration and 
 - **No HTTPS:** the application is served over HTTP through a public IP address, without a domain name or TLS certificate.
 - **AI-based description (FR22) needs a key:** the `gemma3:4b` vision model requires about 5 GB of RAM, more than the instance provides, so the server uses the Google Gemini API when `GEMINI_API_KEY` is set in `/etc/backtoyou.env`. Without a key, the rest of the application works normally and the AI button is shown as unavailable.
 - **Email needs an account:** password recovery (FR39) and email notifications (FR15) are sent only when an email account is set in `/etc/backtoyou.env`. Without it, they are only written to the service log.
-- **Latest changes:** the changes that are only in the `Sara` branch reach the server after they are merged into `main` and deployed with `deploy/setup.sh`.
+- **Updates are manual:** the server runs the version of `main` from its last update. New changes reach it with `git pull` and `deploy/setup.sh`.
 - **Single server:** there is no load balancing, automatic scaling, monitoring or automated backups.
 
 Additional infrastructure, monitoring, scalability mechanisms, security hardening, and backup strategies would be required before deploying BackToYou as a university-wide production service.
@@ -537,7 +537,7 @@ The source code of BackToYou is hosted in a public GitHub repository. The reposi
 
 **Main Branch:** `main`
 
-**Development Branch:** `Sara`, which holds the latest Sprint 4 changes until they are merged into `main`.
+**Development Branch:** `Sara`. Its changes reach `main` through pull requests.
 
 ### Team Members
 
@@ -673,12 +673,11 @@ The current version of BackToYou successfully implements the main workflows requ
 - Possible matches appear only when the creator opens their report; users do not receive automatic notifications about them (FR41).
 - Only the report creator can reply. Senders are not notified of replies by email and cannot open the messages once the report stops being public (FR40).
 - Reports expire 30 days after approval or renewal without a reminder (FR45).
-- The texts added for FR26, FR40, FR41, FR42, and FR45 have no Spanish translation yet.
 - The effectiveness of the platform has not yet been evaluated through long-term use by a large number of real users from the university community.
 
 ### Planned but Not Completed Features
 
-FR26, FR40, FR41, FR42, FR45, and NFR33, which were pending when this deliverable was first written, were completed and closed in the backlog on November 5, 2026. NFR35 remains in progress (section 1.3). The following parts of the first plan were not built:
+FR26, FR40, FR41, FR42, FR45, and NFR33, which were pending when this deliverable was first written, were completed and closed in the backlog on November 5, 2026. The following parts of the first plan were not built:
 
 - **FR26 — In-App Report Review Notification:** a count of unread notifications in the menu, and in-app notifications for reports removed after flags.
 - **FR40 — Reply to Contact Messages:** replies from the sender, email notifications for replies, and read-only conversations on Recovered reports.

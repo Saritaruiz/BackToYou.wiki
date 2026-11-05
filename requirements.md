@@ -10,7 +10,7 @@ FR27–FR38 are not used because those numbers belong to the non-functional requ
 
 ## Progress
 
-**44 of 45** requirements are done and **1** is in progress: NFR35. See [Open Items](#open-items).
+**45 of 45** requirements are done.
 
 ### Sprint 4
 
@@ -33,7 +33,7 @@ FR27–FR38 are not used because those numbers belong to the non-functional requ
 | Done | FR45 — Report Expiration and Renewal ([#51](https://github.com/Saritaruiz/BackToYou/issues/51)) | Isabel Acevedo Acosta | [`2ffd66c`](https://github.com/Saritaruiz/BackToYou/commit/2ffd66c) |
 | Done | FR26 — In-App Report Review Notification ([#27](https://github.com/Saritaruiz/BackToYou/issues/27)) | Isabel Acevedo Acosta | [`aeb71be`](https://github.com/Saritaruiz/BackToYou/commit/aeb71be) |
 
-> FR26, FR40, FR41, FR42, FR45, and NFR33 are in the `Sara` branch until it is merged into `main`, together with the Google Gemini option for FR22, the Spanish and English interface, the new home page, and the usability and security improvements. FR26 was first prioritized as *Won't for now* and was delivered in Sprint 4.
+> FR26 was first prioritized as *Won't for now* and was delivered in Sprint 4.
 
 ## Requirements
 
@@ -73,7 +73,7 @@ FR27–FR38 are not used because those numbers belong to the non-functional requ
 | NFR32 | UI Components and Interaction States | Should | Sprint 4 | Done | Sara Ruiz | No | [#41](https://github.com/Saritaruiz/BackToYou/issues/41) |
 | NFR33 | Application Performance | Could | Sprint 4 | Done | Isabel Acevedo Acosta | No | [#42](https://github.com/Saritaruiz/BackToYou/issues/42) |
 | NFR34 | Security and Privacy | Must | Sprint 3 | Done | Sara Ruiz | No | [#52](https://github.com/Saritaruiz/BackToYou/issues/52) |
-| NFR35 | Automated Testing | Should | Sprints 1–3 | In progress | Sara Ruiz · Isabel Acevedo Acosta | No | [#53](https://github.com/Saritaruiz/BackToYou/issues/53) |
+| NFR35 | Automated Testing | Should | Sprints 1–3 | Done | Sara Ruiz · Isabel Acevedo Acosta | No | [#53](https://github.com/Saritaruiz/BackToYou/issues/53) |
 | NFR36 | Motion and Animations | Could | Sprint 4 | Done | Sara Ruiz | No | [#54](https://github.com/Saritaruiz/BackToYou/issues/54) |
 | NFR37 | Category Iconography | Could | Sprint 4 | Done | Sara Ruiz | No | [#55](https://github.com/Saritaruiz/BackToYou/issues/55) |
 | NFR38 | Editorial Page Design | Could | Sprint 4 | Done | Sara Ruiz | No | [#56](https://github.com/Saritaruiz/BackToYou/issues/56) |
@@ -100,11 +100,6 @@ Some requirements were delivered with a different scope from the first plan. The
 | NFR30 — Brand Logo | SVG files with light and dark versions | PNG files with the monogram and the horizontal logo |
 | NFR31 — Consistent User Experience | Interface in English | Interface in Spanish and English |
 | NFR33 — Application Performance | 2-second targets, pagination, reduced images, browser cache | Fixed number of database queries and maximum waiting times for external services |
-
-## Open Items
-
-- **NFR35 — Automated Testing:** 584 of the 586 tests pass. `test_another_user_does_not_see_the_messages` and `test_the_reporter_can_reply_by_email` still expect behavior that FR40 replaced, and FR42 does not have tests of its own yet.
-- **NFR31 — Consistent User Experience:** the texts added for FR26, FR40, FR41, FR42, and FR45 have no Spanish translation yet, so they appear in English on the Spanish pages.
 
 ## MoSCoW Priority Levels
 | Priority | Description |

@@ -679,7 +679,7 @@ Each functional requirement includes:
 
 1. The user opens an Active report.
 2. The user selects the Contact Reporter option.
-3. The system opens the internal contact form associated with the report. The form tells the user that the creator will see their institutional email address.
+3. The system opens the internal contact form associated with the report. The form tells the user that the creator will see their institutional email address and that the reply will appear in the report.
 4. The user writes and submits a message.
 5. The system stores the message and associates it with the report.
 6. The system sends an email notification to the report creator (FR15).
@@ -1792,10 +1792,6 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 - The navigation bar highlights the current section, and only one section at a time.
 - The interface in Spanish and English.
 
-### Known Gap
-
-- The texts added for FR26, FR40, FR41, FR42, and FR45 have no Spanish translation yet, so they appear in English on the Spanish pages.
-
 ---
 
 ## NFR32 — UI Components and Interaction States
@@ -1952,10 +1948,8 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 |-----------|-------|
 | **Priority** | Should |
 | **Sprint** | Sprints 1–3 |
-| **Status** | In progress |
+| **Status** | Done |
 | **Responsible** | Sara Ruiz · Isabel Acevedo Acosta |
-
-> **Current state (November 5, 2026, `Sara` branch):** 584 of the 586 tests pass. Two tests fail because they still expect behavior that FR40 replaced: `test_another_user_does_not_see_the_messages` (a sender can now see their own messages) and `test_the_reporter_can_reply_by_email` (the email link was replaced by replies inside BackToYou). FR42 does not have tests of its own yet. This requirement returns to Done when these three items are solved.
 
 ### Preconditions
 
@@ -1976,7 +1970,7 @@ FR01–FR20 are the 20 prioritized requirements of the project. The following re
 
 ### Postconditions
 
-- The application had 323 automated tests at the end of Sprint 3, and has 586 now.
+- The application had 323 automated tests at the end of Sprint 3, and has 604 at the end of Sprint 4. All of them pass.
 - Regressions are detected before they reach the main branch.
 
 ---
@@ -2294,6 +2288,7 @@ The following functional requirements were added to the backlog for the fourth d
 - Given no selected order, when the list is displayed, then the newest reports come first.
 - Given several filters, when they are applied together with the text search, category, and type, then the system shows only the reports that meet all of them.
 - Given an end date earlier than the start date, when the filter is applied, then no reports match and the system shows the empty state.
+- Given a date or a category that is not valid, written by hand in the page address, when the list is displayed, then the system ignores that value and shows the list without that filter.
 - Given applied filters, when the user selects "All as list" or "Photos first", then the filters are kept.
 - Given applied filters, when the user selects "Clear Filters", then the full list is shown again.
 
@@ -2305,10 +2300,6 @@ The following functional requirements were added to the backlog for the fourth d
 
 - A specific error message for an end date earlier than the start date.
 - Keeping the filters between pages of results, because the report list is not paginated (NFR33).
-
-### Known Issue
-
-- A date or category that is not valid, written by hand in the page address, produces a server error. The date and category controls of the form do not allow those values.
 
 ---
 
