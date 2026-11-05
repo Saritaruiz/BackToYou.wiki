@@ -1,3 +1,5 @@
+> **Historical record.** This page shows the project at the time of this delivery (Sprint 2), and it uses RF, the earlier prefix of FR. The current state is in the [specification](https://github.com/Saritaruiz/BackToYou/wiki/Deliverable-1:-Project-definition-and-Software-Requirements-Specification) and in [Deliverable 4](https://github.com/Saritaruiz/BackToYou/wiki/Deliverable-4:-PMV---Documentation).
+
 # 1. Architecture & Data
 
 ## 1.1. Deployment Diagram

@@ -22,6 +22,7 @@
 1. [Project definition and Software Requirements Specification](https://github.com/Saritaruiz/BackToYou/wiki/Deliverable-1:-Project-definition-and-Software-Requirements-Specification)
 2. [Solution design and functionality preview](https://github.com/Saritaruiz/BackToYou/wiki/Deliverable-2:-Solution-design---Functionality-preview)
 3. [MVP](https://github.com/Saritaruiz/BackToYou/wiki/Deliverable-3:-MVP)
+4. [PMV and documentation](https://github.com/Saritaruiz/BackToYou/wiki/Deliverable-4:-PMV---Documentation)
 
 Diagrams: [Deployment and Component diagram](https://github.com/Saritaruiz/BackToYou/wiki/Deployment-and-Component-diagram)
 

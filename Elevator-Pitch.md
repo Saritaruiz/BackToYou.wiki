@@ -10,6 +10,6 @@ BackToYou provides a single, organized, and secure space where users create repo
 
 Our key value is combining institutional access with prior moderation, making the information more reliable while protecting users’ personal data.
 
-We currently have the Product Vision Board, the MoSCoW prioritization, the requirements specification, and the initial backlog.
+Today BackToYou is a working application, available in Spanish and English, with moderation, match suggestions, in-app notifications, and a statistics dashboard for administrators.
 
 BackToYou responds to a real need within the university: helping lost items find their way back to their owners through a trusted and centralized solution.

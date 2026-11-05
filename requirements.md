@@ -10,7 +10,7 @@ FR27–FR38 are not used because those numbers belong to the non-functional requ
 
 ## Progress
 
-**39 of 45** requirements are done, **1** is in progress, and **5** are pending.
+**44 of 45** requirements are done and **1** is in progress: NFR35. See [Open Items](#open-items).
 
 ### Sprint 4
 
@@ -26,14 +26,14 @@ FR27–FR38 are not used because those numbers belong to the non-functional requ
 | Done | NFR37 — Category Iconography ([#55](https://github.com/Saritaruiz/BackToYou/issues/55)) | Sara Ruiz | [`20d9ba1`](https://github.com/Saritaruiz/BackToYou/commit/20d9ba1) |
 | Done | FR43 — Flag Inappropriate Reports ([#49](https://github.com/Saritaruiz/BackToYou/issues/49)) | Sara Ruiz | [`c7d0800`](https://github.com/Saritaruiz/BackToYou/commit/c7d0800) |
 | Done | FR44 — Moderation Activity Log ([#50](https://github.com/Saritaruiz/BackToYou/issues/50)) | Sara Ruiz | [`7081452`](https://github.com/Saritaruiz/BackToYou/commit/7081452) |
-| In progress | NFR33 — Application Performance ([#42](https://github.com/Saritaruiz/BackToYou/issues/42)) | Isabel Acevedo Acosta | — |
-| Pending | FR40 — Reply to Contact Messages ([#46](https://github.com/Saritaruiz/BackToYou/issues/46)) | Isabel Acevedo Acosta | — |
-| Pending | FR41 — Lost and Found Match Suggestions ([#47](https://github.com/Saritaruiz/BackToYou/issues/47)) | Isabel Acevedo Acosta | — |
-| Pending | FR42 — Advanced Search Filters and Sorting ([#48](https://github.com/Saritaruiz/BackToYou/issues/48)) | Isabel Acevedo Acosta | — |
-| Pending | FR45 — Report Expiration and Renewal ([#51](https://github.com/Saritaruiz/BackToYou/issues/51)) | Isabel Acevedo Acosta | — |
-| Pending | FR26 — In-App Report Review Notification ([#27](https://github.com/Saritaruiz/BackToYou/issues/27)) | Isabel Acevedo Acosta | — |
+| Done | NFR33 — Application Performance ([#42](https://github.com/Saritaruiz/BackToYou/issues/42)) | Isabel Acevedo Acosta | [`f0a2b2c`](https://github.com/Saritaruiz/BackToYou/commit/f0a2b2c) |
+| Done | FR40 — Reply to Contact Messages ([#46](https://github.com/Saritaruiz/BackToYou/issues/46)) | Isabel Acevedo Acosta | [`bd5b22d`](https://github.com/Saritaruiz/BackToYou/commit/bd5b22d) |
+| Done | FR41 — Lost and Found Match Suggestions ([#47](https://github.com/Saritaruiz/BackToYou/issues/47)) | Isabel Acevedo Acosta | [`1f20125`](https://github.com/Saritaruiz/BackToYou/commit/1f20125) |
+| Done | FR42 — Advanced Search Filters and Sorting ([#48](https://github.com/Saritaruiz/BackToYou/issues/48)) | Isabel Acevedo Acosta | [`b06a706`](https://github.com/Saritaruiz/BackToYou/commit/b06a706) |
+| Done | FR45 — Report Expiration and Renewal ([#51](https://github.com/Saritaruiz/BackToYou/issues/51)) | Isabel Acevedo Acosta | [`2ffd66c`](https://github.com/Saritaruiz/BackToYou/commit/2ffd66c) |
+| Done | FR26 — In-App Report Review Notification ([#27](https://github.com/Saritaruiz/BackToYou/issues/27)) | Isabel Acevedo Acosta | [`aeb71be`](https://github.com/Saritaruiz/BackToYou/commit/aeb71be) |
 
-> FR39, NFR36, NFR37, FR43, and FR44 are in the `Sara` branch until it is merged into `main`.
+> FR26, FR40, FR41, FR42, FR45, and NFR33 are in the `Sara` branch until it is merged into `main`, together with the Google Gemini option for FR22, the Spanish and English interface, the new home page, and the usability and security improvements. FR26 was first prioritized as *Won't for now* and was delivered in Sprint 4.
 
 ## Requirements
 
@@ -64,26 +64,47 @@ FR27–FR38 are not used because those numbers belong to the non-functional requ
 | FR23 | Description Method Selection | Could | Sprint 3 | Done | Isabel Acevedo Acosta | No | [#24](https://github.com/Saritaruiz/BackToYou/issues/24) |
 | FR24 | Recent Reports Feed | Could | Sprint 3 | Done | Isabel Acevedo Acosta | No | [#25](https://github.com/Saritaruiz/BackToYou/issues/25) |
 | FR25 | Lost Item Statistics Dashboard | Could | Sprint 3 | Done | Isabel Acevedo Acosta | No | [#26](https://github.com/Saritaruiz/BackToYou/issues/26) |
-| FR26 | In-App Report Review Notification | Won't for now | Sprint 4 | Pending | Isabel Acevedo Acosta | No | [#27](https://github.com/Saritaruiz/BackToYou/issues/27) |
+| FR26 | In-App Report Review Notification | Won't for now | Sprint 4 | Done | Isabel Acevedo Acosta | No | [#27](https://github.com/Saritaruiz/BackToYou/issues/27) |
 | NFR27 | Layout and Page Centering | Must | Sprint 3 | Done | Sara Ruiz | No | [#36](https://github.com/Saritaruiz/BackToYou/issues/36) |
 | NFR28 | Brand Color Palette | Must | Sprint 3 | Done | Sara Ruiz | No | [#37](https://github.com/Saritaruiz/BackToYou/issues/37) |
 | NFR29 | Typography | Should | Sprint 4 | Done | Isabel Acevedo Acosta | No | [#38](https://github.com/Saritaruiz/BackToYou/issues/38) |
 | NFR30 | Brand Logo | Should | Sprint 4 | Done | Isabel Acevedo Acosta | No | [#39](https://github.com/Saritaruiz/BackToYou/issues/39) |
 | NFR31 | Consistent User Experience | Should | Sprint 4 | Done | Sara Ruiz | No | [#40](https://github.com/Saritaruiz/BackToYou/issues/40) |
 | NFR32 | UI Components and Interaction States | Should | Sprint 4 | Done | Sara Ruiz | No | [#41](https://github.com/Saritaruiz/BackToYou/issues/41) |
-| NFR33 | Application Performance | Could | Sprint 4 | In progress | Isabel Acevedo Acosta | No | [#42](https://github.com/Saritaruiz/BackToYou/issues/42) |
+| NFR33 | Application Performance | Could | Sprint 4 | Done | Isabel Acevedo Acosta | No | [#42](https://github.com/Saritaruiz/BackToYou/issues/42) |
 | NFR34 | Security and Privacy | Must | Sprint 3 | Done | Sara Ruiz | No | [#52](https://github.com/Saritaruiz/BackToYou/issues/52) |
-| NFR35 | Automated Testing | Should | Sprints 1–3 | Done | Sara Ruiz · Isabel Acevedo Acosta | No | [#53](https://github.com/Saritaruiz/BackToYou/issues/53) |
+| NFR35 | Automated Testing | Should | Sprints 1–3 | In progress | Sara Ruiz · Isabel Acevedo Acosta | No | [#53](https://github.com/Saritaruiz/BackToYou/issues/53) |
 | NFR36 | Motion and Animations | Could | Sprint 4 | Done | Sara Ruiz | No | [#54](https://github.com/Saritaruiz/BackToYou/issues/54) |
 | NFR37 | Category Iconography | Could | Sprint 4 | Done | Sara Ruiz | No | [#55](https://github.com/Saritaruiz/BackToYou/issues/55) |
 | NFR38 | Editorial Page Design | Could | Sprint 4 | Done | Sara Ruiz | No | [#56](https://github.com/Saritaruiz/BackToYou/issues/56) |
 | FR39 | Password Recovery and Change | Must | Sprint 4 | Done | Sara Ruiz | No | [#45](https://github.com/Saritaruiz/BackToYou/issues/45) |
-| FR40 | Reply to Contact Messages | Should | Sprint 4 | Pending | Isabel Acevedo Acosta | No | [#46](https://github.com/Saritaruiz/BackToYou/issues/46) |
-| FR41 | Lost and Found Match Suggestions | Should | Sprint 4 | Pending | Isabel Acevedo Acosta | No | [#47](https://github.com/Saritaruiz/BackToYou/issues/47) |
-| FR42 | Advanced Search Filters and Sorting | Should | Sprint 4 | Pending | Isabel Acevedo Acosta | No | [#48](https://github.com/Saritaruiz/BackToYou/issues/48) |
+| FR40 | Reply to Contact Messages | Should | Sprint 4 | Done | Isabel Acevedo Acosta | No | [#46](https://github.com/Saritaruiz/BackToYou/issues/46) |
+| FR41 | Lost and Found Match Suggestions | Should | Sprint 4 | Done | Isabel Acevedo Acosta | No | [#47](https://github.com/Saritaruiz/BackToYou/issues/47) |
+| FR42 | Advanced Search Filters and Sorting | Should | Sprint 4 | Done | Isabel Acevedo Acosta | No | [#48](https://github.com/Saritaruiz/BackToYou/issues/48) |
 | FR43 | Flag Inappropriate Reports | Could | Sprint 4 | Done | Sara Ruiz | No | [#49](https://github.com/Saritaruiz/BackToYou/issues/49) |
 | FR44 | Moderation Activity Log | Could | Sprint 4 | Done | Sara Ruiz | No | [#50](https://github.com/Saritaruiz/BackToYou/issues/50) |
-| FR45 | Report Expiration and Renewal | Could | Sprint 4 | Pending | Isabel Acevedo Acosta | No | [#51](https://github.com/Saritaruiz/BackToYou/issues/51) |
+| FR45 | Report Expiration and Renewal | Could | Sprint 4 | Done | Isabel Acevedo Acosta | No | [#51](https://github.com/Saritaruiz/BackToYou/issues/51) |
+
+## Changes from the First Plan
+
+Some requirements were delivered with a different scope from the first plan. The [specification](https://github.com/Saritaruiz/BackToYou/wiki/Deliverable-1:-Project-definition-and-Software-Requirements-Specification) describes what BackToYou does now, and each requirement lists what was left out under *Not Included*.
+
+| Requirement | First plan | What BackToYou does |
+|-------------|------------|---------------------|
+| FR24 — Recent Reports Feed | Feed of up to 6 reports on the home page | The home page lists no reports; the newest reports come first in the report list |
+| FR26 — In-App Report Review Notification | Notification inside My Reports | Own **Notifications** page in the menu, with read and unread states |
+| FR40 — Reply to Contact Messages | Two-way conversation, email for each reply, read-only when Recovered | The creator replies; the sender reads the replies in the report details; no email; replies stay enabled for the creator, and the sender loses access when the report stops being public |
+| FR41 — Lost and Found Match Suggestions | Found reports for Lost reports, by category and 15-day window, with an email on approval | Both directions, by category and text similarity, without a date limit; no email |
+| FR42 — Advanced Search Filters and Sorting | Sort by event date, error for reversed dates, filters kept between pages | Six sort orders; reversed dates show no results; the list is not paginated |
+| FR45 — Report Expiration and Renewal | Reminder email at 30 days, Expired status after 7 more days, daily process | Expires at 30 days without notice; Expired is calculated from the expiration date; no emails |
+| NFR30 — Brand Logo | SVG files with light and dark versions | PNG files with the monogram and the horizontal logo |
+| NFR31 — Consistent User Experience | Interface in English | Interface in Spanish and English |
+| NFR33 — Application Performance | 2-second targets, pagination, reduced images, browser cache | Fixed number of database queries and maximum waiting times for external services |
+
+## Open Items
+
+- **NFR35 — Automated Testing:** 584 of the 586 tests pass. `test_another_user_does_not_see_the_messages` and `test_the_reporter_can_reply_by_email` still expect behavior that FR40 replaced, and FR42 does not have tests of its own yet.
+- **NFR31 — Consistent User Experience:** the texts added for FR26, FR40, FR41, FR42, and FR45 have no Spanish translation yet, so they appear in English on the Spanish pages.
 
 ## MoSCoW Priority Levels
 | Priority | Description |
@@ -131,18 +152,18 @@ Account management, additional features, and brand foundations:
 ### Sprint 4
 Deferred features, new user and administrator features, brand identity, and non-functional requirements:
 - In-app report review notifications
-- Password recovery and change (done)
+- Password recovery and change
 - Reply to contact messages
 - Lost and found match suggestions
 - Advanced search filters and sorting
-- Flag inappropriate reports (done)
-- Moderation activity log (done)
+- Flag inappropriate reports
+- Moderation activity log
 - Report expiration and renewal
-- Typography (done)
-- Brand logo (done)
-- Consistent user experience (done)
-- UI components and interaction states (done)
-- Application performance (in progress)
-- Motion and animations (done)
-- Category iconography (done)
-- Editorial page design (done)
+- Typography
+- Brand logo
+- Consistent user experience
+- UI components and interaction states
+- Application performance
+- Motion and animations
+- Category iconography
+- Editorial page design

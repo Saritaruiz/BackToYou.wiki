@@ -1,3 +1,5 @@
+> These images come from an earlier delivery. The current diagrams are in section 2 of [Deliverable 4](https://github.com/Saritaruiz/BackToYou/wiki/Deliverable-4:-PMV---Documentation).
+
 # Deployment Diagram
 <img width="1190" height="802" alt="Deployment Diagram BTY" src="https://github.com/user-attachments/assets/87c2a168-7d4d-4822-9137-924706780fe0" />
 

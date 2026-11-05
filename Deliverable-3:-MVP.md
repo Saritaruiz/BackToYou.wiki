@@ -1,3 +1,5 @@
+> **Historical record.** This page shows the project at the time of this delivery, and it uses RF, the earlier prefix of FR. Since then, the AI description moved from Hugging Face to Ollama and the Google Gemini API, and the slogan became *Lost. Found. Back to You.* The current state is in the [specification](https://github.com/Saritaruiz/BackToYou/wiki/Deliverable-1:-Project-definition-and-Software-Requirements-Specification) and in [Deliverable 4](https://github.com/Saritaruiz/BackToYou/wiki/Deliverable-4:-PMV---Documentation).
+
 # Deliverable 3 — MVP
 
 > **Lost. Found. BackToYou.**

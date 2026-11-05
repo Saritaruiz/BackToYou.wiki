@@ -161,6 +161,7 @@ Los estados se distinguen por **color y forma**, no solo por color.
 | Recovered | Salvia 200 | Salvia 900 | Tinte claro |
 | Pending Review | Transparente | Salvia 700 | Borde punteado Salvia 500 |
 | Rejected | Transparente | Ciruela fuerte | Borde Ciruela fuerte |
+| Expired | Transparente | Salvia 900 | Borde Salvia 900 |
 
 *Lost* y *Found* son el tipo del reporte; los demás son su estado. Todas las etiquetas van en mayúsculas espaciadas, con esquinas de 2 px.
 
@@ -218,7 +219,7 @@ La palabra destacada de un título va en cursiva y en Ciruela fuerte (por ejempl
 - **Librería:** ninguna. Son íconos propios de BackToYou, dibujados como SVG dentro de la página (`reports/templatetags/icons.py`).
 - **Tamaños:** 20 a 24 px junto a un nombre (filtros, atajos, detalle); 28 a 32 px en las filas; 64 px en las tarjetas sin foto y 96 px en el detalle sin foto.
 - **Color:** línea Salvia 700 y detalle Ciruela suave. Sobre fondo oscuro (categoría elegida en el filtro) la línea pasa a Salvia 50 y el detalle a Ciruela fuerte.
-- **Sin foto:** el ícono va sobre blanco, con borde fino Salvia 200 y la etiqueta *No photo*.
+- **Sin foto:** el ícono va sobre blanco, con borde fino Salvia 200.
 
 ### Íconos de categorías
 | Categoría | Ícono |
@@ -258,9 +259,9 @@ Una categoría nueva sin ícono propio usa el de *Other*.
 ### 8.3 Estructura de las páginas
 | Página | Orden de secciones |
 |--------|--------------------|
-| Inicio | Cabecera de periódico (fecha, logo centrado, menú) → Franja de datos → Slogan y pregunta "What did you lose?" con buscador → Atajos por categoría → Reportes recientes → BackToYou en números → Qué pasa después de reportar y entrega segura → Pie |
-| Lista de reportes | Encabezado compacto → Título y conteo → Filtros (buscador, tipo y categorías con ícono) → Con foto (tarjetas) → Sin foto (filas) → Pie |
-| Detalle de reporte | Encabezado compacto → Ruta (Reports / categoría / Nº) → Foto o ícono a la izquierda; etiquetas, título, datos, descripción y acciones a la derecha → Entrega segura → Zona de riesgo → Mensajes (solo el creador) → Pie |
+| Inicio | Cabecera de periódico (fecha, logo centrado, menú) → Franja de datos → Slogan y pregunta "What did you lose?" con buscador → Atajos por categoría → Llamados para reportar un objeto perdido o encontrado → BackToYou en números → Qué pasa después de reportar y entrega segura → Pie |
+| Lista de reportes | Encabezado compacto → Título y conteo → Filtros (buscador, tipo, ubicación, fechas, orden y categorías con ícono) → Con foto (tarjetas) → Sin foto (filas) → Pie |
+| Detalle de reporte | Encabezado compacto → Ruta (Reports / categoría / Nº) → Foto o ícono a la izquierda; etiquetas, título, datos, descripción y acciones a la derecha → Entrega segura → Zona de riesgo → Posibles coincidencias (solo el creador) → Mensajes (el creador los ve todos; quien escribió, solo los suyos) → Pie |
 | Formularios | Encabezado → Tarjeta centrada (680 px) → Pie |
 | Administración | Encabezado → Título → Accesos a secciones → Pie |
 
@@ -336,7 +337,7 @@ En el detalle del reporte, *Delete Report* va aparte, en la **zona de riesgo** a
 | Enlace (hover) | Sobre la línea suave se dibuja la línea Ciruela de izquierda a derecha |
 | Menú de celular | Se despliega hacia abajo con aparición suave |
 | Mensajes del sistema | Aparecen deslizándose 8 px desde arriba |
-| Botón de IA (RF22) | Indicador de carga mientras analiza la foto |
+| Botón de IA (FR22) | Indicador de carga mientras analiza la foto |
 | Carga de la página | Las secciones aparecen una tras otra, con 60 ms de diferencia |
 | Cambio de página | Fundido suave entre una página y la otra, si el navegador lo permite |
 | "Photos first" / "All as list" | El bloque oscuro se desliza a la opción elegida |
@@ -364,11 +365,11 @@ Si la persona activó "reducir movimiento" en su dispositivo (`prefers-reduced-m
 | Sin culpa | "That page is not available." (no "You did something wrong") |
 
 ### 11.2 Reglas de escritura
-- La interfaz está en **inglés** 
+- La interfaz está en **español e inglés**; cada persona elige con el selector ES / EN de la cabecera. Los textos fuente se escriben en inglés y el slogan no se traduce.
 - Frases cortas y en voz activa.
 - Los botones dicen exactamente lo que hacen: "Create report", "Save changes", "Deactivate account".
 - Los errores explican qué pasó y cómo seguir.
-- Términos fijos: *Lost, Found, Pending Review, Active, Recovered, Rejected*.
+- Términos fijos: *Lost, Found, Pending Review, Active, Recovered, Rejected, Expired*.
 
 ### 11.3 Mensajes clave
 | Situación | Mensaje |

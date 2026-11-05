@@ -67,8 +67,8 @@ The following requirements were written using the requirements specification str
 |----|-------------|----------|
 | FR01 | The web application shall allow a university community member to register using an authorised institutional email address. | Must |
 | FR02 | The web application shall allow a registered user to log in using valid credentials. | Must |
-| FR03 | When an authenticated user submits the required information for a lost item, the system shall create a lost item report with Active status. | Must |
-| FR04 | When an authenticated user submits the required information for a found item, the system shall create a found item report with Active status. | Must |
+| FR03 | When an authenticated user submits the required information for a lost item, the system shall create a lost item report with Pending Review status. | Must |
+| FR04 | When an authenticated user submits the required information for a found item, the system shall create a found item report with Pending Review status. | Must |
 | FR05 | While creating or editing a report, the system shall allow the user to attach a valid image file to the report. | Must |
 | FR06 | While a user is viewing the reports section, the system shall display all active lost and found reports. | Must |
 | FR07 | When a user enters a keyword, category, or location, the system shall display the reports that match the specified search criteria. | Must |
